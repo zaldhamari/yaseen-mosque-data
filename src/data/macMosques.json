@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-28T06:02:13.821Z",
+  "scrapedAt": "2026-11-28T14:58:49.872Z",
   "mosques": [
     {
       "slug": "coldlake",
@@ -17,8 +17,8 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "7:25 am",
-          "iqamah": "7:30 am"
+          "adhan": "7:26 am",
+          "iqamah": "7:31 am"
         },
         {
           "salat": "Dhuhr",
@@ -27,13 +27,13 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:46 pm",
-          "iqamah": "2:51 pm"
+          "adhan": "2:45 pm",
+          "iqamah": "2:50 pm"
         },
         {
           "salat": "Maghrib",
-          "adhan": "5:05 pm",
-          "iqamah": "5:10 pm"
+          "adhan": "5:04 pm",
+          "iqamah": "5:09 pm"
         },
         {
           "salat": "Isha",
@@ -59,8 +59,8 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "7:42 am",
-          "iqamah": "7:52 am"
+          "adhan": "7:43 am",
+          "iqamah": "7:53 am"
         },
         {
           "salat": "Dhuhr",
@@ -87,7 +87,7 @@
     },
     {
       "slug": "rahmamosque",
-      "name": "Rahma Mosque",
+      "name": "MAC Islamic Centre (Rahma Mosque)",
       "province": "Alberta",
       "city": "Edmonton",
       "address": "6104 172 St NWEdmonton, AB T6M 1G9",
@@ -185,13 +185,13 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:07 am",
+          "adhan": "6:08 am",
           "iqamah": "6:45 am"
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:10 pm",
-          "iqamah": "1:30 pm"
+          "adhan": "12:11 pm",
+          "iqamah": "1:45 pm"
         },
         {
           "salat": "Asr",
@@ -439,13 +439,13 @@
     },
     {
       "slug": "mac-quebec",
-      "name": "Centre communautaire MAC, ville de Québec",
+      "name": "Centre Communautaire MAC (Ville de Québec)",
       "province": "Quebec",
       "city": "Quebec City",
       "address": null,
       "coordinates": null,
       "organization": "Muslim Association of Canada (MAC)",
-      "website": "https://centres.macnet.ca/mac-quebec/fr/",
+      "website": "https://centres.macnet.ca/mac-quebec/",
       "phone": null,
       "prayerTimes": [
         {
@@ -685,7 +685,7 @@
     },
     {
       "slug": "qic",
-      "name": "MAC Qurtuba",
+      "name": "Qurtuba Islamic Centre",
       "province": "Ontario",
       "city": "Ottawa",
       "address": "1950 Merivale Rd, Ottawa, ON K2G 5T5, Canada",
@@ -701,7 +701,7 @@
     },
     {
       "slug": "mycentre",
-      "name": "Islamic Centre Ottawa",
+      "name": "MAC Islamic Centre",
       "province": "Ontario",
       "city": "Ottawa",
       "address": "1085 Grenon Ave, Ottawa, ON, Canada",
@@ -717,7 +717,7 @@
     },
     {
       "slug": "masjidtoronto",
-      "name": "Masjid Toronto Dundas & Adelaide",
+      "name": "Masjid Toronto (Dundas & Adelaide)",
       "province": "Ontario",
       "city": "Toronto",
       "address": "168 Dundas St. West, Toronto, ON M5G 1C6 Canada",
@@ -773,27 +773,27 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:50 am",
+          "adhan": "6:51 am",
           "iqamah": "7:15 am"
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:02 pm",
+          "adhan": "12:03 pm",
           "iqamah": "12:45 pm"
         },
         {
           "salat": "Asr",
-          "adhan": "3:03 pm",
+          "adhan": "3:02 pm",
           "iqamah": "4:00 pm"
         },
         {
           "salat": "Maghrib",
-          "adhan": "5:22 pm",
-          "iqamah": "5:27 pm"
+          "adhan": "5:21 pm",
+          "iqamah": "5:26 pm"
         },
         {
           "salat": "Isha",
-          "adhan": "7:03 pm",
+          "adhan": "7:02 pm",
           "iqamah": "8:00 pm"
         }
       ],
@@ -815,8 +815,8 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:05 am",
-          "iqamah": "6:30 am"
+          "adhan": "6:07 am",
+          "iqamah": "6:45 am"
         },
         {
           "salat": "Dhuhr",
@@ -835,7 +835,7 @@
         },
         {
           "salat": "Isha",
-          "adhan": "6:25 pm",
+          "adhan": "6:24 pm",
           "iqamah": "7:30 pm"
         }
       ],
@@ -843,13 +843,13 @@
     },
     {
       "slug": "edmonton",
-      "name": "Edmonton Chapter",
+      "name": "MAC edmonton",
       "province": "Ontario",
       "city": "",
       "address": "6104 172 St NWEdmonton, AB T6M 1G9",
       "coordinates": null,
       "organization": "Muslim Association of Canada (MAC)",
-      "website": "https://chapters.macnet.ca/edmonton/",
+      "website": "https://chapters.macnet.ca/edmonton",
       "phone": null,
       "prayerTimes": [],
       "jummah": null
