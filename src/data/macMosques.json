@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-29T19:57:04.200Z",
+  "scrapedAt": "2026-11-30T01:52:48.062Z",
   "mosques": [
     {
       "slug": "coldlake",
@@ -195,7 +195,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "3:06 pm",
+          "adhan": "3:05 pm",
           "iqamah": "3:45 pm"
         },
         {
@@ -205,7 +205,7 @@
         },
         {
           "salat": "Isha",
-          "adhan": "6:12 pm",
+          "adhan": "6:11 pm",
           "iqamah": "7:15 pm"
         }
       ],
@@ -297,7 +297,7 @@
     },
     {
       "slug": "westmount",
-      "name": "MAC Westmount Islamic Centre",
+      "name": "Westmount Masjid",
       "province": "Ontario",
       "city": "London",
       "address": "312 Commissioners Rd W Unit 5, London, ON N6J 1Y3",
@@ -311,8 +311,8 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:08 am",
-          "iqamah": "6:39 am"
+          "adhan": "6:09 am",
+          "iqamah": "6:40 am"
         },
         {
           "salat": "Dhuhr",
@@ -321,17 +321,17 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:35 pm",
+          "adhan": "2:34 pm",
           "iqamah": "3:45 pm"
         },
         {
           "salat": "Maghrib",
           "adhan": "4:54 pm",
-          "iqamah": "5:01 pm"
+          "iqamah": "5:00 pm"
         },
         {
           "salat": "Isha",
-          "adhan": "6:18 pm",
+          "adhan": "6:17 pm",
           "iqamah": "7:00 pm"
         }
       ],
@@ -423,7 +423,7 @@
     },
     {
       "slug": "theciic",
-      "name": "Canadian Institute of Islamic Civilization (CIIC)",
+      "name": "The CIIC Montreal",
       "province": "Quebec",
       "city": "Montreal",
       "address": "615 Rue Belmont, Montréal, QC H3B 2L8",
@@ -450,12 +450,12 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "5:45 am",
+          "adhan": "5:46 am",
           "iqamah": "6:00 am"
         },
         {
           "salat": "Dhuhr",
-          "adhan": "11:43 am",
+          "adhan": "11:44 am",
           "iqamah": "1:30 pm"
         },
         {
@@ -465,12 +465,12 @@
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:14 pm",
-          "iqamah": "4:19 pm"
+          "adhan": "4:13 pm",
+          "iqamah": "4:18 pm"
         },
         {
           "salat": "Isha",
-          "adhan": "5:42 pm",
+          "adhan": "5:41 pm",
           "iqamah": "7:00 pm"
         }
       ],
@@ -492,12 +492,12 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "5:45 am",
+          "adhan": "5:46 am",
           "iqamah": "6:00 am"
         },
         {
           "salat": "Dhuhr",
-          "adhan": "11:43 am",
+          "adhan": "11:44 am",
           "iqamah": "1:30 pm"
         },
         {
@@ -507,12 +507,12 @@
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:14 pm",
-          "iqamah": "4:19 pm"
+          "adhan": "4:13 pm",
+          "iqamah": "4:18 pm"
         },
         {
           "salat": "Isha",
-          "adhan": "5:42 pm",
+          "adhan": "5:41 pm",
           "iqamah": "7:00 pm"
         }
       ],
@@ -717,7 +717,7 @@
     },
     {
       "slug": "masjidtoronto",
-      "name": "Masjid Toronto (Dundas & Adelaide)",
+      "name": "Masjid Toronto Dundas & Adelaide",
       "province": "Ontario",
       "city": "Toronto",
       "address": "168 Dundas St. West, Toronto, ON M5G 1C6 Canada",
@@ -843,13 +843,13 @@
     },
     {
       "slug": "edmonton",
-      "name": "MAC edmonton",
+      "name": "Edmonton Chapter",
       "province": "Ontario",
       "city": "",
       "address": "6104 172 St NWEdmonton, AB T6M 1G9",
       "coordinates": null,
       "organization": "Muslim Association of Canada (MAC)",
-      "website": "https://chapters.macnet.ca/edmonton",
+      "website": "https://chapters.macnet.ca/edmonton/",
       "phone": null,
       "prayerTimes": [],
       "jummah": null
