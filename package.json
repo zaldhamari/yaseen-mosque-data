@@ -6,10 +6,12 @@
   "scripts": {
     "scrape:mosques": "tsx scripts/scrapeAwqat.ts",
     "scrape:canada": "tsx scripts/scrapeCanada.ts",
-    "scrape:mac": "tsx scripts/scrapeMac.ts",
-    "merge:mac": "tsx scripts/mergeMac.ts",
-    "scrape:all": "npm run scrape:mosques && npm run scrape:mac && npm run merge:mac && npm run scrape:canada",
-    "typecheck": "tsc --noEmit"
+    "scrape:all": "npm run scrape:mosques && npm run scrape:canada",
+    "typecheck": "tsc --noEmit",
+    "validate:data": "tsx scripts/validateData.ts",
+    "test:scrapers": "tsx --test scripts/scraperFixtures.test.ts",
+    "test": "tsx --test scripts/scraperFixtures.test.ts",
+    "validate:schema": "node scripts/validateSharedSchema.js"
   },
   "dependencies": {
     "cheerio": "^1.0.0"

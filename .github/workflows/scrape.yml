@@ -2,24 +2,22 @@ name: Refresh mosque data
 
 on:
   schedule:
-    # Every hour, on the hour. GitHub may delay scheduled runs by a few
+    # Every hour at minute 17. GitHub may delay scheduled runs by a few
     # minutes during high load — that's expected and fine for this use case.
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch: {} # lets you trigger a run manually from the Actions tab
 
 permissions:
   contents: write
 
 concurrency:
-  # Hourly runs can occasionally overlap if a previous run is still finishing
-  # (Nominatim geocoding, slow mosque sites, etc.) — queue instead of running
-  # two scrapes in parallel, which could race on the same git push.
   group: scrape-mosque-data
   cancel-in-progress: false
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,6 +31,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test parser fixtures
+        run: npm test
+
+      - name: Validate shared schema contract
+        run: npm run validate:schema
+
       - name: Run all scrapers
         run: npm run scrape:all
         # If this step fails specifically inside Puppeteer with a "missing
@@ -41,14 +45,24 @@ jobs:
         # usually already has what headless Chrome needs, so this is not
         # expected to be necessary).
 
-      - name: Commit and push refreshed data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- src/data/*.json; then
-            echo "No changes to mosque data — skipping commit."
-            exit 0
-          fi
-          git add src/data/*.json
-          git commit -m "Refresh scraped mosque data"
-          git push
+      - name: Validate generated datasets
+        run: npm run validate:data
+
+      - name: Publish validated data
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Refresh verified mosque data"
+          file_pattern: "src/data/*.json"
+          commit_user_name: "Yaseen Data Bot"
+          commit_user_email: "actions@users.noreply.github.com"
+
+      - name: Preserve source status for audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-source-status
+          path: src/data/scrape-status.json
+          if-no-files-found: warn
+      - name: Surface failed refresh
+        if: failure()
+        run: echo "::error::Mosque refresh failed. Publication is blocked; inspect source status and enable GitHub workflow failure notifications for data maintainers."

@@ -1,3 +1,4 @@
+import { fetchWithPolicy, SourceRateLimitError } from "./shared";
 /**
  * OpenStreetMap Overpass API — fetches all mosques in Canada.
  *
@@ -12,7 +13,11 @@
 
 import { CanadaMosque, isShiaMosque, sleep } from "./shared";
 
-const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+const OVERPASS_URLS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+];
 const SOURCE = "openstreetmap";
 
 interface OverpassElement {
@@ -57,7 +62,9 @@ out center tags;
   `.trim();
 }
 
-function resolveCoords(el: OverpassElement): { latitude: number; longitude: number } | null {
+export function resolveCoords(
+  el: OverpassElement,
+): { latitude: number; longitude: number } | null {
   if (el.lat !== undefined && el.lon !== undefined) {
     return { latitude: el.lat, longitude: el.lon };
   }
@@ -83,10 +90,19 @@ function buildAddress(tags: Record<string, string>): string {
 
 // Province abbreviation → full name
 const PROVINCE_ABBR: Record<string, string> = {
-  AB: "Alberta", BC: "British Columbia", MB: "Manitoba",
-  NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia",
-  NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario",
-  PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon",
+  AB: "Alberta",
+  BC: "British Columbia",
+  MB: "Manitoba",
+  NB: "New Brunswick",
+  NL: "Newfoundland and Labrador",
+  NS: "Nova Scotia",
+  NT: "Northwest Territories",
+  NU: "Nunavut",
+  ON: "Ontario",
+  PE: "Prince Edward Island",
+  QC: "Quebec",
+  SK: "Saskatchewan",
+  YT: "Yukon",
 };
 
 const CANADIAN_PROVINCES = new Set(Object.values(PROVINCE_ABBR));
@@ -99,20 +115,30 @@ function resolveProvince(tags: Record<string, string>): string {
   return full || "Canada";
 }
 
-export async function fetchOverpassMosques(retries = 3): Promise<CanadaMosque[]> {
+export async function fetchOverpassMosques(
+  retries = 3,
+): Promise<CanadaMosque[]> {
   const query = buildQuery();
-  console.log("📡 Querying OpenStreetMap Overpass API for all Canadian mosques…");
+  console.log(
+    "📡 Querying OpenStreetMap Overpass API for all Canadian mosques…",
+  );
 
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(OVERPASS_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-          "User-Agent": "YaseenPrayerApp/2.0 (Canada mosque scraper; contact: zaki.alli2612@gmail.com)",
+      const endpoint = OVERPASS_URLS[(attempt - 1) % OVERPASS_URLS.length];
+      const res = await fetchWithPolicy(
+        endpoint,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent":
+              "YaseenPrayerApp/2.0 (Canada mosque scraper; contact: zaki.alli2612@gmail.com)",
+          },
+          body: `data=${encodeURIComponent(query)}`,
         },
-        body: `data=${encodeURIComponent(query)}`,
-      });
+        { timeoutMs: 60_000, spacingMs: 1_100, retryMs: 5_000 },
+      );
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = (await res.json()) as OverpassResponse;
@@ -140,15 +166,23 @@ export async function fetchOverpassMosques(retries = 3): Promise<CanadaMosque[]>
         if (!name) continue;
 
         // Skip unnamed musallas / prayer rooms with no identifying info
-        if (/^(mosque|masjid|musalla|prayer\s*room|islamic\s*centre?)$/i.test(name.trim())) {
+        if (
+          /^(mosque|masjid|musalla|prayer\s*room|islamic\s*centre?)$/i.test(
+            name.trim(),
+          )
+        ) {
           // Generic placeholder name — keep if it has an address, skip otherwise
           if (!tags["addr:street"] && !tags["addr:housenumber"]) continue;
         }
 
         // Shia filter: denomination tag takes precedence, then name keywords
         const denomination = (tags.denomination || "").toLowerCase();
-        if (denomination.includes("shia") || denomination.includes("shi'a") ||
-            denomination.includes("ismaili") || denomination.includes("jafari")) {
+        if (
+          denomination.includes("shia") ||
+          denomination.includes("shi'a") ||
+          denomination.includes("ismaili") ||
+          denomination.includes("jafari")
+        ) {
           shiaSkipped++;
           continue;
         }
@@ -179,18 +213,21 @@ export async function fetchOverpassMosques(retries = 3): Promise<CanadaMosque[]>
           website: tags.website || tags["contact:website"] || null,
           phone: tags.phone || tags["contact:phone"] || null,
           prayerTimes: [], // filled by Aladhan or BC scrapers
-          jummah: null,    // filled by BC scrapers where available
+          jummah: null, // filled by BC scrapers where available
           source: SOURCE,
         });
       }
 
       console.log(
-        `✓ Overpass: ${mosques.length} mosques collected, ${shiaSkipped} Shia skipped`
+        `✓ Overpass: ${mosques.length} mosques collected, ${shiaSkipped} Shia skipped`,
       );
       return mosques;
     } catch (e) {
+      if (e instanceof SourceRateLimitError) throw e;
       if (attempt < retries) {
-        console.warn(`  ! Overpass attempt ${attempt} failed: ${(e as Error).message}. Retrying in 5s…`);
+        console.warn(
+          `  ! Overpass endpoint ${attempt}/${OVERPASS_URLS.length} failed: ${(e as Error).message}. Retrying in 5s…`,
+        );
         await sleep(5000);
       } else {
         throw e;

@@ -1,3 +1,4 @@
+import { fetchWithPolicy } from "./shared";
 /**
  * Muslim Association of Canada (MAC) scraper — centres.macnet.ca
  *
@@ -24,7 +25,7 @@ const SOURCE = "mac";
 
 async function fetchHtml(url: string): Promise<string | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithPolicy(url, {
       headers: {
         "User-Agent":
           "YaseenPrayerApp/2.0 (MAC mosque scraper; contact: zaki.alli2612@gmail.com)",
@@ -100,7 +101,7 @@ const KNOWN_SLUGS: { slug: string; name: string }[] = [
 //   athan:  div.prayer-start  (text node with "3:58 am")
 //   iqama:  div.prayer-jamaat (text node with "4:28 am")
 // Times are rendered server-side in the static HTML — no JS required.
-function parsePrayerTimesBlock(html: string): PrayerRow[] {
+export function parsePrayerTimesBlock(html: string): PrayerRow[] {
   const $ = cheerio.load(html);
   const rows: PrayerRow[] = [];
 

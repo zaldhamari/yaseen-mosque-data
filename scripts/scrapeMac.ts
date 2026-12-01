@@ -381,7 +381,5 @@ async function main(): Promise<void> {
   console.log("reconcile it into src/data/canadaMosques.json (dedup + fix broken entries) before shipping.");
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+// Retained for historical review; the tested source adapter owns publication.
+if(require.main===module) throw new Error("Retired command: use npm run scrape:canada and review the validated output");

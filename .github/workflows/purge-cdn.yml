@@ -18,5 +18,6 @@ jobs:
       - name: Purge jsDelivr cache
         run: |
           for f in vancouverMosques.json canadaMosques.json macMosques.json; do
-            curl -sf "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/src/data/$f" || true
+            curl --fail --show-error --silent --retry 3 --retry-all-errors \
+              "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/src/data/$f"
           done

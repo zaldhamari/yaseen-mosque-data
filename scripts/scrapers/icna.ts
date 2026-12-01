@@ -1,3 +1,4 @@
+import { fetchWithPolicy } from "./shared";
 /**
  * ICNA Canada scraper.
  *
@@ -113,7 +114,7 @@ const ICNA_LOCATIONS: IcnaLocation[] = [
 
 async function fetchHtml(url: string): Promise<string | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithPolicy(url, {
       headers: { "User-Agent": BROWSER_UA, Accept: "text/html" },
     });
     if (!res.ok) return null;
@@ -125,7 +126,7 @@ async function fetchHtml(url: string): Promise<string | null> {
 
 // Parse the prayer-row table layout used by ICNA sites
 // Each row: <div class="prayer-row"> ... name ... adhan ... iqamah ...
-function parsePrayerRows(html: string): PrayerRow[] {
+export function parsePrayerRows(html: string): PrayerRow[] {
   const $ = cheerio.load(html);
   const rows: PrayerRow[] = [];
 

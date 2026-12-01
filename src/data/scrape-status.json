@@ -1,0 +1,30 @@
+{
+  "attemptedAt": "2026-12-01T16:52:22.079Z",
+  "sourceStatus": {
+    "mac": {
+      "lastSuccessAt": "2026-12-01T16:51:33.952Z",
+      "records": 18,
+      "status": "success"
+    },
+    "icna": {
+      "lastSuccessAt": "2026-12-01T16:52:22.069Z",
+      "records": 8,
+      "status": "success"
+    },
+    "awqat": {
+      "lastSuccessAt": "2026-12-01T16:35:52.527Z",
+      "records": 37,
+      "status": "success"
+    }
+  },
+  "failed": [
+    {
+      "source": "openstreetmap",
+      "lastSuccessAt": null
+    },
+    {
+      "source": "bcma",
+      "lastSuccessAt": null
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { fetchWithPolicy } from "./shared";
 /**
  * BC Muslim Association (thebcma.com) scraper.
  *
@@ -22,7 +23,7 @@ const MAX_BRANCH_ID = 35;
 
 async function fetchBranchPage(id: number): Promise<string | null> {
   try {
-    const res = await fetch(`${BASE}/BranchProfile.aspx?BranchId=${id}`, {
+    const res = await fetchWithPolicy(`${BASE}/BranchProfile.aspx?BranchId=${id}`, {
       headers: {
         "User-Agent": "YaseenPrayerApp/2.0 (BCMA mosque scraper; contact: zaki.alli2612@gmail.com)",
       },
@@ -34,7 +35,7 @@ async function fetchBranchPage(id: number): Promise<string | null> {
   }
 }
 
-function parseBranchPage(html: string, branchId: number): CanadaMosque | null {
+export function parseBranchPage(html: string, branchId: number): CanadaMosque | null {
   const $ = cheerio.load(html);
 
   // Name — usually in the page heading or title

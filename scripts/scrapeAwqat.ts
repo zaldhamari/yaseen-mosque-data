@@ -1,3 +1,5 @@
+import { publishAtomically } from "./publishAtomically";
+import {fetchWithPolicy} from "./scrapers/shared";
 /**
  * Standalone data-collection script (run with `npm run scrape:mosques`).
  *
@@ -81,7 +83,20 @@ async function selectMasjid(page: Page, optionValue: string): Promise<void> {
 }
 
 async function scrapeMasjidPage(page: Page, id: string, name: string): Promise<ScrapedMasjid | null> {
-  await page.goto(SITE_URL, { waitUntil: "networkidle2" });
+  let navigationError: Error | null = null;
+  try {
+    await page.goto(SITE_URL, { waitUntil: "domcontentloaded" });
+  } catch (error) {
+    navigationError = error as Error;
+  }
+  try {
+    await page.waitForSelector("select", { timeout: 12_000 });
+  } catch {
+    console.warn(
+      `  ! ${name}: directory navigation failed (${navigationError?.message ?? "selector unavailable"}), skipping`,
+    );
+    return null;
+  }
   await selectMasjid(page, id);
 
   try {
@@ -96,6 +111,10 @@ async function scrapeMasjidPage(page: Page, id: string, name: string): Promise<S
 
   const slug = new URL(page.url()).pathname.replace("/masjid/", "");
   const html = await page.content();
+  return parseAwqatHtml(html,id,name,slug);
+}
+
+export function parseAwqatHtml(html: string,id: string,name: string,slug: string): ScrapedMasjid | null {
   const $ = cheerio.load(html);
 
   if (/Unable to load prayer times/i.test($("body").text())) {
@@ -131,11 +150,11 @@ async function scrapeMasjidPage(page: Page, id: string, name: string): Promise<S
 
     const times = rowText.match(/\d{1,2}:\d{2}\s*[AP]M/g) ?? [];
     if (label === "Jummah") {
-      jummah = times[0] ?? null;
+      jummah = [...new Set([...(jummah ? jummah.split(" / ") : []),...times])].join(" / ") || null;
       return;
     }
     if (times.length === 0) return; // masjid publishes no time for this salat
-    rows.push({ salat: label, adhan: times[0], iqamah: times[1] ?? times[0] });
+    rows.push({ salat: label, adhan: times[0], iqamah: times[1] ?? null });
   });
 
   return {
@@ -152,13 +171,14 @@ async function scrapeMasjidPage(page: Page, id: string, name: string): Promise<S
 
 async function geocodeOnce(query: string): Promise<{ latitude: number; longitude: number } | null> {
   const params = new URLSearchParams({ q: query, format: "json", limit: "1" });
-  const response = await fetch(`${NOMINATIM_URL}?${params.toString()}`, {
+  const response = await fetchWithPolicy(`${NOMINATIM_URL}?${params.toString()}`, {
     headers: { "User-Agent": NOMINATIM_USER_AGENT },
   });
   if (!response.ok) return null;
   const results = (await response.json()) as { lat: string; lon: string }[];
   if (!results.length) return null;
-  return { latitude: parseFloat(results[0].lat), longitude: parseFloat(results[0].lon) };
+  const latitude=Number(results[0].lat),longitude=Number(results[0].lon);
+  return Number.isFinite(latitude)&&Math.abs(latitude)<=90&&Number.isFinite(longitude)&&Math.abs(longitude)<=180 ? {latitude,longitude} : null;
 }
 
 /** Strips unit/suite prefixes and suffixes (e.g. "204-7060 Waltham Ave" -> "7060 Waltham Ave", "24 Ave #61" -> "24 Ave") that Nominatim otherwise fails to match. */
@@ -202,21 +222,33 @@ async function main(): Promise<void> {
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
   });
   const page = await browser.newPage();
+  page.setDefaultNavigationTimeout(30000);
   await page.setUserAgent(
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) YaseenPrayerApp/1.0"
   );
 
   console.log(`Loading ${SITE_URL} ...`);
-  await page.goto(SITE_URL, { waitUntil: "networkidle2" });
+  await page.goto(SITE_URL, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("select", { timeout: 12_000 });
   const options = await readMasjidOptions(page);
   console.log(`Found ${options.length} masjids in the directory.`);
+  await page.close();
 
   const scraped: ScrapedMasjid[] = [];
   for (const option of options) {
     if (/^test masjid$/i.test(option.name)) continue; // exclude the site's placeholder test entry
     console.log(`Scraping "${option.name}"...`);
-    const result = await scrapeMasjidPage(page, option.id, option.name);
-    if (result) scraped.push(result);
+    const mosquePage = await browser.newPage();
+    mosquePage.setDefaultNavigationTimeout(30_000);
+    await mosquePage.setUserAgent(
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) YaseenPrayerApp/1.0",
+    );
+    try {
+      const result = await scrapeMasjidPage(mosquePage, option.id, option.name);
+      if (result) scraped.push(result);
+    } finally {
+      await mosquePage.close();
+    }
     await sleep(400); // be a polite, low-frequency visitor
   }
 
@@ -240,15 +272,18 @@ async function main(): Promise<void> {
     await sleep(1100); // respect Nominatim's 1 request/second usage policy
   }
 
+  let previousCount = 0;
+  try { previousCount = JSON.parse(await fs.readFile(OUTPUT_PATH,"utf8")).mosques.length; } catch { /* initial scrape */ }
+  if (!output.length || output.length < Math.ceil(previousCount*0.8)) throw new Error("Awqat yield below safety floor; previous file retained");
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(
+  await publishAtomically(
     OUTPUT_PATH,
     JSON.stringify({ scrapedAt: new Date().toISOString(), mosques: output }, null, 2)
   );
   console.log(`Wrote ${output.length} mosques to ${OUTPUT_PATH}`);
 }
 
-main().catch((error) => {
+if (require.main === module) main().catch((error) => {
   console.error(error);
   process.exit(1);
 });

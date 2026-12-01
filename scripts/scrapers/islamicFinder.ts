@@ -104,7 +104,7 @@ function parseMosqueCards(
 
 // ── Prayer times parser ─────────────────────────────────────────────────────
 
-function parsePrayerTimesFromHtml(html: string): PrayerRow[] {
+export function parsePrayerTimesFromHtml(html: string): PrayerRow[] {
   const $ = cheerio.load(html);
   const rows: PrayerRow[] = [];
   const PRAYER_NAMES = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Zuhr"];

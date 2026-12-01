@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-01T13:48:31.196Z",
+  "scrapedAt": "2026-12-01T16:35:52.527Z",
   "mosques": [
     {
       "id": "979b2ff1-f133-443a-a808-e05ad4273a14",
@@ -12,8 +12,39 @@
       },
       "organization": null,
       "website": null,
-      "prayerTimes": [],
-      "jummah": null
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:11 AM",
+          "iqamah": "7:45 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "8:45 AM",
+          "iqamah": null
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:02 PM",
+          "iqamah": "1:45 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:58 PM",
+          "iqamah": "3:15 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:17 PM",
+          "iqamah": "5:22 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:52 PM",
+          "iqamah": "8:00 PM"
+        }
+      ],
+      "jummah": "1:30 PM"
     },
     {
       "id": "a71534e1-caa0-429a-a5c3-e102b4bdce0d",
@@ -49,7 +80,7 @@
         {
           "salat": "Sunrise",
           "adhan": "7:45 AM",
-          "iqamah": "7:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -94,7 +125,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:46 AM",
-          "iqamah": "8:46 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -139,7 +170,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -162,7 +193,7 @@
           "iqamah": "7:40 PM"
         }
       ],
-      "jummah": "1:15 PM"
+      "jummah": "1:15 PM / 2:15 PM"
     },
     {
       "id": "5a7c9ed9-23f9-4ea2-8503-0944ade1ea5d",
@@ -184,7 +215,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -207,7 +238,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:35 PM"
+      "jummah": "1:35 PM / 2:30 PM"
     },
     {
       "id": "a71546cc-d9c5-4441-9407-0d286992c44f",
@@ -229,7 +260,7 @@
         {
           "salat": "Sunrise",
           "adhan": "7:45 AM",
-          "iqamah": "7:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -252,7 +283,7 @@
           "iqamah": "7:50 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "2a182e04-7959-4b22-b8a1-4b575c8c825c",
@@ -271,7 +302,7 @@
         {
           "salat": "Sunrise",
           "adhan": "9:11 AM",
-          "iqamah": "9:11 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -330,7 +361,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -375,7 +406,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -398,7 +429,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "e7bfc68e-552f-4921-851a-cf64127aec31",
@@ -420,7 +451,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:46 AM",
-          "iqamah": "8:46 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -462,7 +493,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -507,7 +538,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -552,7 +583,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -575,7 +606,7 @@
           "iqamah": "7:30 PM"
         }
       ],
-      "jummah": "1:00 PM"
+      "jummah": "1:00 PM / 2:15 PM"
     },
     {
       "id": "b5e1a759-5980-4347-be43-8723e3dcaa72",
@@ -583,8 +614,8 @@
       "address": "7375 144 Street, Surrey, British Columbia, Canada",
       "city": "Surrey",
       "coordinates": {
-        "latitude": 49.1132092,
-        "longitude": -122.8233572
+        "latitude": 49.0584489,
+        "longitude": -122.823309
       },
       "organization": null,
       "website": null,
@@ -597,7 +628,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -620,7 +651,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "1c6309c5-5dda-4f37-9cbe-d9801190da4d",
@@ -642,7 +673,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:48 AM",
-          "iqamah": "8:48 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -687,7 +718,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -710,7 +741,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "1616938b-4503-4f9a-8d36-2dc6f5419d85",
@@ -732,7 +763,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:44 AM",
-          "iqamah": "8:44 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -755,7 +786,7 @@
           "iqamah": "7:30 PM"
         }
       ],
-      "jummah": "1:50 PM"
+      "jummah": "1:50 PM / 2:30 PM"
     },
     {
       "id": "55e77293-56c3-45c2-a6a8-ba374b5eabbb",
@@ -777,7 +808,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:42 AM",
-          "iqamah": "8:42 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -800,7 +831,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "65059b19-8a2c-4aa2-b40b-d26696fa827c",
@@ -822,7 +853,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -864,7 +895,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -887,7 +918,7 @@
           "iqamah": "7:30 PM"
         }
       ],
-      "jummah": "1:20 PM"
+      "jummah": "1:20 PM / 2:15 PM"
     },
     {
       "id": "a5482569-9b79-47c8-b2de-4fda4ac81931",
@@ -909,7 +940,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -954,7 +985,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -977,7 +1008,7 @@
           "iqamah": "7:40 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "30095751-d33a-4daa-963b-a56d38cdb261",
@@ -999,7 +1030,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1022,7 +1053,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "8f21a37a-a674-4e8d-bfbf-6626d355ddcd",
@@ -1044,7 +1075,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1067,7 +1098,7 @@
           "iqamah": "6:55 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:45 PM"
     },
     {
       "id": "96ac3382-aef7-4710-a187-7002ba7f4323",
@@ -1089,7 +1120,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:44 AM",
-          "iqamah": "8:44 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1112,7 +1143,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:00 PM / 2:30 PM"
     },
     {
       "id": "01b11b55-7156-4559-a05c-e1534d99d943",
@@ -1131,7 +1162,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1154,7 +1185,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "e2fb4334-c87a-4372-9761-8a06627305c2",
@@ -1162,8 +1193,8 @@
       "address": "15515 24 Ave #61, Surrey, British Columbia, Canada",
       "city": "Surrey",
       "coordinates": {
-        "latitude": 49.0464944,
-        "longitude": -122.7919345
+        "latitude": 49.045875,
+        "longitude": -122.7927916
       },
       "organization": null,
       "website": "https://whiterockmuslims.com/prayer-services",
@@ -1190,7 +1221,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:46 AM",
-          "iqamah": "8:46 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1213,7 +1244,7 @@
           "iqamah": "7:30 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:10 PM"
     },
     {
       "id": "dba7e795-3213-44a1-b8b6-c0c6d49f4126",
@@ -1226,8 +1257,39 @@
       },
       "organization": null,
       "website": "https://pakcanbc.com/al-jamia-masjid-vancouver",
-      "prayerTimes": [],
-      "jummah": null
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:10 AM",
+          "iqamah": "7:15 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "8:46 AM",
+          "iqamah": null
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:02 PM",
+          "iqamah": "1:12 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:58 PM",
+          "iqamah": "5:10 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:16 PM",
+          "iqamah": "5:21 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:53 PM",
+          "iqamah": "8:00 PM"
+        }
+      ],
+      "jummah": "1:30 PM / 2:15 PM"
     },
     {
       "id": "eae4e528-be10-493f-abe6-b96f0125a74a",
@@ -1246,7 +1308,7 @@
         {
           "salat": "Sunrise",
           "adhan": "7:46 AM",
-          "iqamah": "7:46 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1282,8 +1344,39 @@
       },
       "organization": "Muslim Association of Canada",
       "website": "http://www.macvancouver.ca/",
-      "prayerTimes": [],
-      "jummah": null
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:55 AM",
+          "iqamah": "7:30 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "8:43 AM",
+          "iqamah": null
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:04 PM",
+          "iqamah": "1:45 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:01 PM",
+          "iqamah": "4:00 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:19 PM",
+          "iqamah": "5:24 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "7:01 PM",
+          "iqamah": "8:00 PM"
+        }
+      ],
+      "jummah": "1:30 PM"
     },
     {
       "id": "28e9a078-c04d-43d6-a4de-3037697c34ab",
@@ -1305,7 +1398,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:46 AM",
-          "iqamah": "8:46 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1350,7 +1443,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:45 AM",
-          "iqamah": "8:45 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1373,7 +1466,7 @@
           "iqamah": "7:30 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:30 PM"
     },
     {
       "id": "8ed441dc-0d3f-45b8-860f-2032a10f334f",
@@ -1395,7 +1488,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:43 AM",
-          "iqamah": "8:43 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1440,7 +1533,7 @@
         {
           "salat": "Sunrise",
           "adhan": "8:47 AM",
-          "iqamah": "8:47 AM"
+          "iqamah": null
         },
         {
           "salat": "Dhuhr",
@@ -1463,7 +1556,7 @@
           "iqamah": "8:00 PM"
         }
       ],
-      "jummah": "1:30 PM"
+      "jummah": "1:30 PM / 2:10 PM"
     }
   ]
 }
