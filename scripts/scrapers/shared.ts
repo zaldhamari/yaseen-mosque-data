@@ -61,22 +61,52 @@ export function isShiaMosque(name: string): boolean {
   return SHIA_KEYWORDS.some((re) => re.test(name));
 }
 
-// ── Nominatim geocoding ─────────────────────────────────────────────────────
-const NOMINATIM = "https://nominatim.openstreetmap.org/search";
+// ── Operator-configured geocoding ───────────────────────────────────────────
+// Public Nominatim is intentionally not a default build dependency. Operators
+// may provide an authorized HTTPS-compatible endpoint (Nominatim-shaped JSON).
+const GEOCODER_ENDPOINT = process.env.YASEEN_GEOCODER_ENDPOINT?.trim() || null;
 const UA =
-  "YaseenPrayerApp/2.0 (canada-scraper; contact: zaki.alli2612@gmail.com)";
+  "YaseenPrayerApp/2.0 (mosque-data scraper; contact: zaki.alli2612@gmail.com)";
+
+export function normalizeCoordinateKey(name: string, address: string): string {
+  return `${name.trim().toLowerCase().replace(/\s+/g, " ")}|${address
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")}`;
+}
+
+export function coordinateCache<T extends { name: string; address: string; coordinates: CanadaMosque["coordinates"] }>(
+  rows: T[],
+): Map<string, NonNullable<CanadaMosque["coordinates"]>> {
+  const cache = new Map<string, NonNullable<CanadaMosque["coordinates"]>>();
+  for (const row of rows) {
+    if (row.coordinates) cache.set(normalizeCoordinateKey(row.name, row.address), row.coordinates);
+  }
+  return cache;
+}
+
+export function cachedCoordinates(
+  cache: Map<string, NonNullable<CanadaMosque["coordinates"]>>,
+  name: string,
+  address: string,
+) {
+  return cache.get(normalizeCoordinateKey(name, address)) ?? null;
+}
 
 export async function geocode(
   address: string,
 ): Promise<{ latitude: number; longitude: number } | null> {
-  if (!address) return null;
+  if (!address || !GEOCODER_ENDPOINT) return null;
   try {
+    const endpoint = new URL(GEOCODER_ENDPOINT);
+    if (endpoint.protocol !== "https:") return null;
     const params = new URLSearchParams({
       q: address,
       format: "json",
       limit: "1",
     });
-    const res = await fetchWithPolicy(`${NOMINATIM}?${params}`, {
+    endpoint.search = endpoint.search ? `${endpoint.search}&${params}` : params.toString();
+    const res = await fetchWithPolicy(endpoint.toString(), {
       headers: { "User-Agent": UA },
     });
     if (!res.ok) return null;
@@ -95,7 +125,7 @@ export async function geocode(
   }
 }
 
-/** Strip suite/unit prefixes that confuse Nominatim: "204-7060 Main St" → "7060 Main St" */
+/** Strip suite/unit prefixes that can confuse address geocoders. */
 export function simplifyAddress(address: string): string {
   return address
     .replace(/^[a-zA-Z0-9]+-(\d)/, "$1")

@@ -1,5 +1,9 @@
 import { publishAtomically } from "./publishAtomically";
-import {fetchWithPolicy} from "./scrapers/shared";
+import {
+  cachedCoordinates,
+  coordinateCache,
+  geocodeWithFallback,
+} from "./scrapers/shared";
 /**
  * Standalone data-collection script (run with `npm run scrape:mosques`).
  *
@@ -29,9 +33,6 @@ import puppeteer, { Browser, Page } from "puppeteer";
 import * as cheerio from "cheerio";
 
 const SITE_URL = "https://www.awqat.net/";
-const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
-// Nominatim's usage policy requires a descriptive User-Agent and a max of 1 request/second.
-const NOMINATIM_USER_AGENT = "YaseenPrayerApp/1.0 (data collection script; contact: infoawqat@gmail.com)";
 const OUTPUT_PATH = path.join(__dirname, "..", "src", "data", "vancouverMosques.json");
 
 interface ScrapedPrayerRow {
@@ -169,46 +170,6 @@ export function parseAwqatHtml(html: string,id: string,name: string,slug: string
   };
 }
 
-async function geocodeOnce(query: string): Promise<{ latitude: number; longitude: number } | null> {
-  const params = new URLSearchParams({ q: query, format: "json", limit: "1" });
-  const response = await fetchWithPolicy(`${NOMINATIM_URL}?${params.toString()}`, {
-    headers: { "User-Agent": NOMINATIM_USER_AGENT },
-  });
-  if (!response.ok) return null;
-  const results = (await response.json()) as { lat: string; lon: string }[];
-  if (!results.length) return null;
-  const latitude=Number(results[0].lat),longitude=Number(results[0].lon);
-  return Number.isFinite(latitude)&&Math.abs(latitude)<=90&&Number.isFinite(longitude)&&Math.abs(longitude)<=180 ? {latitude,longitude} : null;
-}
-
-/** Strips unit/suite prefixes and suffixes (e.g. "204-7060 Waltham Ave" -> "7060 Waltham Ave", "24 Ave #61" -> "24 Ave") that Nominatim otherwise fails to match. */
-function withoutUnitNumber(address: string): string {
-  return address
-    .replace(/^[a-zA-Z0-9]+-(\d)/, "$1") // leading "204-7060" -> "7060"
-    .replace(/#\s*[a-zA-Z0-9]+\s*/g, "") // "#61" anywhere
-    .replace(/\bunit\s+[a-zA-Z0-9]+\b/gi, "") // "Unit 123"
-    .replace(/\s{2,}/g, " ")
-    .trim();
-}
-
-async function geocodeAddress(address: string): Promise<{ latitude: number; longitude: number } | null> {
-  if (!address) return null;
-  try {
-    const direct = await geocodeOnce(address);
-    if (direct) return direct;
-
-    const simplified = withoutUnitNumber(address);
-    if (simplified !== address) {
-      await sleep(1100);
-      return await geocodeOnce(simplified);
-    }
-    return null;
-  } catch (error) {
-    console.warn(`  ! geocoding failed for "${address}":`, error);
-    return null;
-  }
-}
-
 function extractCity(address: string): string {
   const parts = address.split(",").map((p) => p.trim());
   // "<street>, <city>, British Columbia, Canada" -> take the second-to-last-but-one segment.
@@ -253,11 +214,16 @@ async function main(): Promise<void> {
   }
 
   await browser.close();
-  console.log(`Scraped ${scraped.length} masjid pages. Geocoding addresses via Nominatim...`);
+  console.log(`Scraped ${scraped.length} masjid pages. Resolving coordinates from cache/provider...`);
+
+  let previous: { mosques: OutputMosque[] } = { mosques: [] };
+  try { previous = JSON.parse(await fs.readFile(OUTPUT_PATH, "utf8")); } catch { /* initial scrape */ }
+  const previousCoordinates = coordinateCache(previous.mosques);
 
   const output: OutputMosque[] = [];
   for (const masjid of scraped) {
-    const coordinates = await geocodeAddress(masjid.address);
+    let coordinates = cachedCoordinates(previousCoordinates, masjid.name, masjid.address);
+    if (!coordinates) coordinates = await geocodeWithFallback(masjid.address);
     output.push({
       id: masjid.id,
       name: masjid.name,
@@ -269,7 +235,6 @@ async function main(): Promise<void> {
       prayerTimes: masjid.prayerTimes,
       jummah: masjid.jummah,
     });
-    await sleep(1100); // respect Nominatim's 1 request/second usage policy
   }
 
   let previousCount = 0;

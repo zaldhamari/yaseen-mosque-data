@@ -16,6 +16,8 @@ import * as cheerio from "cheerio";
 import {
   CanadaMosque,
   PrayerRow,
+  cachedCoordinates,
+  coordinateCache,
   geocodeWithFallback,
   isShiaMosque,
   sleep,
@@ -201,9 +203,10 @@ function parseJummah(html: string): string | null {
   return m ? normalizeTime(m[1]) : null;
 }
 
-export async function scrapeICNA(): Promise<CanadaMosque[]> {
+export async function scrapeICNA(previous: CanadaMosque[] = []): Promise<CanadaMosque[]> {
   console.log("🕌 Scraping ICNA Canada…");
   const mosques: CanadaMosque[] = [];
+  const previousCoordinates = coordinateCache(previous);
 
   for (const loc of ICNA_LOCATIONS) {
     if (isShiaMosque(loc.name)) continue;
@@ -225,7 +228,8 @@ export async function scrapeICNA(): Promise<CanadaMosque[]> {
     // Geocode the address
     let coordinates: { latitude: number; longitude: number } | null = null;
     if (loc.address) {
-      coordinates = await geocodeWithFallback(`${loc.address}, Canada`);
+      coordinates = cachedCoordinates(previousCoordinates, loc.name, loc.address);
+      if (!coordinates) coordinates = await geocodeWithFallback(`${loc.address}, Canada`);
       if (coordinates) await sleep(1100);
     }
 

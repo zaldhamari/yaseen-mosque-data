@@ -13,6 +13,8 @@ import * as cheerio from "cheerio";
 import {
   CanadaMosque,
   PrayerRow,
+  cachedCoordinates,
+  coordinateCache,
   geocodeWithFallback,
   isShiaMosque,
   sleep,
@@ -179,10 +181,11 @@ function guessProvince(name: string, slug: string): string {
 }
 
 // ── Main export ─────────────────────────────────────────────────────────────
-export async function scrapeMAC(): Promise<CanadaMosque[]> {
+export async function scrapeMAC(previous: CanadaMosque[] = []): Promise<CanadaMosque[]> {
   console.log("🕌 Scraping MAC (centres.macnet.ca)…");
   const centres = await fetchCentreSlugs();
   const mosques: CanadaMosque[] = [];
+  const previousCoordinates = coordinateCache(previous);
 
   for (const centre of centres) {
     if (isShiaMosque(centre.name)) {
@@ -211,7 +214,8 @@ export async function scrapeMAC(): Promise<CanadaMosque[]> {
     if (address) {
       const parts = address.split(",").map((p) => p.trim());
       if (parts.length >= 2) city = parts[parts.length - 2] ?? "";
-      coordinates = await geocodeWithFallback(`${address}, Canada`);
+      coordinates = cachedCoordinates(previousCoordinates, centre.name, address);
+      if (!coordinates) coordinates = await geocodeWithFallback(`${address}, Canada`);
       if (coordinates) await sleep(1100);
     }
 

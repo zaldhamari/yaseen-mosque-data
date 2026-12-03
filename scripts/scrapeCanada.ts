@@ -301,7 +301,7 @@ async function main() {
   // 2. BCMA — BC mosques with real iqama times
   if (!opts.skipBcma) {
     try {
-      const bcma = await scrapeBCMA();
+      const bcma = await scrapeBCMA(previous.mosques.filter((row) => row.source === "bcma"));
       acceptSource("bcma", bcma);
       console.log(`  BCMA: ${bcma.length} branches\n`);
     } catch (error) {
@@ -312,7 +312,7 @@ async function main() {
   // 3. MAC — 23 centres across AB/ON/QC/BC with athan + iqama times
   if (!opts.skipMac) {
     try {
-      const mac = await scrapeMAC();
+      const mac = await scrapeMAC(previous.mosques.filter((row) => row.source === "mac"));
       acceptSource("mac", mac);
       console.log(`  MAC: ${mac.length} centres\n`);
     } catch (e) {
@@ -323,7 +323,7 @@ async function main() {
   // 4. ICNA — 10 locations across ON/AB/NL with iqama times
   if (!opts.skipIcna) {
     try {
-      const icna = await scrapeICNA();
+      const icna = await scrapeICNA(previous.mosques.filter((row) => row.source === "icna"));
       acceptSource("icna", icna);
       console.log(`  ICNA: ${icna.length} locations\n`);
     } catch (e) {

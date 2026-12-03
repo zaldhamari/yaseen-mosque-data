@@ -14,7 +14,7 @@ import { fetchWithPolicy } from "./shared";
  */
 
 import * as cheerio from "cheerio";
-import { CanadaMosque, PrayerRow, geocodeWithFallback, isShiaMosque, sleep, normalizeTime } from "./shared";
+import { CanadaMosque, PrayerRow, cachedCoordinates, coordinateCache, geocodeWithFallback, isShiaMosque, sleep, normalizeTime } from "./shared";
 
 const BASE = "https://thebcma.com";
 const SOURCE = "bcma";
@@ -130,9 +130,10 @@ export function parseBranchPage(html: string, branchId: number): CanadaMosque | 
   };
 }
 
-export async function scrapeBCMA(): Promise<CanadaMosque[]> {
+export async function scrapeBCMA(previous: CanadaMosque[] = []): Promise<CanadaMosque[]> {
   console.log("🕌 Scraping BCMA (thebcma.com)…");
   const mosques: CanadaMosque[] = [];
+  const previousCoordinates = coordinateCache(previous);
 
   for (let id = 1; id <= MAX_BRANCH_ID; id++) {
     console.log(`  Branch ${id}/${MAX_BRANCH_ID}`);
@@ -144,9 +145,10 @@ export async function scrapeBCMA(): Promise<CanadaMosque[]> {
 
     // Geocode address
     if (mosque.address) {
-      mosque.coordinates = await geocodeWithFallback(`${mosque.address}, British Columbia, Canada`);
+      mosque.coordinates = cachedCoordinates(previousCoordinates, mosque.name, mosque.address);
+      if (!mosque.coordinates) mosque.coordinates = await geocodeWithFallback(`${mosque.address}, British Columbia, Canada`);
       if (mosque.coordinates) {
-        await sleep(1100); // Nominatim 1 req/s
+        await sleep(1100); // preserve the shared provider pacing budget
       }
     }
 

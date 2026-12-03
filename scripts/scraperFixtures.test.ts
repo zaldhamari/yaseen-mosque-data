@@ -12,6 +12,9 @@ import { parsePrayerTimesFromHtml } from "./scrapers/islamicFinder";
 import { parseAwqatHtml } from "./scrapeAwqat";
 import { resolveCoords, fetchOverpassMosques } from "./scrapers/overpass";
 import {
+  cachedCoordinates,
+  coordinateCache,
+  geocodeWithFallback,
   normalizeTime,
   fetchWithPolicy,
   normalizePublishableMosque,
@@ -54,6 +57,36 @@ test("Awqat preserves multiple Jummah and never fabricates Iqama from Adhan", ()
     "slug",
   );
   assert.equal(single?.prayerTimes[0].iqamah, null);
+});
+
+test("coordinate reuse requires the same normalized identity and address", () => {
+  const cache = coordinateCache([
+    {
+      name: "Al Noor Mosque",
+      address: "123 Main St, Vancouver, BC",
+      coordinates: { latitude: 49.25, longitude: -123.1 },
+    },
+  ]);
+  assert.deepEqual(
+    cachedCoordinates(cache, " AL NOOR MOSQUE ", "123   Main St, Vancouver, BC"),
+    { latitude: 49.25, longitude: -123.1 },
+  );
+  assert.equal(cachedCoordinates(cache, "Al Noor Mosque", "456 Main St, Vancouver, BC"), null);
+});
+
+test("geocoding is disabled without an operator endpoint", async () => {
+  const original = globalThis.fetch;
+  try {
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls++;
+      return new Response("[]", { status: 200 });
+    };
+    assert.equal(await geocodeWithFallback("123 Main St, Vancouver, BC"), null);
+    assert.equal(calls, 0);
+  } finally {
+    globalThis.fetch = original;
+  }
 });
 test("empty sources produce no prayer rows", () => {
   assert.deepEqual(parsePrayerTimesBlock(fixture("empty.html")), []);

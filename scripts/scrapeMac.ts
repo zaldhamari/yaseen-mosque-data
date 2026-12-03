@@ -23,10 +23,8 @@
  *      being scraped).
  *   3. Visits every URL, follows redirects, and scrapes name/address/phone/
  *      prayer times/jummah with the shared-template parser.
- *   4. Geocodes new/changed addresses via Nominatim (serial requests, 1
- *      req/sec, matching scrapeAwqat.ts's convention and Nominatim's usage
- *      policy) — and on any failure, falls back to the *previous* cached
- *      coordinates for that slug rather than dropping them.
+ *   4. Reuses coordinates only for the same normalized name+address, and
+ *      optionally geocodes new addresses through the configured provider.
  *   5. Writes src/data/macMosques.json, shaped like vancouverMosques.json:
  *      { scrapedAt, mosques: [...] }. This is a bundled, offline "last
  *      known good" snapshot; canadaMosques.json is the merged dataset the
@@ -42,9 +40,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import puppeteer, { Browser, Page } from "puppeteer";
 import * as cheerio from "cheerio";
+import { cachedCoordinates, coordinateCache, geocodeWithFallback } from "./scrapers/shared";
 
-const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
-const NOMINATIM_USER_AGENT = "YaseenPrayerApp/1.0 (data collection script; contact: infoawqat@gmail.com)";
 const OUTPUT_PATH = path.join(__dirname, "..", "src", "data", "macMosques.json");
 const SEED_CAPTURED_AT = "2026-07-06";
 
@@ -236,43 +233,6 @@ async function scrapeCentrePage(
   };
 }
 
-async function geocodeOnce(query: string): Promise<{ latitude: number; longitude: number } | null> {
-  const params = new URLSearchParams({ q: query, format: "json", limit: "1" });
-  const response = await fetch(`${NOMINATIM_URL}?${params.toString()}`, {
-    headers: { "User-Agent": NOMINATIM_USER_AGENT },
-  });
-  if (!response.ok) return null;
-  const results = (await response.json()) as { lat: string; lon: string }[];
-  if (!results.length) return null;
-  return { latitude: parseFloat(results[0].lat), longitude: parseFloat(results[0].lon) };
-}
-
-function withoutUnitNumber(address: string): string {
-  return address
-    .replace(/^[a-zA-Z0-9]+-(\d)/, "$1")
-    .replace(/#\s*[a-zA-Z0-9]+\s*/g, "")
-    .replace(/\bunit\s+[a-zA-Z0-9]+\b/gi, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-}
-
-async function geocodeAddress(address: string | null): Promise<{ latitude: number; longitude: number } | null> {
-  if (!address) return null;
-  try {
-    const direct = await geocodeOnce(address);
-    if (direct) return direct;
-    const simplified = withoutUnitNumber(address);
-    if (simplified !== address) {
-      await sleep(1100);
-      return await geocodeOnce(simplified);
-    }
-    return null;
-  } catch (error) {
-    console.warn(`  ! geocoding failed for "${address}":`, error);
-    return null;
-  }
-}
-
 async function loadPreviousSnapshot(): Promise<Map<string, OutputMosque>> {
   const bySlug = new Map<string, OutputMosque>();
   try {
@@ -287,6 +247,9 @@ async function loadPreviousSnapshot(): Promise<Map<string, OutputMosque>> {
 
 async function main(): Promise<void> {
   const previous = await loadPreviousSnapshot();
+  const previousCoordinates = coordinateCache(
+    [...previous.values()].filter((entry) => entry.address) as Array<OutputMosque & { address: string }>,
+  );
 
   console.log("Launching headless browser...");
   const browser: Browser = await puppeteer.launch({
@@ -330,7 +293,7 @@ async function main(): Promise<void> {
   }
 
   await browser.close();
-  console.log(`Scraped ${scraped.length}/${targets.length} chapter pages. Geocoding addresses via Nominatim...`);
+  console.log(`Scraped ${scraped.length}/${targets.length} chapter pages. Resolving coordinates from cache/provider...`);
 
   const output: OutputMosque[] = [];
   for (const centre of scraped) {
@@ -338,14 +301,8 @@ async function main(): Promise<void> {
     let coordinates: { latitude: number; longitude: number } | null = null;
 
     if (centre.address) {
-      coordinates = await geocodeAddress(centre.address);
-      await sleep(1100); // respect Nominatim's 1 request/second usage policy
-    }
-    // Fall back to the last-known-good coordinates if this run couldn't geocode
-    // (e.g. Nominatim hiccup, address text changed slightly) — never regress to null
-    // if we previously had a good value.
-    if (!coordinates && prev?.coordinates) {
-      coordinates = prev.coordinates;
+      coordinates = cachedCoordinates(previousCoordinates, centre.name, centre.address);
+      if (!coordinates) coordinates = await geocodeWithFallback(centre.address);
     }
 
     output.push({
