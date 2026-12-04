@@ -1,0 +1,704 @@
+[
+  {
+    "id": "us_verified_plano_iacc",
+    "name": "Plano Masjid (Islamic Association of Collin County)",
+    "province": "TX",
+    "city": "Plano",
+    "address": "6401 Independence Parkway, Plano, TX 75023",
+    "coordinates": {
+      "latitude": 33.05950604305,
+      "longitude": -96.750636483849
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://planomasjid.org/contact-us/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_902564780",
+    "name": "East Plano Islamic Center",
+    "province": "TX",
+    "city": "Plano",
+    "address": "4700 14th Street, Plano, TX 75074",
+    "coordinates": {
+      "latitude": 33.0098878,
+      "longitude": -96.6467899
+    },
+    "organization": null,
+    "website": "https://epicmasjid.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_richardson_diyanet",
+    "name": "Dallas Diyanet Mosque",
+    "province": "TX",
+    "city": "Richardson",
+    "address": "1100 E Campbell Road #100, Richardson, TX 75081",
+    "coordinates": {
+      "latitude": 32.975201041843,
+      "longitude": -96.706194471888
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://tarfdallas.com/prayer-times/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_1130995547",
+    "name": "IALFM Mosque",
+    "province": "TX",
+    "city": "Flower Mound",
+    "address": "3430 Peters Colony Road, Flower Mound, TX 75022",
+    "coordinates": {
+      "latitude": 33.0354077,
+      "longitude": -97.0830104
+    },
+    "organization": null,
+    "website": "https://ialfm.org/prayer-times/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_houghton_mtu",
+    "name": "Michigan Tech MSA Community Center",
+    "province": "MI",
+    "city": "Houghton",
+    "address": "2001 Woodmar Drive, Houghton, MI 49931",
+    "coordinates": {
+      "latitude": 47.112146018305,
+      "longitude": -88.537201741245
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://msa.mtu.edu/prayer-times/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null,
+    "note": "First floor, second door on the left. Michigan Tech ID required for entry outside staffed times."
+  },
+  {
+    "id": "us_verified_sterling_heights_mcm",
+    "name": "Muslim Community of Michigan",
+    "province": "MI",
+    "city": "Sterling Heights",
+    "address": "38810 Ryan Road, Sterling Heights, MI 48310",
+    "coordinates": {
+      "latitude": 42.577524346982,
+      "longitude": -83.070189778233
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://mcmmasjid.org/contact-us/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_dearborn_alhuda",
+    "name": "Al-Huda Islamic Association (Warren Avenue)",
+    "province": "MI",
+    "city": "Dearborn",
+    "address": "8835 W Warren Avenue, Dearborn, MI 48126",
+    "coordinates": {
+      "latitude": 42.344498977085,
+      "longitude": -83.154298124354
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://www.alhudamosque.org/services",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_detroit_icd",
+    "name": "Islamic Center of Detroit",
+    "province": "MI",
+    "city": "Detroit",
+    "address": "14350 Tireman Street, Detroit, MI 48228",
+    "coordinates": {
+      "latitude": 42.351198496762,
+      "longitude": -83.183858027306
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://us.mohid.co/mi/detroit/icd",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_node_3784213865",
+    "name": "Masjid Manhattan",
+    "province": "NY",
+    "city": "New York",
+    "address": "30 Cliff Street, New York, NY 10038",
+    "coordinates": {
+      "latitude": 40.708192,
+      "longitude": -74.0050705
+    },
+    "organization": null,
+    "website": "https://masjidmanhattan.com/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_282273301",
+    "name": "Masjid Al Jama",
+    "province": "NY",
+    "city": "Queens",
+    "address": "94-17 102nd Street, Queens, NY 11416",
+    "coordinates": {
+      "latitude": 40.6887844,
+      "longitude": -73.8419779
+    },
+    "organization": null,
+    "website": "https://wwwaljamamasjid.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_lake_forest_rahma",
+    "name": "Rahma Center",
+    "province": "CA",
+    "city": "Lake Forest",
+    "address": "27121 Towne Centre Drive, Lake Forest, CA 92610",
+    "coordinates": {
+      "latitude": 33.680578251232,
+      "longitude": -117.677479859354
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://therahmacenter.org/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_lomita_al_noor",
+    "name": "Masjid Al-Noor (Islamic Center of South Bay)",
+    "province": "CA",
+    "city": "Lomita",
+    "address": "25816 Walnut Street, Lomita, CA 90717",
+    "coordinates": {
+      "latitude": 33.788691681138,
+      "longitude": -118.3119647793
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://masjidalnoor.org/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_node_8403520487",
+    "name": "King Fahad Mosque",
+    "province": "CA",
+    "city": "Culver City",
+    "address": "10980 Washington Boulevard, Culver City, CA 90232",
+    "coordinates": {
+      "latitude": 34.0115344,
+      "longitude": -118.4102487
+    },
+    "organization": null,
+    "website": "https://kingfahadmosque.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_relation_6336076",
+    "name": "Islamic Center of Southern California",
+    "province": "CA",
+    "city": "Los Angeles",
+    "address": "434 South Vermont Avenue, Los Angeles, CA 90020",
+    "coordinates": {
+      "latitude": 34.0664084,
+      "longitude": -118.291235
+    },
+    "organization": null,
+    "website": "https://islamiccenter.com/prayer/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_225451717",
+    "name": "All Dulles Area Muslim Society Center",
+    "province": "VA",
+    "city": "Sterling",
+    "address": "46903 Sugarland Road, Sterling, VA 20164",
+    "coordinates": {
+      "latitude": 39.0065164,
+      "longitude": -77.3792966
+    },
+    "organization": null,
+    "website": "https://adamscenter.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_atlanta_abu_bakr",
+    "name": "Masjid Abu Bakr",
+    "province": "GA",
+    "city": "Atlanta",
+    "address": "1775 Briarwood Road NE, Atlanta, GA 30329",
+    "coordinates": {
+      "latitude": 33.842938468347,
+      "longitude": -84.32285082225
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://abubakrmasjid.org/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_1082213154",
+    "name": "Mecca Center",
+    "province": "IL",
+    "city": "Willowbrook",
+    "address": "16W560 91st Street, Willowbrook, IL 60527",
+    "coordinates": {
+      "latitude": 41.7239426,
+      "longitude": -87.9479798
+    },
+    "organization": null,
+    "website": "https://meccacenter.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_457786213",
+    "name": "Muslim Center of Middlesex",
+    "province": "NJ",
+    "city": "Piscataway",
+    "address": "1000 Hoes Lane, Piscataway, NJ 08854",
+    "coordinates": {
+      "latitude": 40.5295875,
+      "longitude": -74.4685166
+    },
+    "organization": null,
+    "website": "https://mcmcnj.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_235772340",
+    "name": "First Hijrah Foundation",
+    "province": "MD",
+    "city": "Adelphi",
+    "address": "3215 Powder Mill Road, Adelphi, MD 20783",
+    "coordinates": {
+      "latitude": 39.0325213,
+      "longitude": -76.9497891
+    },
+    "organization": null,
+    "website": "https://www.firsthijrah.com/locations/adelphi-md",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_70070852",
+    "name": "First Hijrah Muslim Community Center",
+    "province": "DC",
+    "city": "Washington",
+    "address": "4324 Georgia Avenue NW, Washington, DC 20011",
+    "coordinates": {
+      "latitude": 38.9436358,
+      "longitude": -77.0262388
+    },
+    "organization": null,
+    "website": "https://www.firsthijrah.com/locations/washington-dc",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_aurora_cmcc",
+    "name": "Colorado Muslims Community Center (Dar Al-Tawheed)",
+    "province": "CO",
+    "city": "Aurora",
+    "address": "15528 E Hampden Circle, Aurora, CO 80013",
+    "coordinates": {
+      "latitude": 39.651591050296,
+      "longitude": -104.807570591964
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://ourcmcc.org/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_houston_al_amin",
+    "name": "ISGH Masjid Al-Amin",
+    "province": "TX",
+    "city": "Houston",
+    "address": "6121 Hillcroft Avenue Suite E, Houston, TX 77081",
+    "coordinates": {
+      "latitude": 29.714544011533,
+      "longitude": -95.49656969533
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_520283786",
+    "name": "ISGH River Oaks Islamic Center",
+    "province": "TX",
+    "city": "Houston",
+    "address": "3110 Eastside Street, Houston, TX 77098",
+    "coordinates": {
+      "latitude": 29.7368871,
+      "longitude": -95.4250552
+    },
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_534495235",
+    "name": "ISGH Masjid At-Taqwa",
+    "province": "TX",
+    "city": "Sugar Land",
+    "address": "10415 Synott Road, Sugar Land, TX 77498",
+    "coordinates": {
+      "latitude": 29.665285,
+      "longitude": -95.6157566
+    },
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_houston_isgh_bilal",
+    "name": "ISGH Masjid Bilal",
+    "province": "TX",
+    "city": "Houston",
+    "address": "11815 Adel Road, Houston, TX 77067",
+    "coordinates": {
+      "latitude": 29.956572555333,
+      "longitude": -95.448294972135
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_houston_isgh_hamza",
+    "name": "ISGH Masjid Hamza",
+    "province": "TX",
+    "city": "Houston",
+    "address": "6233 Tres Lagunas Drive, Houston, TX 77083",
+    "coordinates": {
+      "latitude": 29.710440249763,
+      "longitude": -95.638813697644
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_houston_isa_veterans",
+    "name": "Masjid Isa at Veterans",
+    "province": "TX",
+    "city": "Houston",
+    "address": "13193 Veterans Memorial Drive, Houston, TX 77014",
+    "coordinates": {
+      "latitude": 29.978929589352,
+      "longitude": -95.491706182125
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_1323719989",
+    "name": "Maryam Islamic Center",
+    "province": "TX",
+    "city": "Sugar Land",
+    "address": "504 Sartartia Road, Sugar Land, TX 77479",
+    "coordinates": {
+      "latitude": 29.5935051,
+      "longitude": -95.68427
+    },
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_houston_medical_friday",
+    "name": "Medical Center Friday Musalla",
+    "province": "TX",
+    "city": "Houston",
+    "address": "6447 Main Street, Houston, TX 77030",
+    "coordinates": {
+      "latitude": 29.712907917528,
+      "longitude": -95.399685525283
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null,
+    "note": "Methodist West Pavilion, second floor.",
+    "fridayOnly": true
+  },
+  {
+    "id": "us_verified_spring_al_karim",
+    "name": "Masjid Al Karim",
+    "province": "TX",
+    "city": "Spring",
+    "address": "1827 Riley Fuzzel Road, Spring, TX 77386",
+    "coordinates": {
+      "latitude": 30.096948586292,
+      "longitude": -95.402437207743
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_spring_zohra",
+    "name": "Masjid Zohra",
+    "province": "TX",
+    "city": "Spring",
+    "address": "990 Rayford Road Suite 120, Spring, TX 77386",
+    "coordinates": {
+      "latitude": 30.127578951821,
+      "longitude": -95.427475791671
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_node_1800465541",
+    "name": "ISGH Masjid As-Sabireen",
+    "province": "TX",
+    "city": "Stafford",
+    "address": "610 Brand Lane, Stafford, TX 77477",
+    "coordinates": {
+      "latitude": 29.6188085,
+      "longitude": -95.5792684
+    },
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_node_10728837253",
+    "name": "ISGH Masjid Ayesha",
+    "province": "TX",
+    "city": "Missouri City",
+    "address": "4502 Watts Plantation Road, Missouri City, TX 77459",
+    "coordinates": {
+      "latitude": 29.5255736,
+      "longitude": -95.5204875
+    },
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_1306256992",
+    "name": "ISGH Cypress Islamic Center",
+    "province": "TX",
+    "city": "Cypress",
+    "address": "16103 Cypress Rosehill Road, Cypress, TX 77429",
+    "coordinates": {
+      "latitude": 30.0009107,
+      "longitude": -95.6988937
+    },
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_katy_isgh_aqsa",
+    "name": "ISGH Masjid Aqsa",
+    "province": "TX",
+    "city": "Katy",
+    "address": "2810 Saddlehorn Trail, Katy, TX 77494",
+    "coordinates": {
+      "latitude": 29.756113085581,
+      "longitude": -95.794913547403
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://isgh.org/islamic-centers/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_node_14316939526",
+    "name": "Islamic Association of North Texas",
+    "province": "TX",
+    "city": "Richardson",
+    "address": "840 Abrams Road, Richardson, TX 75081",
+    "coordinates": {
+      "latitude": 32.9393224,
+      "longitude": -96.7305505
+    },
+    "organization": null,
+    "website": "https://iant.com/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "us_verified_seattle_obk",
+    "name": "Omar Bin Al-Khattab Islamic Center",
+    "province": "WA",
+    "city": "Seattle",
+    "address": "12622 Renton Avenue S, Seattle, WA 98178",
+    "coordinates": {
+      "latitude": 47.491028916772,
+      "longitude": -122.23962314053
+    },
+    "source": "us-census-geocoder",
+    "coordinatesApproximate": true,
+    "organization": null,
+    "website": "https://obkseattle.org/prayer-timings/",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_1233327764",
+    "name": "Islamic Center of Orlando - Jama Masjid",
+    "province": "FL",
+    "city": "Orlando",
+    "address": "11543 Ruby Lake Road, Orlando, FL 32836",
+    "coordinates": {
+      "latitude": 28.3985644,
+      "longitude": -81.5025207
+    },
+    "organization": null,
+    "website": "https://icorlando.org/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_node_5567734724",
+    "name": "Islamic Society of Boston Cultural Center",
+    "province": "MA",
+    "city": "Roxbury",
+    "address": "100 Malcolm X Boulevard, Roxbury, MA 02120",
+    "coordinates": {
+      "latitude": 42.3309021,
+      "longitude": -71.0933788
+    },
+    "organization": null,
+    "website": "https://isbcc.org/prayer-times-2/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  },
+  {
+    "id": "osm_way_227821937",
+    "name": "Islamic Center of America",
+    "province": "MI",
+    "city": "Dearborn",
+    "address": "19500 Ford Road, Dearborn, MI 48128",
+    "coordinates": {
+      "latitude": 42.3303454,
+      "longitude": -83.229784
+    },
+    "organization": null,
+    "website": "https://icofa.com/",
+    "source": "openstreetmap",
+    "directoryOnly": true,
+    "prayerTimes": [],
+    "jummah": null
+  }
+]

@@ -1,0 +1,229 @@
+const { readFile, rename, writeFile } = require("node:fs/promises");
+const { isDeepStrictEqual } = require("node:util");
+const {
+  CLOCK,
+  flowerMoundFriday,
+  localDay,
+  minutes,
+  parseSource,
+  shiftDay,
+  validDate,
+  weekday,
+} = require("./parse.cjs");
+const sources = require("./sources.cjs");
+
+const PRAYERS = new Set(["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]);
+const MAX_SOURCE_BYTES = 2_500_000;
+const FEED = "src/data/publishedIqamaCalendars.json";
+const REPORT = "timetable-refresh-report.json";
+const isRecord = (value) =>
+  value && typeof value === "object" && !Array.isArray(value);
+
+function validateBook(book, now) {
+  if (!isRecord(book) || Object.keys(book).length === 0)
+    throw new Error("Calendar feed is empty");
+  for (const [id, calendar] of Object.entries(book)) {
+    const url = new URL(calendar.sourceUrl);
+    const verifiedAt = Date.parse(calendar.verifiedAt);
+    if (
+      !/^(?:osm_(node|way|relation)_\d+|(?:bc|ca|us)_verified_[a-z0-9_]+)$/.test(
+        id,
+      ) ||
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      !Number.isFinite(verifiedAt) ||
+      verifiedAt > +now
+    ) {
+      throw new Error(`Invalid calendar metadata for ${id}`);
+    }
+    localDay(now, calendar.timeZone);
+    for (const [field, value] of [
+      ["days", calendar.days],
+      ["adhan", calendar.adhan ?? {}],
+    ]) {
+      if (!isRecord(value)) throw new Error(`Invalid ${field} for ${id}`);
+      for (const [date, prayers] of Object.entries(value)) {
+        if (
+          !validDate(date) ||
+          !isRecord(prayers) ||
+          Object.keys(prayers).length === 0 ||
+          !Object.entries(prayers).every(
+            ([prayer, time]) =>
+              PRAYERS.has(prayer) &&
+              (field !== "days" || prayer !== "Sunrise") &&
+              typeof time === "string" &&
+              CLOCK.test(time),
+          )
+        )
+          throw new Error(`Invalid ${field} on ${date} for ${id}`);
+      }
+    }
+    if (calendar.fridays !== undefined && !isRecord(calendar.fridays)) {
+      throw new Error(`Invalid Friday calendar for ${id}`);
+    }
+    for (const [date, services] of Object.entries(calendar.fridays ?? {})) {
+      if (
+        !validDate(date) ||
+        weekday(date) !== 5 ||
+        !Array.isArray(services) ||
+        services.length === 0 ||
+        !services.every(
+          ({ kind, time, iqama, approximate }) =>
+            ["khutbah", "prayer", "service"].includes(kind) &&
+            typeof time === "string" &&
+            CLOCK.test(time) &&
+            (approximate === undefined || typeof approximate === "boolean") &&
+            (iqama === undefined ||
+              (kind !== "prayer" &&
+                typeof iqama === "string" &&
+                CLOCK.test(iqama) &&
+                minutes(iqama) >= minutes(time))),
+        )
+      )
+        throw new Error(`Invalid Friday schedule on ${date} for ${id}`);
+    }
+  }
+}
+
+function mergeCalendar(previous, incoming, source, now, mode) {
+  const today = localDay(now, source.timeZone);
+  const oldest = shiftDay(today, -7);
+  const days = { ...previous?.days };
+  const adhan = { ...previous?.adhan };
+  const fridays = { ...previous?.fridays };
+  if (mode !== "friday") {
+    for (const date of Object.keys(incoming.days)) {
+      if (date < oldest) continue;
+      days[date] = incoming.days[date];
+      adhan[date] = incoming.adhan[date];
+    }
+  }
+  for (const [date, sessions] of Object.entries(incoming.fridays)) {
+    if (date < (mode === "friday" ? today : oldest)) continue;
+    if (sessions.length) fridays[date] = sessions;
+    else delete fridays[date]; // The publisher explicitly cancelled service for this date.
+    if (days[date]?.Dhuhr) {
+      const { Dhuhr: _daily, ...rest } = days[date];
+      if (Object.keys(rest).length) days[date] = rest;
+      else delete days[date];
+    }
+  }
+
+  for (const section of [days, adhan, fridays]) {
+    for (const date of Object.keys(section))
+      if (date < oldest) delete section[date];
+  }
+  const updated = {
+    sourceUrl: source.url,
+    timeZone: source.timeZone,
+    verifiedAt: previous?.verifiedAt,
+    days,
+    ...(Object.keys(adhan).length ? { adhan } : {}),
+    ...(Object.keys(fridays).length ? { fridays } : {}),
+  };
+  return isDeepStrictEqual(previous, updated)
+    ? previous
+    : { ...updated, verifiedAt: now.toISOString() };
+}
+
+async function fetchSource(url) {
+  const response = await fetch(url, {
+    headers: { Accept: "text/html", "User-Agent": "Yaseen timetable refresh" },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (
+    !response.ok ||
+    !response.headers.get("content-type")?.includes("text/html") ||
+    new URL(response.url).origin !== new URL(url).origin
+  ) {
+    await response.body?.cancel();
+    throw new Error(`Publisher response unusable (HTTP ${response.status})`);
+  }
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of response.body) {
+    length += chunk.length;
+    if (length > MAX_SOURCE_BYTES)
+      throw new Error("Publisher response exceeds size limit");
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+async function refresh(book, now, mode, fetchPage = fetchSource) {
+  validateBook(book, now);
+  const report = [];
+  const next = { ...book };
+  for (const source of sources.filter(
+    (value) => mode === "full" || value[mode],
+  )) {
+    try {
+      const url = new URL(source.url);
+      if (source.varyByDay)
+        url.searchParams.set("yaseen-date", localDay(now, source.timeZone));
+      const incoming =
+        mode === "friday" && source.fridayUrl
+          ? { days: {}, adhan: {}, fridays: {} }
+          : parseSource(await fetchPage(url.href), source, now);
+      if (source.fridayUrl) {
+        incoming.fridays = flowerMoundFriday(
+          await fetchPage(source.fridayUrl),
+          source,
+          now,
+        );
+      }
+      if (
+        mode === "friday" &&
+        !Object.hasOwn(incoming.fridays, localDay(now, source.timeZone))
+      ) {
+        throw new Error("Publisher has no verified Jumu’ah status for today");
+      }
+      const entry = mergeCalendar(book[source.id], incoming, source, now, mode);
+      validateBook({ [source.id]: entry }, now);
+      next[source.id] = entry;
+      report.push({
+        id: source.id,
+        status: book[source.id] === entry ? "unchanged" : "updated",
+      });
+    } catch (error) {
+      report.push({
+        id: source.id,
+        status: "exception",
+        reason: error.message,
+      });
+    }
+  }
+  return { book: next, report };
+}
+
+async function main() {
+  const [mode = "full", output = FEED] = process.argv.slice(2);
+  if (!["full", "friday", "daily"].includes(mode))
+    throw new Error("Unknown timetable refresh mode");
+  const now = new Date();
+  const baseline = JSON.parse(await readFile(FEED, "utf8"));
+  const { book, report } = await refresh(baseline, now, mode);
+  await writeFile(
+    REPORT,
+    JSON.stringify(
+      { checkedAt: now.toISOString(), mode, sources: report },
+      null,
+      2,
+    ) + "\n",
+  );
+  for (const entry of report)
+    console.log(entry.id, entry.status, entry.reason ?? "");
+  if (!report.some(({ status }) => status !== "exception"))
+    throw new Error("All timetable sources failed validation");
+  validateBook(book, now);
+  await writeFile(output + ".tmp", JSON.stringify(book, null, 2) + "\n");
+  await rename(output + ".tmp", output);
+}
+
+if (require.main === module)
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+module.exports = { fetchSource, mergeCalendar, refresh, validateBook };

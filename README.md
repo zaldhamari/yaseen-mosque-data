@@ -38,3 +38,11 @@ Or individually: `npm run scrape:mosques` and `npm run scrape:canada`.
 Geocoding is disabled by default. An operator may set `YASEEN_GEOCODER_ENDPOINT` to an authorized HTTPS provider; requests use the shared timeout/retry/pacing policy and are only made for addresses without an exact normalized name+address cache hit.
 
 The directory uses [OpenStreetMap data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) in part. Verify source-specific reuse and attribution terms before redistributing the directory. Confirm current prayer times with the mosque.
+
+## Published prayer timetables
+
+The separate [timetable workflow](.github/workflows/timetables.yml) checks registered Canadian and U.S. publishers on Thursday at 10:15 a.m. Vancouver time and rechecks Friday services at 6:15 a.m. Vancouver time. At 12:37 a.m. Vancouver time, it also checks the sources that publish only the current day. It publishes the complete [validated calendar](src/data/publishedIqamaCalendars.json). Phones download the same file and retain their last readable edition offline within its verified date coverage.
+
+The [source registry](scripts/timetables/sources.cjs) lists venues with automatic importers. Other venues retain the dates in their existing verified calendars. The job validates dates in each mosque’s local time zone and keeps the previous entry if a publisher is unavailable or changes format. An explicit, dated Friday cancellation removes the session. Run the workflow manually with publication disabled to review the candidate and exception report. Restore a prior valid calendar commit if publication needs rolling back.
+
+The [U.S. OpenStreetMap data](odbl/us-2026-12-04/) is available as an unrestricted download under the ODbL.

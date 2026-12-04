@@ -1,0 +1,72 @@
+name: Refresh published prayer timetables
+
+on:
+  schedule:
+    - cron: "15 17 * * 4"
+    - cron: "15 13 * * 5"
+    - cron: "37 7 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Calendar scope
+        type: choice
+        options: [full, friday, daily]
+        default: full
+      publish:
+        description: Publish the validated edition from the default branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: published-prayer-timetables
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REFRESH_MODE: ${{ inputs.mode || (github.event.schedule == '15 13 * * 5' && 'friday' || github.event.schedule == '37 7 * * *' && 'daily' || 'full') }}
+      PUBLISH: ${{ (github.event_name == 'schedule' || inputs.publish) && github.ref_name == github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ (github.event_name == 'schedule' || inputs.publish) && github.ref_name == github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: node --test scripts/timetables/refresh.test.cjs
+      - name: Fetch and validate
+        run: node scripts/timetables/refresh.cjs "$REFRESH_MODE" candidate-calendar.json
+      - name: Preserve report and candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: timetable-refresh
+          path: |
+            timetable-refresh-report.json
+            candidate-calendar.json
+      - name: Publish the validated edition
+        if: env.PUBLISH == 'true'
+        run: |
+          cp candidate-calendar.json src/data/publishedIqamaCalendars.json
+          if git diff --quiet -- src/data/publishedIqamaCalendars.json; then
+            exit 0
+          fi
+          git config user.name "Yaseen Data Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/data/publishedIqamaCalendars.json
+          git commit -m "Refresh published prayer timetables"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Report publisher exceptions
+        if: always()
+        run: |
+          if [ -f timetable-refresh-report.json ]; then
+            node -e 'const report = require("./timetable-refresh-report.json"); for (const row of report.sources.filter((source) => source.status === "exception")) console.log("::warning::Timetable source requires review: " + row.id);'
+          fi
