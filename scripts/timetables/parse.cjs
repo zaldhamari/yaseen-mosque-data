@@ -22,6 +22,7 @@ const SHORT_CLOCK = /^(0?[1-9]|1[0-2]):([0-5]\d)$/;
 const read = ($, el) => $(el).text().replace(/\s+/g, " ").trim();
 const cells = ($, row) => $(row).children("th, td").toArray();
 const weekday = (key) => new Date(key + "T12:00:00Z").getUTCDay();
+const nextFriday = (key) => shiftDay(key, (5 - weekday(key) + 7) % 7);
 
 function requireValue(value, reason) {
   if (!value) throw new Error(reason);
@@ -579,7 +580,7 @@ function richmond($, output, today) {
   const [label, ...values] = cells($, $(friday).find("tr").eq(1)).map((el) =>
     read($, el),
   );
-  const date = shiftDay(today, (5 - weekday(today) + 7) % 7);
+  const date = nextFriday(today);
   if (isCancelled(label)) {
     output.fridays[date] = [];
     return;
@@ -593,8 +594,152 @@ function richmond($, output, today) {
     .map((value) => publishedFriday(time(value, "Dhuhr"), "khutbah"));
 }
 
+function omar($, output, today) {
+  requireValue(
+    /Daily Prayer Times\s*\|\s*Masjid Omar Al-Farooq/i.test(read($, "title")),
+    "Omar publisher identity changed",
+  );
+  const script = $("script")
+    .toArray()
+    .map((el) => $(el).html() ?? "")
+    .find((value) => value.includes("const prayerTimesDataJson"));
+  const match = requireValue(
+    /\bconst prayerTimesDataJson\s*=\s*("(?:\\.|[^"\\])*")\s*;/.exec(
+      script ?? "",
+    ),
+    "Omar dated timetable missing",
+  );
+  const entries = JSON.parse(JSON.parse(match[1]));
+  const trimSeconds = (value) =>
+    value?.replace(/^(\d{1,2}:\d{2}):00\b/, "$1") ?? "";
+  for (const [date, prayers] of Object.entries(entries)) {
+    requireValue(validDate(date), "Invalid Omar timetable date");
+    if (date < shiftDay(today, -7)) continue;
+    const adhan = {},
+      iqama = {};
+    for (const name of PRAYERS) {
+      const prayer = prayers[name.toLowerCase()];
+      adhan[name] = requireValue(
+        clock(trimSeconds(prayer?.start), name),
+        "Missing Omar Adhan",
+      );
+      if (name === "Sunrise" || (weekday(date) === 5 && name === "Dhuhr"))
+        continue;
+      iqama[name] = requireValue(
+        clock(trimSeconds(prayer?.iqamah), name),
+        "Missing Omar Iqama",
+      );
+    }
+    append(output, date, adhan, iqama);
+  }
+}
+
+function brentwood($, output, today) {
+  requireValue(
+    /3989 Henning Drive/i.test(read($, "footer")),
+    "Brentwood venue address missing",
+  );
+  const [year, month, day] = today.split("-").map(Number);
+  requireValue(
+    read($, ".salah-board__date").includes(
+      `${MONTHS[month - 1]} ${day}, ${year}`,
+    ),
+    "Brentwood timetable is stale",
+  );
+  const table = $("table.salah-table");
+  const labels = cells($, table.find("thead tr").first())
+    .slice(1)
+    .map((el) => read($, el).replace(/^Zuhr$/, "Dhuhr"));
+  requireValue(
+    labels.join("|") === PRAYERS.join("|"),
+    "Brentwood prayer columns changed",
+  );
+  const rows = table.find("tbody tr").toArray();
+  requireValue(
+    rows.length >= 2 && rows.length <= 8,
+    "Brentwood daily range missing",
+  );
+  for (const [index, row] of rows.entries()) {
+    const date = shiftDay(today, index);
+    const [, dateMonth, dateDay] = date.split("-").map(Number);
+    const [heading, ...times] = cells($, row);
+    requireValue(
+      read($, $(heading).find("b")).slice(0, 3) === WEEKDAYS[weekday(date)] &&
+        read($, $(heading).find("span")) ===
+          `${MONTHS[dateMonth - 1]} ${dateDay}` &&
+        times.length === PRAYERS.length,
+      "Brentwood dates or columns changed",
+    );
+    const adhan = {},
+      iqama = {};
+    for (const [column, name] of PRAYERS.entries()) {
+      const cell = $(times[column]);
+      adhan[name] = requireValue(
+        clock(read($, cell.find(".salah-table__adhan")), name),
+        "Missing Brentwood Adhan",
+      );
+      if (name === "Sunrise" || (weekday(date) === 5 && name === "Dhuhr"))
+        continue;
+      iqama[name] = requireValue(
+        clock(read($, cell.find(".salah-table__iqamah")), name),
+        "Missing Brentwood Iqama",
+      );
+    }
+    append(output, date, adhan, iqama);
+  }
+}
+
+function twoFridayServices($, output, today, venue, labels) {
+  requireValue(
+    venue.test(read($, "body")),
+    "Friday venue could not be confirmed",
+  );
+  const paragraphs = $("p")
+    .toArray()
+    .map((el) => read($, el));
+  const times = labels.map((label) => {
+    const matches = paragraphs.map((text) => label.exec(text)).filter(Boolean);
+    requireValue(
+      matches.length === 1,
+      "Friday service time missing or ambiguous",
+    );
+    return clock(matches[0][1], "Dhuhr");
+  });
+  requireValue(
+    times[0] && times[1] && minutes(times[0]) < minutes(times[1]),
+    "Invalid Friday service order",
+  );
+  output.fridays[nextFriday(today)] = times.map((time) =>
+    publishedFriday(time, "service"),
+  );
+}
+
+function alJamiaFriday($, output, today) {
+  twoFridayServices(
+    $,
+    output,
+    today,
+    /655 W\. 8th Avenue.*Juma Salah every Friday|Juma Salah every Friday.*655 W\. 8th Avenue/i,
+    [
+      /^First Juma Prayer\s*-\s*(\d{1,2}:\d{2}\s*[AP]M)$/i,
+      /^Second Juma Prayer\s*-\s*(\d{1,2}:\d{2}\s*[AP]M)$/i,
+    ],
+  );
+}
+
+function ubcFriday($, output, today) {
+  twoFridayServices($, output, today, /Marine Drive Residence Ballroom/i, [
+    /^Main Jumu[’']ah:\s*(\d{1,2}:\d{2}\s*[AP]M)$/i,
+    /^Secondary Jumu[’']ah:\s*(\d{1,2}:\d{2}\s*[AP]M)$/i,
+  ]);
+}
+
 const adapters = {
   richmond,
+  omar,
+  brentwood,
+  alJamiaFriday,
+  ubcFriday,
   houghton,
   newfoundland,
   pape,
@@ -610,7 +755,9 @@ function parseSource(body, source, now) {
   const adapter = requireValue(adapters[source.adapter], "Unknown adapter");
   adapter(load(body), output, today, body);
   requireValue(
-    output.days[today] || output.days[shiftDay(today, 1)],
+    source.fridayOnly
+      ? Object.hasOwn(output.fridays, nextFriday(today))
+      : output.days[today] || output.days[shiftDay(today, 1)],
     "Publisher has no current calendar",
   );
   return output;

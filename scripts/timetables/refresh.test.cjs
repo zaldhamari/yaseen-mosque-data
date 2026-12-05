@@ -1,8 +1,19 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { mergeCalendar, refresh, validateBook } = require("./refresh.cjs");
+const {
+  coverage,
+  mergeCalendar,
+  refresh,
+  validateBook,
+} = require("./refresh.cjs");
 const { parseSource } = require("./parse.cjs");
 const sources = require("./sources.cjs");
+const {
+  fetchAwqatFacts,
+  organizations,
+  readAwqatFacts,
+  sourceUrl: awqatUrl,
+} = require("./awqat.cjs");
 
 const today = new Date("2026-12-04T13:15:00Z");
 const houghton = sources.find((source) => source.adapter === "houghton");
@@ -99,7 +110,246 @@ test("failed or stale source checks retain the previous dates and values", async
     today,
     "friday",
     async () => "<html>Unavailable</html>",
+    async () => {
+      throw new Error("Publisher offline");
+    },
   );
   assert.deepEqual(result.book, baseline);
   assert.ok(result.report.every(({ status }) => status === "exception"));
+});
+
+test("the Awqat refresh reads only dated facts for a verified venue", async () => {
+  const id = "bc_verified_granville_musallah";
+  const venue = { [id]: organizations[id] };
+  const row = {
+    organization_id: organizations[id],
+    prayer_date: date,
+    fajr_azan: "06:55:00",
+    fajr_iqamah: "07:35:00",
+    dhuhr_iqamah: "13:30:00",
+    jumah_time_1: "13:40:00",
+    private_note: "Do not retain",
+  };
+  const response = readAwqatFacts([row], date, date, venue);
+  assert.deepEqual(response[id], {
+    days: { [date]: { Fajr: "7:35 AM" } },
+    adhan: { [date]: { Fajr: "6:55 AM" } },
+    fridays: { [date]: [{ time: "1:40 PM", kind: "service" }] },
+  });
+  assert.throws(
+    () => readAwqatFacts([row, row], date, date, venue),
+    /duplicate/,
+  );
+  assert.throws(
+    () =>
+      readAwqatFacts(
+        [{ ...row, prayer_date: "2026-12-05" }],
+        date,
+        date,
+        venue,
+      ),
+    /unexpected/,
+  );
+  const token =
+    "eyJ0eXAiOiJKV1QifQ." +
+    Buffer.from('{"role":"anon"}').toString("base64url") +
+    ".signature";
+  const requests = [];
+  const facts = await fetchAwqatFacts(
+    date,
+    date,
+    async (url) => {
+      requests.push(new URL(url));
+      const responses = [
+        '<script src="/static/js/main.test.js"></script>',
+        `"https://example.supabase.co"; "${token}"`,
+        JSON.stringify([row]),
+      ];
+      return { ok: true, text: async () => responses[requests.length - 1] };
+    },
+    venue,
+  );
+  assert.deepEqual(facts, response);
+  assert.equal(
+    requests[2].searchParams.get("organization_id"),
+    `in.(${venue[id]})`,
+  );
+  assert.deepEqual(requests[2].searchParams.getAll("prayer_date"), [
+    `gte.${date}`,
+    `lte.${date}`,
+  ]);
+  assert.ok(!requests[2].searchParams.get("select").includes("*"));
+});
+
+test("a weekly Awqat refresh keeps mosque-published schedules and loses no facts on outage", async () => {
+  const granville = "bc_verified_granville_musallah";
+  const jamia = "osm_way_309517994";
+  const omar = "osm_way_292259770";
+  const operatorUrl = "https://pakcanbc.com/al-jamia-masjid-vancouver";
+  const baseline = {
+    [jamia]: {
+      sourceUrl: operatorUrl,
+      timeZone: "Etc/GMT+7",
+      verifiedAt: original.verifiedAt,
+      days: {},
+      fridays: { [date]: [{ time: "1:30 PM", kind: "service" }] },
+    },
+    [omar]: {
+      sourceUrl: "https://masjidomar.ca/daily-times",
+      timeZone: "Etc/GMT+7",
+      verifiedAt: original.verifiedAt,
+      days: { [date]: { Fajr: "7:30 AM" } },
+    },
+  };
+  const offlinePage = async () => {
+    throw new Error("Page offline");
+  };
+  const incoming = {
+    days: { [date]: { Fajr: "7:35 AM", Dhuhr: "1:15 PM" } },
+    adhan: {},
+    fridays: { [date]: [{ time: "2:15 PM", kind: "service" }] },
+  };
+  const updated = await refresh(
+    baseline,
+    today,
+    "full",
+    offlinePage,
+    async (_first, _last, _request, venues) => {
+      assert.ok(venues[granville] && venues[jamia]);
+      assert.equal(venues[omar], undefined);
+      return { [granville]: incoming, [jamia]: incoming };
+    },
+  );
+  assert.equal(updated.book[granville].days[date].Fajr, "7:35 AM");
+  assert.equal(updated.book[jamia].sourceUrl, awqatUrl);
+  assert.equal(updated.book[jamia].fridaySourceUrl, operatorUrl);
+  assert.deepEqual(updated.book[jamia].fridays, baseline[jamia].fridays);
+  assert.deepEqual(updated.book[jamia].days[date], { Fajr: "7:35 AM" });
+  assert.deepEqual(updated.book[omar], baseline[omar]);
+  const next = await refresh(
+    updated.book,
+    new Date("2026-12-05T13:15:00Z"),
+    "full",
+    offlinePage,
+    async () => {
+      throw new Error("Awqat offline");
+    },
+  );
+  assert.deepEqual(next.book, updated.book);
+});
+
+test("Omar matches the date in the publisher's calendar and rejects a mismatched venue", () => {
+  const source = sources.find(({ adapter }) => adapter === "omar");
+  const timings = {
+    [date]: {
+      fajr: { start: "6:59:00 AM", iqamah: "7:30:00 AM" },
+      sunrise: { start: "8:50:00 AM" },
+      dhuhr: { start: "1:10:00 PM", iqamah: "1:40:00 PM" },
+      asr: { start: "3:01:00 PM", iqamah: "3:45:00 PM" },
+      maghrib: { start: "5:17:00 PM", iqamah: "5:22:00 PM" },
+      isha: { start: "7:00:00 PM", iqamah: "7:30:00 PM" },
+    },
+  };
+  const html = `<title>Daily Prayer Times | Masjid Omar Al-Farooq</title>
+    <script>const prayerTimesDataJson = ${JSON.stringify(JSON.stringify(timings))};</script>`;
+  const parsed = parseSource(html, source, today);
+  assert.equal(parsed.adhan[date].Fajr, "6:59 AM");
+  assert.equal(parsed.days[date].Fajr, "7:30 AM");
+  assert.equal(parsed.days[date].Dhuhr, undefined);
+  assert.throws(
+    () =>
+      parseSource(html.replace("Masjid Omar", "Another mosque"), source, today),
+    /identity changed/,
+  );
+  assert.throws(
+    () => parseSource(html, source, new Date("2026-12-12T13:15:00Z")),
+    /no current calendar/,
+  );
+});
+
+test("Brentwood pairs consecutive dated columns and fails closed if the order changes", () => {
+  const source = sources.find(({ adapter }) => adapter === "brentwood");
+  const cells = [
+    ["6:54 AM", "7:15 AM"],
+    ["8:50 AM"],
+    ["1:02 PM", "1:40 PM"],
+    ["3:29 PM", "3:39 PM"],
+    ["5:15 PM", "5:25 PM"],
+    ["6:51 PM", "7:30 PM"],
+  ]
+    .map(
+      ([start, iqama]) =>
+        `<td><span class="salah-table__adhan">${start}</span>${iqama ? `<span class="salah-table__iqamah">${iqama}</span>` : ""}</td>`,
+    )
+    .join("");
+  const html = `<p class="salah-board__date">Friday, December 4, 2026</p>
+    <table class="salah-table"><thead><tr>
+      <th>Day</th><th>Fajr</th><th>Sunrise</th><th>Zuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th>
+    </tr></thead><tbody>
+      <tr><th><b>Friday</b><span>December 4</span></th>${cells}</tr>
+      <tr><th><b>Saturday</b><span>December 5</span></th>${cells}</tr>
+    </tbody></table><footer>3989 Henning Drive, Unit 123</footer>`;
+  const parsed = parseSource(html, source, today);
+  assert.equal(parsed.days[date].Asr, "3:39 PM");
+  assert.equal(parsed.days[date].Dhuhr, undefined);
+  assert.equal(parsed.days["2026-12-05"].Dhuhr, "1:40 PM");
+  assert.throws(
+    () =>
+      parseSource(
+        html.replace("<th>Sunrise</th>", "<th>Asr</th>"),
+        source,
+        today,
+      ),
+    /columns changed/,
+  );
+});
+
+test("Friday-only importers keep Al-Jamia and UBC sessions tied to their own venues", () => {
+  const alJamia = sources.find(({ adapter }) => adapter === "alJamiaFriday");
+  const ubc = sources.find(({ adapter }) => adapter === "ubcFriday");
+  const vancouver = `<p>655 W. 8th Avenue</p><p>Juma Salah every Friday</p>
+    <p>First Juma Prayer - 1:30 pm</p><p>Second Juma Prayer - 2:15 pm</p>`;
+  const campus = `<p>Marine Drive Residence Ballroom</p>
+    <p>Main Jumu’ah: 1:20 PM</p><p>Secondary Jumu’ah: 2:10 PM</p>`;
+  assert.deepEqual(parseSource(vancouver, alJamia, today).fridays[date], [
+    { time: "1:30 PM", kind: "service" },
+    { time: "2:15 PM", kind: "service" },
+  ]);
+  assert.deepEqual(parseSource(campus, ubc, today).fridays[date], [
+    { time: "1:20 PM", kind: "service" },
+    { time: "2:10 PM", kind: "service" },
+  ]);
+  assert.throws(
+    () =>
+      parseSource(
+        campus.replace("Marine Drive Residence Ballroom", "Wesbrook"),
+        ubc,
+        today,
+      ),
+    /venue could not be confirmed/,
+  );
+  assert.throws(
+    () => parseSource(campus.replace("2:10 PM", "1:10 PM"), ubc, today),
+    /service order/,
+  );
+});
+
+test("coverage reports expired daily schedules separately from Friday-only coverage", () => {
+  const fridayOnly = {
+    ...original,
+    timeZone: "Etc/GMT+7",
+    days: {},
+    fridays: { "2026-12-11": [{ time: "1:30 PM", kind: "service" }] },
+  };
+  const book = { [houghton.id]: original, osm_way_309517994: fridayOnly };
+  const report = coverage(book, new Date("2026-12-05T14:00:00Z"));
+  assert.deepEqual(report.current, { listed: 2, daily: 0, friday: 1 });
+  assert.deepEqual(report.gaps, [
+    {
+      id: houghton.id,
+      date: "2026-12-05",
+      latest: "2026-12-04",
+      status: "expired",
+    },
+  ]);
 });

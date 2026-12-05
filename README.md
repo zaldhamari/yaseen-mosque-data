@@ -45,4 +45,6 @@ The separate [timetable workflow](.github/workflows/timetables.yml) checks regis
 
 The [source registry](scripts/timetables/sources.cjs) lists venues with automatic importers. Other venues retain the dates in their existing verified calendars. The job validates dates in each mosque’s local time zone and keeps the previous entry if a publisher is unavailable or changes format. An explicit, dated Friday cancellation removes the session. Run the workflow manually with publication disabled to review the candidate and exception report. Restore a prior valid calendar commit if publication needs rolling back.
 
+The [Awqat venue registry](scripts/timetables/awqat-locations.json) matches public prayer schedules to Yaseen's directory. The job reads an eight-day window and adds the dated Adhan, Iqama and Friday service times to Yaseen's calendar with source attribution. Current mosque-published schedules take priority. The apps download the same calendar feed, so routine schedule changes reach users without another store submission.
+
 The [U.S. OpenStreetMap data](odbl/us-2026-12-04/) is available as an unrestricted download under the ODbL.

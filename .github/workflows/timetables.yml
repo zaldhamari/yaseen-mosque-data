@@ -68,5 +68,25 @@ jobs:
         if: always()
         run: |
           if [ -f timetable-refresh-report.json ]; then
-            node -e 'const report = require("./timetable-refresh-report.json"); for (const row of report.sources.filter((source) => source.status === "exception")) console.log("::warning::Timetable source requires review: " + row.id);'
+            node <<'JS'
+            const { appendFileSync } = require("node:fs");
+            const { sources, coverage } = require("./timetable-refresh-report.json");
+            const exceptions = sources.filter(({ status }) => status === "exception");
+            for (const { id } of exceptions) console.log("::warning::Timetable source requires review: " + id);
+            const expired = coverage.gaps.filter(({ status }) => status === "expired").length;
+            if (expired) console.log("::warning::" + expired + " daily timetables have expired; see the refresh report.");
+            const { listed, daily, friday } = coverage.current;
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+              "## Iqama coverage",
+              "",
+              "- Calendar entries: " + listed,
+              "- Mosques with Iqama on their current local day: " + daily,
+              "- Mosques with a published upcoming Friday service: " + friday,
+              "- Expired daily calendars: " + expired,
+              "- Publisher exceptions in this run: " + exceptions.length,
+              "",
+              "The timetable-refresh artifact identifies the affected mosque IDs and dates.",
+              "",
+            ].join("\n"));
+            JS
           fi

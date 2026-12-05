@@ -11,6 +11,11 @@ const {
   weekday,
 } = require("./parse.cjs");
 const sources = require("./sources.cjs");
+const awqat = require("./awqat.cjs");
+// The Surrey branch's own December PDF and web page give different times.
+const SURREY_JAMEA = "osm_way_456253681";
+// Ajyal's own seasonal Friday pages disagree without an effective date.
+const AJYAL = "bc_verified_ajyal";
 
 const PRAYERS = new Set(["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]);
 const MAX_SOURCE_BYTES = 2_500_000;
@@ -26,7 +31,7 @@ function validateBook(book, now) {
     const url = new URL(calendar.sourceUrl);
     const verifiedAt = Date.parse(calendar.verifiedAt);
     if (
-      !/^(?:osm_(node|way|relation)_\d+|(?:bc|ca|us)_verified_[a-z0-9_]+)$/.test(
+      !/^(?:osm_(node|way|relation)_\d+|(?:bc|ca|us)_verified_[a-z0-9_]+|bc_granville_musallah)$/.test(
         id,
       ) ||
       url.protocol !== "https:" ||
@@ -36,6 +41,15 @@ function validateBook(book, now) {
       verifiedAt > +now
     ) {
       throw new Error(`Invalid calendar metadata for ${id}`);
+    }
+    if (calendar.fridaySourceUrl !== undefined) {
+      const fridayUrl = new URL(calendar.fridaySourceUrl);
+      if (
+        fridayUrl.protocol !== "https:" ||
+        fridayUrl.username ||
+        fridayUrl.password
+      )
+        throw new Error(`Invalid Friday source for ${id}`);
     }
     localDay(now, calendar.timeZone);
     for (const [field, value] of [
@@ -95,8 +109,12 @@ function mergeCalendar(previous, incoming, source, now, mode) {
   if (mode !== "friday") {
     for (const date of Object.keys(incoming.days)) {
       if (date < oldest) continue;
-      days[date] = incoming.days[date];
-      adhan[date] = incoming.adhan[date];
+      const prayers = { ...incoming.days[date] };
+      if (fridays[date]?.length) delete prayers.Dhuhr;
+      if (Object.keys(prayers).length) days[date] = prayers;
+      else delete days[date];
+      if (incoming.adhan[date]) adhan[date] = incoming.adhan[date];
+      else delete adhan[date];
     }
   }
   for (const [date, sessions] of Object.entries(incoming.fridays)) {
@@ -114,13 +132,25 @@ function mergeCalendar(previous, incoming, source, now, mode) {
     for (const date of Object.keys(section))
       if (date < oldest) delete section[date];
   }
+  const sourceUrl =
+    source.fridayOnly && previous && Object.keys(days).length
+      ? previous.sourceUrl
+      : source.url;
+  const fridaySourceUrl = Object.keys(incoming.fridays).length
+    ? source.url
+    : (previous?.fridaySourceUrl ?? previous?.sourceUrl);
   const updated = {
-    sourceUrl: source.url,
+    sourceUrl,
     timeZone: source.timeZone,
     verifiedAt: previous?.verifiedAt,
     days,
     ...(Object.keys(adhan).length ? { adhan } : {}),
     ...(Object.keys(fridays).length ? { fridays } : {}),
+    ...(Object.keys(fridays).length &&
+    fridaySourceUrl &&
+    fridaySourceUrl !== sourceUrl
+      ? { fridaySourceUrl }
+      : {}),
   };
   return isDeepStrictEqual(previous, updated)
     ? previous
@@ -151,7 +181,13 @@ async function fetchSource(url) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-async function refresh(book, now, mode, fetchPage = fetchSource) {
+async function refresh(
+  book,
+  now,
+  mode,
+  fetchPage = fetchSource,
+  fetchAwqat = awqat.fetchAwqatFacts,
+) {
   validateBook(book, now);
   const report = [];
   const next = { ...book };
@@ -160,8 +196,8 @@ async function refresh(book, now, mode, fetchPage = fetchSource) {
   )) {
     try {
       const url = new URL(source.url);
-      if (source.varyByDay)
-        url.searchParams.set("yaseen-date", localDay(now, source.timeZone));
+      const date = localDay(now, source.timeZone);
+      if (source.varyByDay) url.searchParams.set("yaseen-date", date);
       const incoming =
         mode === "friday" && source.fridayUrl
           ? { days: {}, adhan: {}, fridays: {} }
@@ -175,9 +211,14 @@ async function refresh(book, now, mode, fetchPage = fetchSource) {
       }
       if (
         mode === "friday" &&
-        !Object.hasOwn(incoming.fridays, localDay(now, source.timeZone))
+        !Object.hasOwn(
+          incoming.fridays,
+          shiftDay(date, (5 - weekday(date) + 7) % 7),
+        )
       ) {
-        throw new Error("Publisher has no verified Jumu’ah status for today");
+        throw new Error(
+          "Publisher has no verified Jumu’ah status for the upcoming Friday",
+        );
       }
       const entry = mergeCalendar(book[source.id], incoming, source, now, mode);
       validateBook({ [source.id]: entry }, now);
@@ -194,7 +235,96 @@ async function refresh(book, now, mode, fetchPage = fetchSource) {
       });
     }
   }
+  const today = localDay(now, awqat.timeZone);
+  const operatorDailyIds = new Set(
+    sources.filter(({ daily }) => daily).map(({ id }) => id),
+  );
+  const operatorFridayIds = new Set(
+    sources.filter(({ friday }) => friday).map(({ id }) => id),
+  );
+  const venues = Object.fromEntries(
+    Object.entries(awqat.organizations).filter(([id]) => {
+      const previous = next[id];
+      return (
+        id !== SURREY_JAMEA &&
+        !operatorDailyIds.has(id) &&
+        (!previous ||
+          previous.sourceUrl === awqat.sourceUrl ||
+          !Object.keys(previous.days).some((date) => date >= today))
+      );
+    }),
+  );
+  try {
+    const facts = await fetchAwqat(
+      today,
+      shiftDay(today, 7),
+      undefined,
+      venues,
+    );
+    for (const id of Object.keys(venues)) {
+      const calendar = facts[id];
+      if (!calendar) {
+        report.push({
+          id,
+          status: "exception",
+          reason: "No dated Awqat timetable returned",
+        });
+        continue;
+      }
+      const previous = next[id];
+      const hasOperatorFriday =
+        id === AJYAL ||
+        operatorFridayIds.has(id) ||
+        (previous?.fridays &&
+          (previous.fridaySourceUrl ?? previous.sourceUrl) !== awqat.sourceUrl);
+      const incoming = hasOperatorFriday
+        ? { ...calendar, fridays: {} }
+        : calendar;
+      const entry = mergeCalendar(
+        previous,
+        incoming,
+        { url: awqat.sourceUrl, timeZone: awqat.timeZone },
+        now,
+        mode,
+      );
+      if (
+        !entry ||
+        !(
+          Object.keys(entry.days).length ||
+          Object.keys(entry.fridays ?? {}).length
+        )
+      )
+        continue;
+      validateBook({ [id]: entry }, now);
+      next[id] = entry;
+      report.push({ id, status: previous === entry ? "unchanged" : "updated" });
+    }
+  } catch (error) {
+    report.push({ id: "awqat", status: "exception", reason: error.message });
+  }
   return { book: next, report };
+}
+
+function coverage(book, now) {
+  const current = { listed: Object.keys(book).length, daily: 0, friday: 0 };
+  const gaps = [];
+  for (const [id, calendar] of Object.entries(book)) {
+    const date = localDay(now, calendar.timeZone);
+    const friday = shiftDay(date, (5 - weekday(date) + 7) % 7);
+    if (calendar.days[date]) current.daily++;
+    if (calendar.fridays?.[friday]?.length) current.friday++;
+    const dates = Object.keys(calendar.days).sort();
+    const latest = dates.at(-1);
+    if (latest && !calendar.days[date]) {
+      gaps.push({
+        id,
+        date,
+        latest,
+        status: latest < date ? "expired" : "missing-day",
+      });
+    }
+  }
+  return { current, gaps };
 }
 
 async function main() {
@@ -207,7 +337,12 @@ async function main() {
   await writeFile(
     REPORT,
     JSON.stringify(
-      { checkedAt: now.toISOString(), mode, sources: report },
+      {
+        checkedAt: now.toISOString(),
+        mode,
+        sources: report,
+        coverage: coverage(book, now),
+      },
       null,
       2,
     ) + "\n",
@@ -226,4 +361,10 @@ if (require.main === module)
     console.error(error.message);
     process.exitCode = 1;
   });
-module.exports = { fetchSource, mergeCalendar, refresh, validateBook };
+module.exports = {
+  coverage,
+  fetchSource,
+  mergeCalendar,
+  refresh,
+  validateBook,
+};
