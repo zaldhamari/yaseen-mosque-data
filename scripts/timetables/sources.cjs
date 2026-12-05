@@ -22,6 +22,13 @@ module.exports = [
     daily: true,
   },
   {
+    id: "osm_way_1461914495",
+    url: "https://www.nwmis.org/prayers",
+    timeZone: "Etc/GMT+7",
+    adapter: "marpole",
+    daily: true,
+  },
+  {
     id: "osm_way_309517994",
     url: "https://pakcanbc.com/al-jamia-masjid-vancouver",
     timeZone: "Etc/GMT+7",

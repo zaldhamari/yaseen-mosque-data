@@ -12,6 +12,7 @@ const {
 } = require("./parse.cjs");
 const sources = require("./sources.cjs");
 const awqat = require("./awqat.cjs");
+const { fetchMarpoleCalendar } = require("./marpole.cjs");
 // The Surrey branch's own December PDF and web page give different times.
 const SURREY_JAMEA = "osm_way_456253681";
 // Ajyal's own seasonal Friday pages disagree without an effective date.
@@ -187,6 +188,7 @@ async function refresh(
   mode,
   fetchPage = fetchSource,
   fetchAwqat = awqat.fetchAwqatFacts,
+  fetchMarpole = fetchMarpoleCalendar,
 ) {
   validateBook(book, now);
   const report = [];
@@ -199,9 +201,11 @@ async function refresh(
       const date = localDay(now, source.timeZone);
       if (source.varyByDay) url.searchParams.set("yaseen-date", date);
       const incoming =
-        mode === "friday" && source.fridayUrl
-          ? { days: {}, adhan: {}, fridays: {} }
-          : parseSource(await fetchPage(url.href), source, now);
+        source.adapter === "marpole"
+          ? await fetchMarpole(url.href, date)
+          : mode === "friday" && source.fridayUrl
+            ? { days: {}, adhan: {}, fridays: {} }
+            : parseSource(await fetchPage(url.href), source, now);
       if (source.fridayUrl) {
         incoming.fridays = flowerMoundFriday(
           await fetchPage(source.fridayUrl),

@@ -7,6 +7,7 @@ const {
   validateBook,
 } = require("./refresh.cjs");
 const { parseSource } = require("./parse.cjs");
+const { parseMarpoleCalendar } = require("./marpole.cjs");
 const sources = require("./sources.cjs");
 const {
   fetchAwqatFacts,
@@ -19,6 +20,9 @@ const today = new Date("2026-12-04T13:15:00Z");
 const houghton = sources.find((source) => source.adapter === "houghton");
 const richmond = sources.find((source) => source.adapter === "richmond");
 const date = "2026-12-04";
+const offline = async () => {
+  throw new Error("Publisher offline");
+};
 
 function houghtonMonth(session) {
   const rows = Array.from({ length: 31 }, (_, offset) => {
@@ -219,6 +223,7 @@ test("a weekly Awqat refresh keeps mosque-published schedules and loses no facts
       assert.equal(venues[omar], undefined);
       return { [granville]: incoming, [jamia]: incoming };
     },
+    offline,
   );
   assert.equal(updated.book[granville].days[date].Fajr, "7:35 AM");
   assert.equal(updated.book[jamia].sourceUrl, awqatUrl);
@@ -234,8 +239,81 @@ test("a weekly Awqat refresh keeps mosque-published schedules and loses no facts
     async () => {
       throw new Error("Awqat offline");
     },
+    offline,
   );
   assert.deepEqual(next.book, updated.book);
+});
+
+test("Marpole publishes only complete, date-matched Adhan and Iqama rows", async () => {
+  const date = "2026-12-05";
+  const row = {
+    date: "05/12/2026",
+    fajr_begins: "6:54",
+    fajr_jamaah: "7:15",
+    sunrise: "8:47",
+    zuhr_begins: "1:02",
+    zuhr_jamaah: "1:45",
+    asr_1_begins: "2:57",
+    asr_jamaah: "3:30",
+    maghrib_begins: "5:16",
+    maghrib_jamaah: "5:21",
+    isha_begins: "7:04",
+    isha_jamaah: "8:00",
+  };
+  const payload = [
+    { key: "prayer-times", value: { data: { [row.date]: row } } },
+  ];
+  const calendar = parseMarpoleCalendar(payload, date);
+  assert.deepEqual(calendar.days[date], {
+    Fajr: "7:15 AM",
+    Dhuhr: "1:45 PM",
+    Asr: "3:30 PM",
+    Maghrib: "5:21 PM",
+    Isha: "8:00 PM",
+  });
+  assert.equal(calendar.adhan[date].Sunrise, "8:47 AM");
+  assert.throws(
+    () => parseMarpoleCalendar(payload, "2026-12-06"),
+    /current date/,
+  );
+  assert.throws(() => {
+    const invalid = structuredClone(payload);
+    invalid[0].value.data[row.date].fajr_jamaah = "6:45";
+    parseMarpoleCalendar(invalid, date);
+  }, /incomplete/);
+
+  const now = new Date(`${date}T17:30:00Z`);
+  const baseline = { [houghton.id]: original };
+  const updated = await refresh(
+    baseline,
+    now,
+    "daily",
+    offline,
+    offline,
+    async (url, day) => {
+      assert.equal(url, "https://www.nwmis.org/prayers");
+      assert.equal(day, date);
+      return calendar;
+    },
+  );
+  const id = "osm_way_1461914495";
+  assert.deepEqual(updated.book[id].days, calendar.days);
+  assert.deepEqual(updated.book[id].adhan, calendar.adhan);
+  assert.deepEqual(updated.book[id].timeZone, "Etc/GMT+7");
+
+  const failed = await refresh(
+    updated.book,
+    now,
+    "daily",
+    offline,
+    offline,
+    offline,
+  );
+  assert.deepEqual(failed.book, updated.book);
+  assert.equal(
+    failed.report.find((entry) => entry.id === id).status,
+    "exception",
+  );
 });
 
 test("Omar matches the date in the publisher's calendar and rejects a mismatched venue", () => {
