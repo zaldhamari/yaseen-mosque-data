@@ -2,9 +2,12 @@ name: Refresh published prayer timetables
 
 on:
   schedule:
-    - cron: "15 17 * * 4"
-    - cron: "15 13 * * 5"
-    - cron: "37 7 * * *"
+    - cron: "15 10 * * 4"
+      timezone: "America/Vancouver"
+    - cron: "15 6 * * 5"
+      timezone: "America/Vancouver"
+    - cron: "37 0 * * *"
+      timezone: "America/Vancouver"
   workflow_dispatch:
     inputs:
       mode:
@@ -29,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      REFRESH_MODE: ${{ inputs.mode || (github.event.schedule == '15 13 * * 5' && 'friday' || github.event.schedule == '37 7 * * *' && 'daily' || 'full') }}
+      REFRESH_MODE: ${{ inputs.mode || (github.event.schedule == '15 6 * * 5' && 'friday' || github.event.schedule == '37 0 * * *' && 'daily' || 'full') }}
       PUBLISH: ${{ (github.event_name == 'schedule' || inputs.publish) && github.ref_name == github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v4
