@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-06T01:03:22.303Z",
+  "scrapedAt": "2026-12-06T08:55:10.625Z",
   "mosques": [
     {
       "id": "979b2ff1-f133-443a-a808-e05ad4273a14",
@@ -12,39 +12,8 @@
       },
       "organization": null,
       "website": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:16 AM",
-          "iqamah": "7:45 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "8:51 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:04 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:57 PM",
-          "iqamah": "3:15 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:15 PM",
-          "iqamah": "5:20 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:51 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM"
+      "prayerTimes": [],
+      "jummah": null
     },
     {
       "id": "a71534e1-caa0-429a-a5c3-e102b4bdce0d",
@@ -1303,7 +1272,7 @@
         {
           "salat": "Fajr",
           "adhan": "7:17 AM",
-          "iqamah": "7:35 AM"
+          "iqamah": "7:45 AM"
         },
         {
           "salat": "Sunrise",
@@ -1318,7 +1287,7 @@
         {
           "salat": "Asr",
           "adhan": "2:57 PM",
-          "iqamah": "3:15 PM"
+          "iqamah": "3:10 PM"
         },
         {
           "salat": "Maghrib",
