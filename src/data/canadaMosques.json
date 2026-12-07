@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-07T08:42:37.093Z",
+  "datasetVersion": "2026-12-07T23:02:56.778Z",
   "sourceStatus": {
     "mac": {
-      "lastSuccessAt": "2026-12-07T08:42:11.532Z",
+      "lastSuccessAt": "2026-12-07T23:02:31.305Z",
       "records": 18,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2026-12-07T08:42:37.026Z",
+      "lastSuccessAt": "2026-12-07T23:02:56.706Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-07T08:35:31.827Z",
+      "lastSuccessAt": "2026-12-07T22:56:23.813Z",
       "records": 37,
       "status": "success"
     },
@@ -23,7 +23,7 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-07T08:42:37.093Z",
+  "scrapedAt": "2026-12-07T23:02:56.778Z",
   "totalMosques": 836,
   "provinces": 14,
   "sources": [
@@ -10150,7 +10150,7 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:11 AM",
+          "adhan": "6:12 AM",
           "iqamah": "6:30 AM"
         },
         {
@@ -10160,7 +10160,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:59 PM",
+          "adhan": "2:58 PM",
           "iqamah": "3:30 PM"
         },
         {
@@ -10227,7 +10227,7 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:14 AM",
+          "adhan": "6:15 AM",
           "iqamah": "6:45 AM"
         },
         {
@@ -10242,8 +10242,8 @@
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:44 PM",
-          "iqamah": "4:50 PM"
+          "adhan": "4:43 PM",
+          "iqamah": "4:49 PM"
         },
         {
           "salat": "Isha",
@@ -10387,7 +10387,7 @@
         {
           "salat": "Fajr",
           "adhan": "7:16 AM",
-          "iqamah": "7:25 AM"
+          "iqamah": "7:30 AM"
         },
         {
           "salat": "Sunrise",
@@ -10521,8 +10521,39 @@
       "organization": null,
       "website": null,
       "phone": null,
-      "prayerTimes": [],
-      "jummah": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:15 AM",
+          "iqamah": "7:35 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "8:52 AM",
+          "iqamah": null
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:05 PM",
+          "iqamah": "1:20 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:55 PM",
+          "iqamah": "3:10 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:16 PM",
+          "iqamah": "5:21 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:50 PM",
+          "iqamah": "7:05 PM"
+        }
+      ],
+      "jummah": "1:30 PM",
       "source": "awqat"
     },
     {
