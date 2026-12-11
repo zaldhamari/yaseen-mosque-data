@@ -25,16 +25,17 @@ const REPORT = "timetable-refresh-report.json";
 const isRecord = (value) =>
   value && typeof value === "object" && !Array.isArray(value);
 
-function validateBook(book, now) {
+function validateBook(book, now, international = false) {
   if (!isRecord(book) || Object.keys(book).length === 0)
     throw new Error("Calendar feed is empty");
   for (const [id, calendar] of Object.entries(book)) {
     const url = new URL(calendar.sourceUrl);
     const verifiedAt = Date.parse(calendar.verifiedAt);
     if (
-      !/^(?:osm_(node|way|relation)_\d+|(?:bc|ca|us)_verified_[a-z0-9_]+|bc_granville_musallah)$/.test(
-        id,
-      ) ||
+      !(international
+        ? /^(?:osm_(node|way|relation)_\d+|(?:gb|fr|de|nl|au|nz)_verified_[a-z0-9_]+)$/
+        : /^(?:osm_(node|way|relation)_\d+|(?:bc|ca|us)_verified_[a-z0-9_]+|bc_granville_musallah)$/
+      ).test(id) ||
       url.protocol !== "https:" ||
       url.username ||
       url.password ||
@@ -158,14 +159,14 @@ function mergeCalendar(previous, incoming, source, now, mode) {
     : { ...updated, verifiedAt: now.toISOString() };
 }
 
-async function fetchSource(url) {
+async function fetchSource(url, contentType = "text/html") {
   const response = await fetch(url, {
-    headers: { Accept: "text/html", "User-Agent": "Yaseen timetable refresh" },
+    headers: { Accept: contentType, "User-Agent": "Yaseen timetable refresh" },
     signal: AbortSignal.timeout(20_000),
   });
   if (
     !response.ok ||
-    !response.headers.get("content-type")?.includes("text/html") ||
+    !response.headers.get("content-type")?.includes(contentType) ||
     new URL(response.url).origin !== new URL(url).origin
   ) {
     await response.body?.cancel();
@@ -179,7 +180,8 @@ async function fetchSource(url) {
       throw new Error("Publisher response exceeds size limit");
     chunks.push(chunk);
   }
-  return Buffer.concat(chunks).toString("utf8");
+  const body = Buffer.concat(chunks);
+  return contentType === "application/pdf" ? body : body.toString("utf8");
 }
 
 async function refresh(

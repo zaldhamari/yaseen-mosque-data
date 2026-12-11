@@ -765,6 +765,12 @@ function parseSource(body, source, now) {
 
 module.exports = {
   CLOCK,
+  append,
+  clock,
+  dayKey,
+  exactMonth,
+  pairedDay,
+  readMonth,
   flowerMoundFriday,
   localDay,
   minutes,
