@@ -159,9 +159,10 @@ function mergeCalendar(previous, incoming, source, now, mode) {
     : { ...updated, verifiedAt: now.toISOString() };
 }
 
-async function fetchSource(url, contentType = "text/html") {
+async function fetchSource(url, contentType = "text/html", body) {
   const response = await fetch(url, {
     headers: { Accept: contentType, "User-Agent": "Yaseen timetable refresh" },
+    ...(body ? { method: "POST", body } : {}),
     signal: AbortSignal.timeout(20_000),
   });
   if (
@@ -180,8 +181,8 @@ async function fetchSource(url, contentType = "text/html") {
       throw new Error("Publisher response exceeds size limit");
     chunks.push(chunk);
   }
-  const body = Buffer.concat(chunks);
-  return contentType === "application/pdf" ? body : body.toString("utf8");
+  const bytes = Buffer.concat(chunks);
+  return contentType === "application/pdf" ? bytes : bytes.toString("utf8");
 }
 
 async function refresh(

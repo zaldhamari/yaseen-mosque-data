@@ -11,7 +11,7 @@ const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 const sources = [
   { id: "osm_way_59141030", url: "https://centralmosque.org.uk/timetable",
-    timeZone: "Europe/London", read: birmingham },
+    timeZone: "Europe/London", read: birmingham, readFallback: birminghamMonth },
   { id: "au_verified_south_granville_alnoor", url: "https://www.masjidalnoor.org.au/en/prayer-times",
     timeZone: "Australia/Sydney", read: southGranville, readFriday: southGranvilleFriday,
     download: (month) => `https://www.masjidalnoor.org.au/api/prayer-times/csv?month=${month}` },
@@ -50,6 +50,10 @@ function birmingham(html, output, month) {
     timeHeader?.join("|") ===
     "Date|Day|Begins|Jamat|Sunrise|Zawal|Begins|Jamat|Begins|Jamat|Begins|Jamat|Begins|Jamat",
   "Unexpected Birmingham timetable headers");
+  birminghamDays(days, output, month);
+}
+
+function birminghamDays(days, output, month) {
   for (const row of days) {
     const label = /^(\d{1,2})(?:st|nd|rd|th) ([A-Za-z]+ \d{4})$/.exec(row[0]);
     requireValue(row.length === 14 && label, "Invalid Birmingham date row");
@@ -59,6 +63,18 @@ function birmingham(html, output, month) {
       "Birmingham timetable date or weekday mismatch");
     addDay(output, date, row[4], [...row.slice(2, 4), ...row.slice(6)]);
   }
+}
+
+async function birminghamMonth(fetch, month) {
+  // The mosque's own month selector returns its public timetable row fragment.
+  const [year, number] = month.split("-").map(Number);
+  const monthName = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" })
+    .format(new Date(Date.UTC(year, number - 1, 1)));
+  const html = await fetch("https://centralmosque.org.uk/wp-admin/admin-ajax.php", "text/html",
+    new URLSearchParams({ action: "fulltabledata", month: monthName, year: String(year) }));
+  return verifyEdition((body, output, edition) => {
+    birminghamDays(readRows("<table>" + body + "</table>", "table"), output, edition);
+  }, html, month);
 }
 
 function southGranville(csv, output, month) {
@@ -142,11 +158,28 @@ function waikato(pdf, output, month) {
   }
 }
 
-function readEdition(source, body, month) {
+function verifyEdition(read, body, month) {
   const output = { days: {}, adhan: {}, fridays: {} };
-  source.read(body, output, month);
+  read(body, output, month);
   exactMonth({ days: output.adhan }, ...month.split("-").map(Number));
   return output;
+}
+
+function readEdition(source, body, month) {
+  return verifyEdition(source.read, body, month);
+}
+
+async function fetchEdition(source, month, fetch) {
+  let body = await (source.download
+    ? fetch(source.download(month), "text/csv")
+    : fetch(source.url));
+  if (source.downloadPdf) {
+    const url = source.downloadPdf(body, month, source.url);
+    body = await fetch(url, "application/pdf");
+  }
+  const edition = readEdition(source, body, month);
+  if (source.readFriday) source.readFriday(await fetch(source.url), edition, month);
+  return edition;
 }
 
 function replaceMonth(previous, edition, source, month, now) {
@@ -167,15 +200,10 @@ async function refreshInternational(book, now, zone, fetch = fetchSource) {
     .map(async (source) => {
       try {
         const month = localDay(now, source.timeZone).slice(0, 7);
-        let body = await (source.download
-          ? fetch(source.download(month), "text/csv")
-          : fetch(source.url));
-        if (source.downloadPdf) {
-          const url = source.downloadPdf(body, month, source.url);
-          body = await fetch(url, "application/pdf");
-        }
-        const edition = readEdition(source, body, month);
-        if (source.readFriday) source.readFriday(await fetch(source.url), edition, month);
+        const edition = await fetchEdition(source, month, fetch).catch((error) => {
+          if (!source.readFallback) throw error;
+          return source.readFallback(fetch, month);
+        });
         const previous = book[source.id];
         const calendar = replaceMonth(previous, edition, source, month, now);
         next[source.id] = calendar;
