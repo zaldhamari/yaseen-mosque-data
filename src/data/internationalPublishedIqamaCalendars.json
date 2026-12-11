@@ -2093,5 +2093,396 @@
         }
       ]
     }
+  },
+  "de_verified_berlin_furkan": {
+    "sourceUrl": "https://furkan-berlin.de/gebetszeiten/",
+    "timeZone": "Europe/Berlin",
+    "verifiedAt": "2026-12-11T00:31:02.280Z",
+    "days": {},
+    "adhan": {},
+    "fridays": {
+      "2026-12-04": [
+        {
+          "kind": "service",
+          "time": "12:30 PM"
+        },
+        {
+          "kind": "service",
+          "time": "1:15 PM"
+        }
+      ],
+      "2026-12-11": [
+        {
+          "kind": "service",
+          "time": "12:30 PM"
+        },
+        {
+          "kind": "service",
+          "time": "1:15 PM"
+        }
+      ],
+      "2026-12-18": [
+        {
+          "kind": "service",
+          "time": "12:30 PM"
+        },
+        {
+          "kind": "service",
+          "time": "1:15 PM"
+        }
+      ],
+      "2026-12-25": [
+        {
+          "kind": "service",
+          "time": "12:30 PM"
+        },
+        {
+          "kind": "service",
+          "time": "1:15 PM"
+        }
+      ]
+    }
+  },
+  "nl_verified_rotterdam_ghausia": {
+    "sourceUrl": "https://masjidghausia.nl/gebedstijden/",
+    "timeZone": "Europe/Amsterdam",
+    "verifiedAt": "2026-12-11T00:31:02.280Z",
+    "days": {
+      "2026-12-04": {
+        "Fajr": "7:15 AM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:38 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-05": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:37 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-06": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:37 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-07": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-08": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-09": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-10": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-11": {
+        "Fajr": "7:15 AM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:35 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:35 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-13": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:35 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-14": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:35 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-15": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-16": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-17": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:36 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-18": {
+        "Fajr": "7:15 AM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:37 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-19": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:37 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-20": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:38 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:38 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:39 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:39 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-24": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:40 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-25": {
+        "Fajr": "7:15 AM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:40 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-26": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:41 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-27": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:41 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-28": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:42 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-29": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:43 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-30": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:44 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-31": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "4:45 PM",
+        "Isha": "7:15 PM"
+      }
+    },
+    "adhan": {
+      "2026-12-04": {
+        "Fajr": "6:29 AM",
+        "Sunrise": "8:30 AM",
+        "Dhuhr": "12:33 PM"
+      },
+      "2026-12-05": {
+        "Fajr": "6:30 AM",
+        "Sunrise": "8:31 AM",
+        "Dhuhr": "12:33 PM"
+      },
+      "2026-12-06": {
+        "Fajr": "6:31 AM",
+        "Sunrise": "8:33 AM",
+        "Dhuhr": "12:35 PM"
+      },
+      "2026-12-07": {
+        "Fajr": "6:32 AM",
+        "Sunrise": "8:34 AM",
+        "Dhuhr": "12:35 PM"
+      },
+      "2026-12-08": {
+        "Fajr": "6:33 AM",
+        "Sunrise": "8:35 AM",
+        "Dhuhr": "12:35 PM"
+      },
+      "2026-12-09": {
+        "Fajr": "6:34 AM",
+        "Sunrise": "8:36 AM",
+        "Dhuhr": "12:35 PM"
+      },
+      "2026-12-10": {
+        "Fajr": "6:35 AM",
+        "Sunrise": "8:37 AM",
+        "Dhuhr": "12:37 PM"
+      },
+      "2026-12-11": {
+        "Fajr": "6:36 AM",
+        "Sunrise": "8:38 AM",
+        "Dhuhr": "12:37 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "6:37 AM",
+        "Sunrise": "8:39 AM",
+        "Dhuhr": "12:37 PM"
+      },
+      "2026-12-13": {
+        "Fajr": "6:38 AM",
+        "Sunrise": "8:40 AM",
+        "Dhuhr": "12:37 PM"
+      },
+      "2026-12-14": {
+        "Fajr": "6:39 AM",
+        "Sunrise": "8:41 AM",
+        "Dhuhr": "12:37 PM"
+      },
+      "2026-12-15": {
+        "Fajr": "6:39 AM",
+        "Sunrise": "8:42 AM",
+        "Dhuhr": "12:39 PM"
+      },
+      "2026-12-16": {
+        "Fajr": "6:40 AM",
+        "Sunrise": "8:43 AM",
+        "Dhuhr": "12:39 PM"
+      },
+      "2026-12-17": {
+        "Fajr": "6:40 AM",
+        "Sunrise": "8:43 AM",
+        "Dhuhr": "12:39 PM"
+      },
+      "2026-12-18": {
+        "Fajr": "6:41 AM",
+        "Sunrise": "8:44 AM",
+        "Dhuhr": "12:41 PM"
+      },
+      "2026-12-19": {
+        "Fajr": "6:41 AM",
+        "Sunrise": "8:44 AM",
+        "Dhuhr": "12:41 PM"
+      },
+      "2026-12-20": {
+        "Fajr": "6:42 AM",
+        "Sunrise": "8:45 AM",
+        "Dhuhr": "12:41 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "6:42 AM",
+        "Sunrise": "8:45 AM",
+        "Dhuhr": "12:41 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "6:43 AM",
+        "Sunrise": "8:46 AM",
+        "Dhuhr": "12:43 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "6:43 AM",
+        "Sunrise": "8:46 AM",
+        "Dhuhr": "12:43 PM"
+      },
+      "2026-12-24": {
+        "Fajr": "6:43 AM",
+        "Sunrise": "8:46 AM",
+        "Dhuhr": "12:43 PM"
+      },
+      "2026-12-25": {
+        "Fajr": "6:43 AM",
+        "Sunrise": "8:47 AM",
+        "Dhuhr": "12:43 PM"
+      },
+      "2026-12-26": {
+        "Fajr": "6:43 AM",
+        "Sunrise": "8:47 AM",
+        "Dhuhr": "12:43 PM"
+      },
+      "2026-12-27": {
+        "Fajr": "6:43 AM",
+        "Sunrise": "8:47 AM",
+        "Dhuhr": "12:43 PM"
+      },
+      "2026-12-28": {
+        "Fajr": "6:44 AM",
+        "Sunrise": "8:48 AM",
+        "Dhuhr": "12:46 PM"
+      },
+      "2026-12-29": {
+        "Fajr": "6:44 AM",
+        "Sunrise": "8:48 AM",
+        "Dhuhr": "12:46 PM"
+      },
+      "2026-12-30": {
+        "Fajr": "6:44 AM",
+        "Sunrise": "8:48 AM",
+        "Dhuhr": "12:46 PM"
+      },
+      "2026-12-31": {
+        "Fajr": "6:44 AM",
+        "Sunrise": "8:48 AM",
+        "Dhuhr": "12:46 PM"
+      }
+    },
+    "fridays": {}
   }
 }

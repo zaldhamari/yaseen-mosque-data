@@ -61,3 +61,14 @@ test("keeps the previous publisher edition on failure and replaces corrected dat
   assert.throws(() => validateBook(fixed.next, now), /metadata/);
   assert.doesNotThrow(() => validateBook(fixed.next, now, true));
 });
+
+test("Furkan selects the published winter or summer Friday sessions by date", () => {
+  const berlin = sources.find(({ timeZone }) => timeZone === "Europe/Berlin");
+  const page = "<p>Das Freitagsgebet findet in der Winterzeit um 12.30 Uhr auf Arabisch und um 13.15 Uhr auf Deutsch statt. In der Sommerzeit findet es um 13.30 Uhr auf Arabisch und um 14.15 Uhr auf Deutsch statt.</p>";
+  const march = readEdition(berlin, page, "2027-03");
+  const april = readEdition(berlin, page, "2027-04");
+  assert.deepEqual(march.fridays["2027-03-26"].map(({ time }) => time), ["12:30 PM", "1:15 PM"]);
+  assert.deepEqual(april.fridays["2027-04-02"].map(({ time }) => time), ["1:30 PM", "2:15 PM"]);
+  assert.deepEqual(april.days, {});
+  assert.throws(() => readEdition(berlin, "<p>Friday times changed</p>", "2027-04"), /ambiguous/);
+});

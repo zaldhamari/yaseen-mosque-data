@@ -8,6 +8,8 @@ const { fetchSource, validateBook } = require("./refresh.cjs");
 
 const FEED = "src/data/internationalPublishedIqamaCalendars.json";
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dutchWeekdays = ["Zo", "Ma", "Di", "Wo", "Do", "Vr", "Za"];
+const dutchMonths = ["Jan", "Feb", "Mrt", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
 const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 const sources = [
   { id: "osm_way_59141030", url: "https://centralmosque.org.uk/timetable",
@@ -17,6 +19,10 @@ const sources = [
     download: (month) => `https://www.masjidalnoor.org.au/api/prayer-times/csv?month=${month}` },
   { id: "osm_way_222843028", url: "https://www.waikatomuslims.org.nz/prayer-times/",
     timeZone: "Pacific/Auckland", read: waikato, downloadPdf: waikatoPdfUrl },
+  { id: "nl_verified_rotterdam_ghausia", url: "https://masjidghausia.nl/gebedstijden/",
+    timeZone: "Europe/Amsterdam", read: ghausia, downloadPdf: ghausiaPdfUrl },
+  { id: "de_verified_berlin_furkan", url: "https://furkan-berlin.de/gebetszeiten/",
+    timeZone: "Europe/Berlin", read: furkan, fridayOnly: true },
 ];
 
 function requireValue(valid, message) {
@@ -127,12 +133,16 @@ function waikatoPdfUrl(index, month, url) {
   return [...links][0];
 }
 
-function waikato(pdf, output, month) {
-  const { title, friday, rows } = JSON.parse(execFileSync(
+function readPdf(pdf, source) {
+  return JSON.parse(execFileSync(
     process.env.YASEEN_TIMETABLE_PYTHON || "python3",
-    [join(__dirname, "waikato.py")],
+    [join(__dirname, "prayer_pdf.py"), source],
     { input: pdf, timeout: 8000, maxBuffer: 256000 },
   ).toString("utf8"));
+}
+
+function waikato(pdf, output, month) {
+  const { title, friday, rows } = readPdf(pdf, "waikato");
   const [year, monthNumber] = readMonth(title);
   const [header, ...days] = rows;
   requireValue(header.join("|") ===
@@ -158,6 +168,67 @@ function waikato(pdf, output, month) {
   }
 }
 
+function ghausiaPdfUrl(index, month, url) {
+  const [year, number] = month.split("-").map(Number);
+  const abbreviation = dutchMonths[number - 1];
+  const file = new RegExp(`^(?:[0-9]{1,2}[-_ ]*)?${abbreviation}[-_ ]*\\.pdf$`, "i");
+  const $ = load(index);
+  const links = new Set($('a[href$=".pdf"]').toArray().map((link) => new URL($(link).attr("href"), url))
+    .filter((link) => link.origin === new URL(url).origin &&
+      link.pathname.startsWith(`/wp-content/uploads/${year}/`) &&
+      file.test(link.pathname.split("/").at(-1))).map(String));
+  requireValue(links.size === 1, "No unique Ghausia PDF for the current month");
+  return [...links][0];
+}
+
+function ghausia(pdf, output, month) {
+  const { title, rows } = readPdf(pdf, "ghausia");
+  const [year, number] = month.split("-").map(Number);
+  requireValue(title.toLowerCase() === `${dutchMonths[number - 1]} ${year}`.toLowerCase(),
+    "Ghausia timetable month mismatch");
+  const [header, ...days] = rows;
+  requireValue(header.map((label) => label.replace(/\s+/g, " ")).join("|") ===
+    "Datum Bij Maand|Datum Bij Maan|Dagen|Begin Fajar|Jamat Fajar|Zon op|Zwaal|Begin Zuhar|Jamat Zuhar|Eind Zuhar|Jamat Asar|Jamat Maghrab|Jamat Isha",
+  "Unexpected Ghausia timetable headers");
+  let previous = [];
+  for (const row of days) {
+    const date = dayKey(year, number, Number(row[0]));
+    requireValue(row.length === 13 && row[2] === dutchWeekdays[weekday(date)], "Invalid Ghausia date row");
+    // The timetable explicitly repeats a prior value with a ditto mark.
+    const times = row.slice(3).map((time, index) => time === "¨" ? previous[index] : time);
+    requireValue(times.every((time) => /^\d{1,2}\.\d{2}$/.test(time)), "Invalid Ghausia time");
+    previous = times;
+    const value = (index, prayer) => clock(times[index].replace(".", ":"), prayer);
+    const adhan = { Fajr: value(0, "Fajr"), Sunrise: value(2, "Sunrise"), Dhuhr: value(4, "Dhuhr") };
+    const iqamas = { Fajr: value(1, "Fajr"), Dhuhr: value(5, "Dhuhr"), Asr: value(7, "Asr"),
+      Maghrib: value(8, "Maghrib"), Isha: value(9, "Isha") };
+    if (weekday(date) === 5) delete iqamas.Dhuhr;
+    append(output, date, adhan, iqamas);
+  }
+}
+
+function furkan(html, output, month) {
+  const $ = load(html);
+  const pattern = /^Das Freitagsgebet findet in der Winterzeit um (\d{1,2}\.\d{2}) Uhr auf Arabisch und um (\d{1,2}\.\d{2}) Uhr auf Deutsch statt\. In der Sommerzeit findet es um (\d{1,2}\.\d{2}) Uhr auf Arabisch und um (\d{1,2}\.\d{2}) Uhr auf Deutsch statt\.$/;
+  const schedules = new Set($("p").toArray().map((p) => $(p).text().trim()).filter((text) => pattern.test(text)));
+  requireValue(schedules.size === 1, "Furkan Friday schedule missing or ambiguous");
+  const [, ...values] = pattern.exec([...schedules][0]);
+  const sessions = values.map((value) => {
+    const [hour, minute] = value.split(".").map(Number);
+    requireValue(hour >= 12 && hour <= 15 && minute < 60, "Invalid Furkan Friday clock");
+    return { kind: "service", time: `${hour % 12 || 12}:${String(minute).padStart(2, "0")} PM` };
+  });
+  const [year, number] = month.split("-").map(Number);
+  const formatter = new Intl.DateTimeFormat("en", { timeZone: "Europe/Berlin", timeZoneName: "shortOffset" });
+  for (let day = 1; day <= new Date(Date.UTC(year, number, 0)).getUTCDate(); day++) {
+    const date = dayKey(year, number, day);
+    if (weekday(date) !== 5) continue;
+    const offset = formatter.formatToParts(new Date(date + "T12:00:00Z"))
+      .find(({ type }) => type === "timeZoneName").value;
+    output.fridays[date] = offset === "GMT+2" ? sessions.slice(2) : sessions.slice(0, 2);
+  }
+}
+
 function verifyEdition(read, body, month) {
   const output = { days: {}, adhan: {}, fridays: {} };
   read(body, output, month);
@@ -166,7 +237,11 @@ function verifyEdition(read, body, month) {
 }
 
 function readEdition(source, body, month) {
-  return verifyEdition(source.read, body, month);
+  if (!source.fridayOnly) return verifyEdition(source.read, body, month);
+  const output = { days: {}, adhan: {}, fridays: {} };
+  source.read(body, output, month);
+  requireValue(Object.keys(output.fridays).length >= 4, "Incomplete Friday edition");
+  return output;
 }
 
 async function fetchEdition(source, month, fetch) {

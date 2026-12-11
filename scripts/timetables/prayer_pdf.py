@@ -1,4 +1,4 @@
-"""Read the labelled Waikato prayer-grid cells from the mosque's public PDF."""
+"""Extract labelled prayer-grid cells from the publishers’ PDFs."""
 import io
 import json
 import re
@@ -7,7 +7,7 @@ import sys
 import pdfplumber
 
 
-def read_calendar(data):
+def read_waikato(data):
     with pdfplumber.open(io.BytesIO(data)) as pdf:
         if len(pdf.pages) != 1:
             raise ValueError("Expected one Waikato timetable page")
@@ -42,5 +42,21 @@ def read_calendar(data):
         return {"title": title[1], "friday": friday[1], "rows": rows}
 
 
+def read_ghausia(data):
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        if len(pdf.pages) != 1:
+            raise ValueError("Expected one Ghausia timetable page")
+        page = pdf.pages[0]
+        text = page.extract_text()
+        title = re.search(r"^Salaat Tijden voor ([A-Za-z]+ \d{4})$", text, re.M)
+        if not title or "Boudewijnstraat 57" not in text:
+            raise ValueError("Unrecognised Ghausia timetable heading or address")
+        tables = [table for table in page.extract_tables() if len(table) >= 29]
+        if len(tables) != 1:
+            raise ValueError("Expected one Ghausia timetable grid")
+        return {"title": title[1], "rows": tables[0]}
+
+
 if __name__ == "__main__":
-    print(json.dumps(read_calendar(sys.stdin.buffer.read())))
+    parsers = {"waikato": read_waikato, "ghausia": read_ghausia}
+    print(json.dumps(parsers[sys.argv[1]](sys.stdin.buffer.read())))
