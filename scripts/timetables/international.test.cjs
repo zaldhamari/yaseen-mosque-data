@@ -72,3 +72,22 @@ test("Furkan selects the published winter or summer Friday sessions by date", ()
   assert.deepEqual(april.days, {});
   assert.throws(() => readEdition(berlin, "<p>Friday times changed</p>", "2027-04"), /ambiguous/);
 });
+
+test("Limoges verifies the requested week and uses the separate Friday service", async () => {
+  const source = sources.find(({ id }) => id === "fr_verified_limoges_nord");
+  const monday = "2026-12-07";
+  const header = ["Date", "Fajr", "Chourouq", "Dhuhr", "Asr", "Maghrib", "Isha", "Jumu'ah"];
+  const dateLabels = ["lun. 7 déc.", "mar. 8 déc.", "mer. 9 déc.", "jeu. 10 déc.",
+    "ven. 11 déc.", "sam. 12 déc.", "dim. 13 déc."];
+  const clock = (start, iqama) => `<td><span>${start}</span>${iqama ? `<span>Iqama ${iqama}</span>` : ""}</td>`;
+  const rows = dateLabels.map((label, index) => `<tr><th><p>${label}</p></th>${
+    clock("07:10", "07:20")}${clock("08:25")}${clock("12:53", "13:03")}${clock("14:55", "15:05")}${
+    clock("17:13", "17:23")}${clock("18:50", "19:00")}<td>${index === 4 ? "13:00" : "-"}</td></tr>`);
+  const html = `<a href="/horaires?from=2026-11-30">Previous</a><a href="/horaires?from=2026-12-14">Next</a>
+    <table><tr>${header.map((label) => `<th>${label}</th>`).join("")}</tr>${rows.join("")}</table>`;
+  const edition = source.readWeek(html, monday);
+  assert.equal(edition.days["2026-12-11"].Fajr, "7:20 AM");
+  assert.equal(edition.days["2026-12-11"].Dhuhr, undefined);
+  assert.deepEqual(edition.fridays["2026-12-11"], [{ kind: "service", time: "1:00 PM" }]);
+  assert.throws(() => source.readWeek(html, "2026-12-14"), /does not match/);
+});

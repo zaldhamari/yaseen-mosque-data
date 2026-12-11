@@ -23,6 +23,10 @@ const sources = [
     timeZone: "Europe/Amsterdam", read: ghausia, downloadPdf: ghausiaPdfUrl },
   { id: "de_verified_berlin_furkan", url: "https://furkan-berlin.de/gebetszeiten/",
     timeZone: "Europe/Berlin", read: furkan, fridayOnly: true },
+  { id: "fr_verified_limoges_nord", url: "https://www.mosquee-limoges-nord.fr/horaires",
+    timeZone: "Europe/Paris", readWeek: limogesWeek },
+  { id: "au_verified_mount_druitt_qubaa", url: "https://masjidqubaa.org.au/prayer-times/",
+    timeZone: "Australia/Sydney", read: qubaa },
 ];
 
 function requireValue(valid, message) {
@@ -229,6 +233,93 @@ function furkan(html, output, month) {
   }
 }
 
+function civilClock(value) {
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
+  requireValue(match, "Invalid 24-hour time");
+  const hour = Number(match[1]);
+  return `${hour % 12 || 12}:${match[2]} ${hour < 12 ? "AM" : "PM"}`;
+}
+
+function limogesWeek(html, monday) {
+  const $ = load(html);
+  const [header, ...rows] = $("table tr").toArray();
+  requireValue(header && $(header).children().toArray().map((cell) => $(cell).text().trim()).join("|") ===
+    "Date|Fajr|Chourouq|Dhuhr|Asr|Maghrib|Isha|Jumu'ah" && rows.length === 7,
+  "Unexpected Limoges weekly timetable");
+  const pageUrl = "https://www.mosquee-limoges-nord.fr";
+  const linkedWeeks = $("a[href]").toArray().map((link) => new URL($(link).attr("href"), pageUrl))
+    .filter((link) => link.origin === pageUrl && link.pathname === "/horaires")
+    .map((link) => link.searchParams.get("from"));
+  requireValue(linkedWeeks.includes(shiftDay(monday, -7)) && linkedWeeks.includes(shiftDay(monday, 7)),
+    "Limoges week navigation does not match the requested dates");
+  const format = new Intl.DateTimeFormat("fr-FR", {
+    weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
+  });
+  const output = { days: {}, adhan: {}, fridays: {} };
+  for (const [index, row] of rows.entries()) {
+    const date = shiftDay(monday, index);
+    const cells = $(row).children().toArray();
+    requireValue(cells.length === 8 && $(cells[0]).find("p").first().text().trim() === format.format(new Date(date)),
+      "Limoges weekday or calendar date mismatch");
+    const start = (cell) => civilClock($(cell).find("span").first().text().trim());
+    const adhan = { Sunrise: start(cells[2]) };
+    const iqama = {};
+    prayers.forEach((prayer, index) => {
+      const cell = cells[[1, 3, 4, 5, 6][index]];
+      adhan[prayer] = start(cell);
+      const time = $(cell).find("span").eq(1).text().trim();
+      if (time === "" || time === "Iqama -") return;
+      const published = /^Iqama (\d{2}:\d{2})$/.exec(time);
+      requireValue(published, "Unrecognised Limoges Iqama");
+      if (prayer !== "Dhuhr" || weekday(date) !== 5) iqama[prayer] = civilClock(published[1]);
+    });
+    const friday = $(cells[7]).text().trim();
+    append(output, date, adhan, iqama, friday === "-" ? undefined : [{ kind: "service", time: civilClock(friday) }]);
+  }
+  return output;
+}
+
+function qubaa(html, output, month) {
+  const $ = load(html);
+  const script = $("script").toArray().map((node) => $(node).text()).filter((body) =>
+    body.includes("const prayerRows =") && body.includes("const iqamahSchedule ="));
+  requireValue(script.length === 1, "Missing or ambiguous Qubaa timetable");
+  const monthRows = new RegExp('"' + month + '":\\s*`([^`]+)`').exec(script[0]);
+  const iqamaBlock = /const iqamahSchedule =\s*(\[[^\]]+\]);/.exec(script[0]);
+  const fridayTimes = [...script[0].matchAll(/const JUMUAH_([12]) = "([^"]+)";/g)];
+  requireValue(monthRows && iqamaBlock && fridayTimes.map((entry) => entry[1]).join(",") === "1,2",
+    "Missing Qubaa month, Iqama or Friday fields");
+  const ranges = JSON.parse(iqamaBlock[1].replace(/(start|end|fajr|zuhr|asr|isha):/g, '"$1":'));
+  const fridays = fridayTimes.map((entry) => ({ kind: "service", time: clock(entry[2], "Dhuhr") }));
+  const [year, monthNumber] = month.split("-").map(Number);
+  for (const row of monthRows[1].trim().split(/\r?\n/)) {
+    const [day, fajr, sunrise, dhuhr, asr, maghrib, isha] = row.trim().split("|");
+    const date = dayKey(year, monthNumber, Number(day));
+    const current = ranges.filter(({ start, end }) => start <= date && end >= date);
+    requireValue(current.length === 1, "Missing or overlapping Qubaa Iqama range");
+    const range = current[0];
+    append(output, date,
+      { Fajr: clock(fajr, "Fajr"), Sunrise: clock(sunrise, "Sunrise"), Dhuhr: clock(dhuhr, "Dhuhr"),
+        Asr: clock(asr, "Asr"), Maghrib: clock(maghrib, "Maghrib"), Isha: clock(isha, "Isha") },
+      { Fajr: clock(range.fajr, "Fajr"), Dhuhr: clock(range.zuhr, "Dhuhr"),
+        Asr: clock(range.asr, "Asr"), Isha: clock(range.isha, "Isha") },
+      weekday(date) === 5 ? fridays : undefined);
+  }
+}
+
+async function readWeeks(source, today, fetch) {
+  const monday = shiftDay(today, -((weekday(today) + 6) % 7));
+  const fetchWeek = async (date) => source.readWeek(await fetch(`${source.url}?from=${date}`), date);
+  const current = await fetchWeek(monday);
+  try {
+    const next = await fetchWeek(shiftDay(monday, 7));
+    return { days: { ...current.days, ...next.days }, adhan: { ...current.adhan, ...next.adhan },
+      fridays: { ...current.fridays, ...next.fridays } };
+  } catch {
+    return current;
+  }
+}
+
 function verifyEdition(read, body, month) {
   const output = { days: {}, adhan: {}, fridays: {} };
   read(body, output, month);
@@ -259,9 +350,10 @@ async function fetchEdition(source, month, fetch) {
 
 function replaceMonth(previous, edition, source, month, now) {
   const oldest = shiftDay(localDay(now, source.timeZone), -7);
+  const replaced = (day) => source.readWeek ? Object.hasOwn(edition.adhan, day) : day.startsWith(month + "-");
   const sections = Object.fromEntries(["days", "adhan", "fridays"].map((field) => [field, {
     ...Object.fromEntries(Object.entries(previous?.[field] ?? {})
-      .filter(([day]) => day >= oldest && !day.startsWith(month + "-"))),
+      .filter(([day]) => day >= oldest && !replaced(day))),
     ...Object.fromEntries(Object.entries(edition[field]).filter(([day]) => day >= oldest)),
   }]));
   const calendar = { sourceUrl: source.url, timeZone: source.timeZone, verifiedAt: previous?.verifiedAt, ...sections };
@@ -274,8 +366,9 @@ async function refreshInternational(book, now, zone, fetch = fetchSource) {
   const results = await Promise.all(sources.filter((source) => !zone || source.timeZone === zone)
     .map(async (source) => {
       try {
-        const month = localDay(now, source.timeZone).slice(0, 7);
-        const edition = await fetchEdition(source, month, fetch).catch((error) => {
+        const today = localDay(now, source.timeZone);
+        const month = today.slice(0, 7);
+        const edition = source.readWeek ? await readWeeks(source, today, fetch) : await fetchEdition(source, month, fetch).catch((error) => {
           if (!source.readFallback) throw error;
           return source.readFallback(fetch, month);
         });

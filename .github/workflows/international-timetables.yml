@@ -22,6 +22,8 @@ on:
       timezone: "Europe/Berlin"
     - cron: "32 6 1 * *"
       timezone: "Europe/Berlin"
+    - cron: "42 6 * * 1,4,5"
+      timezone: "Europe/Paris"
   workflow_dispatch:
     inputs:
       publish:
@@ -66,6 +68,7 @@ jobs:
             '22 '*) zones+=(Pacific/Auckland) ;;
             '27 '*) zones+=(Europe/Amsterdam) ;;
             '32 '*) zones+=(Europe/Berlin) ;;
+            '42 '*) zones+=(Europe/Paris) ;;
           esac
           node scripts/timetables/international.cjs candidate-international-calendar.json "${zones[@]}"
       - name: Preserve publisher report and candidate
