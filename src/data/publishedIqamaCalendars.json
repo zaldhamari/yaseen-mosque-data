@@ -874,7 +874,7 @@
   "osm_node_13773122501": {
     "sourceUrl": "https://asicbrentwood.ca/salat-timings",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "7:15 AM",
@@ -931,6 +931,13 @@
         "Isha": "7:30 PM"
       },
       "2026-12-12": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:40 PM",
+        "Asr": "3:38 PM",
+        "Maghrib": "5:23 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-13": {
         "Fajr": "7:15 AM",
         "Dhuhr": "1:40 PM",
         "Asr": "3:38 PM",
@@ -1006,6 +1013,14 @@
       "2026-12-12": {
         "Fajr": "7:01 AM",
         "Sunrise": "8:58 AM",
+        "Dhuhr": "1:06 PM",
+        "Asr": "3:28 PM",
+        "Maghrib": "5:13 PM",
+        "Isha": "6:51 PM"
+      },
+      "2026-12-13": {
+        "Fajr": "7:02 AM",
+        "Sunrise": "8:59 AM",
         "Dhuhr": "1:06 PM",
         "Asr": "3:28 PM",
         "Maghrib": "5:13 PM",
@@ -8228,7 +8243,7 @@
   "osm_node_3784213865": {
     "sourceUrl": "https://masjidmanhattan.com/",
     "timeZone": "America/New_York",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "6:02 AM",
@@ -8246,6 +8261,12 @@
       "2026-12-10": {
         "Fajr": "6:08 AM",
         "Dhuhr": "1:15 PM",
+        "Asr": "2:26 PM",
+        "Maghrib": "4:39 PM",
+        "Isha": "6:06 PM"
+      },
+      "2026-12-11": {
+        "Fajr": "6:08 AM",
         "Asr": "2:26 PM",
         "Maghrib": "4:39 PM",
         "Isha": "6:06 PM"
@@ -8269,6 +8290,14 @@
         "Isha": "5:50 PM"
       },
       "2026-12-10": {
+        "Fajr": "5:48 AM",
+        "Sunrise": "7:10 AM",
+        "Dhuhr": "11:49 AM",
+        "Asr": "2:11 PM",
+        "Maghrib": "4:29 PM",
+        "Isha": "5:51 PM"
+      },
+      "2026-12-11": {
         "Fajr": "5:48 AM",
         "Sunrise": "7:10 AM",
         "Dhuhr": "11:49 AM",
@@ -12482,7 +12511,7 @@
   "osm_way_309517994": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "7:18 AM",
@@ -12534,6 +12563,13 @@
       },
       "2026-12-11": {
         "Fajr": "7:30 AM",
+        "Asr": "3:39 PM",
+        "Maghrib": "5:19 PM",
+        "Isha": "8:00 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "7:30 AM",
+        "Dhuhr": "1:16 PM",
         "Asr": "3:39 PM",
         "Maghrib": "5:19 PM",
         "Isha": "8:00 PM"
@@ -12603,6 +12639,14 @@
         "Asr": "2:57 PM",
         "Maghrib": "5:14 PM",
         "Isha": "6:51 PM"
+      },
+      "2026-12-12": {
+        "Sunrise": "8:59 AM",
+        "Fajr": "7:21 AM",
+        "Dhuhr": "1:06 PM",
+        "Asr": "2:57 PM",
+        "Maghrib": "5:14 PM",
+        "Isha": "6:52 PM"
       }
     },
     "fridays": {
@@ -12883,7 +12927,7 @@
   "bc_verified_burnaby_bilal": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "7:33 AM",
@@ -12935,6 +12979,13 @@
       },
       "2026-12-11": {
         "Fajr": "7:39 AM",
+        "Asr": "3:06 PM",
+        "Maghrib": "5:18 PM",
+        "Isha": "7:20 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "7:40 AM",
+        "Dhuhr": "1:26 PM",
         "Asr": "3:06 PM",
         "Maghrib": "5:18 PM",
         "Isha": "7:20 PM"
@@ -13001,6 +13052,14 @@
         "Sunrise": "8:57 AM",
         "Fajr": "7:19 AM",
         "Dhuhr": "1:05 PM",
+        "Asr": "2:56 PM",
+        "Maghrib": "5:13 PM",
+        "Isha": "6:51 PM"
+      },
+      "2026-12-12": {
+        "Sunrise": "8:58 AM",
+        "Fajr": "7:20 AM",
+        "Dhuhr": "1:06 PM",
         "Asr": "2:56 PM",
         "Maghrib": "5:13 PM",
         "Isha": "6:51 PM"
@@ -13287,7 +13346,7 @@
   "bc_verified_coquitlam": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-05": {
         "Fajr": "7:25 AM",
@@ -13339,6 +13398,13 @@
       },
       "2026-12-11": {
         "Fajr": "7:30 AM",
+        "Asr": "3:35 PM",
+        "Maghrib": "5:18 PM",
+        "Isha": "8:00 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "7:30 AM",
+        "Dhuhr": "1:15 PM",
         "Asr": "3:35 PM",
         "Maghrib": "5:18 PM",
         "Isha": "8:00 PM"
@@ -13404,6 +13470,14 @@
       "2026-12-11": {
         "Sunrise": "8:57 AM",
         "Fajr": "7:19 AM",
+        "Dhuhr": "1:05 PM",
+        "Asr": "3:28 PM",
+        "Maghrib": "5:13 PM",
+        "Isha": "6:51 PM"
+      },
+      "2026-12-12": {
+        "Sunrise": "8:58 AM",
+        "Fajr": "7:20 AM",
         "Dhuhr": "1:05 PM",
         "Asr": "3:28 PM",
         "Maghrib": "5:13 PM",
@@ -14464,7 +14538,7 @@
   "bc_verified_northvan_arrahman": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "7:38 AM",
@@ -14516,6 +14590,13 @@
       },
       "2026-12-11": {
         "Fajr": "7:45 AM",
+        "Asr": "3:06 PM",
+        "Maghrib": "5:23 PM",
+        "Isha": "7:01 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "7:46 AM",
+        "Dhuhr": "1:30 PM",
         "Asr": "3:06 PM",
         "Maghrib": "5:23 PM",
         "Isha": "7:01 PM"
@@ -14581,6 +14662,14 @@
       "2026-12-11": {
         "Sunrise": "8:58 AM",
         "Fajr": "7:20 AM",
+        "Dhuhr": "1:06 PM",
+        "Asr": "2:56 PM",
+        "Maghrib": "5:13 PM",
+        "Isha": "6:51 PM"
+      },
+      "2026-12-12": {
+        "Sunrise": "8:59 AM",
+        "Fajr": "7:21 AM",
         "Dhuhr": "1:06 PM",
         "Asr": "2:56 PM",
         "Maghrib": "5:13 PM",
@@ -18222,7 +18311,7 @@
   "bc_verified_ajyal": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "7:25 AM",
@@ -18274,6 +18363,13 @@
       },
       "2026-12-11": {
         "Fajr": "7:30 AM",
+        "Asr": "3:07 PM",
+        "Maghrib": "5:19 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "7:30 AM",
+        "Dhuhr": "1:30 PM",
         "Asr": "3:07 PM",
         "Maghrib": "5:19 PM",
         "Isha": "7:30 PM"
@@ -18343,6 +18439,14 @@
         "Asr": "2:57 PM",
         "Maghrib": "5:14 PM",
         "Isha": "6:51 PM"
+      },
+      "2026-12-12": {
+        "Sunrise": "8:59 AM",
+        "Fajr": "7:21 AM",
+        "Dhuhr": "1:06 PM",
+        "Asr": "2:57 PM",
+        "Maghrib": "5:14 PM",
+        "Isha": "6:52 PM"
       }
     }
   },
@@ -19328,7 +19432,7 @@
   "bc_verified_west_end_musalla": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-11T00:38:06.680Z",
+    "verifiedAt": "2026-12-12T00:48:49.316Z",
     "days": {
       "2026-12-04": {
         "Fajr": "12:00 PM",
@@ -19381,6 +19485,12 @@
         "Fajr": "12:00 PM",
         "Asr": "3:30 PM",
         "Maghrib": "5:19 PM",
+        "Isha": "8:00 PM"
+      },
+      "2026-12-12": {
+        "Fajr": "12:00 PM",
+        "Dhuhr": "1:30 PM",
+        "Asr": "3:30 PM",
         "Isha": "8:00 PM"
       }
     },
@@ -19448,6 +19558,14 @@
         "Asr": "2:57 PM",
         "Maghrib": "5:14 PM",
         "Isha": "6:51 PM"
+      },
+      "2026-12-12": {
+        "Sunrise": "8:59 AM",
+        "Fajr": "7:21 AM",
+        "Dhuhr": "1:06 PM",
+        "Asr": "2:57 PM",
+        "Maghrib": "5:14 PM",
+        "Isha": "6:52 PM"
       }
     },
     "fridays": {
