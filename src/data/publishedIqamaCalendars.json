@@ -1901,14 +1901,8 @@
   "osm_node_13275652357": {
     "sourceUrl": "https://papemosque.ca/en/prayer-times",
     "timeZone": "America/Toronto",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-12T06:35:57.647Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "7:00 AM",
-        "Asr": "3:00 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "7:00 PM"
-      },
       "2026-12-05": {
         "Fajr": "7:00 AM",
         "Dhuhr": "1:00 PM",
@@ -2158,13 +2152,6 @@
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "5:51 AM",
-        "Sunrise": "7:27 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "6:12 PM"
-      },
       "2026-12-05": {
         "Fajr": "5:52 AM",
         "Sunrise": "7:28 AM",
@@ -2450,12 +2437,6 @@
       }
     },
     "fridays": {
-      "2026-12-04": [
-        {
-          "time": "1:00 PM",
-          "kind": "service"
-        }
-      ],
       "2026-12-11": [
         {
           "time": "1:00 PM",
@@ -5159,14 +5140,8 @@
   "ca_verified_stjohns_icnl": {
     "sourceUrl": "https://icnl.ca/prayer-times",
     "timeZone": "America/St_Johns",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-12T06:35:57.647Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "6:30 AM",
-        "Asr": "2:40 PM",
-        "Maghrib": "4:16 PM",
-        "Isha": "7:30 PM"
-      },
       "2026-12-05": {
         "Fajr": "6:30 AM",
         "Dhuhr": "1:00 PM",
@@ -5355,12 +5330,6 @@
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "5:59 AM",
-        "Asr": "2:28 PM",
-        "Maghrib": "4:11 PM",
-        "Isha": "5:44 PM"
-      },
       "2026-12-05": {
         "Fajr": "6:00 AM",
         "Dhuhr": "11:53 AM",
@@ -5549,13 +5518,6 @@
       }
     },
     "fridays": {
-      "2026-12-04": [
-        {
-          "time": "12:40 PM",
-          "kind": "service",
-          "iqama": "1:00 PM"
-        }
-      ],
       "2026-12-11": [
         {
           "time": "12:40 PM",
@@ -6696,14 +6658,8 @@
   "osm_way_1130995547": {
     "sourceUrl": "https://ialfm.org/prayer-times/",
     "timeZone": "America/Chicago",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-12T06:35:57.647Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "6:30 AM",
-        "Asr": "4:15 PM",
-        "Maghrib": "5:27 PM",
-        "Isha": "8:00 PM"
-      },
       "2026-12-05": {
         "Fajr": "6:30 AM",
         "Dhuhr": "1:00 PM",
@@ -6888,14 +6844,6 @@
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "6:04 AM",
-        "Sunrise": "7:15 AM",
-        "Dhuhr": "12:19 PM",
-        "Asr": "3:03 PM",
-        "Maghrib": "5:22 PM",
-        "Isha": "6:34 PM"
-      },
       "2026-12-05": {
         "Fajr": "6:05 AM",
         "Sunrise": "7:16 AM",
@@ -7114,18 +7062,6 @@
       }
     },
     "fridays": {
-      "2026-12-04": [
-        {
-          "time": "1:00 PM",
-          "kind": "service",
-          "iqama": "1:30 PM"
-        },
-        {
-          "time": "2:15 PM",
-          "kind": "service",
-          "iqama": "2:45 PM"
-        }
-      ],
       "2026-12-11": [
         {
           "time": "1:00 PM",
@@ -7167,14 +7103,8 @@
   "us_verified_houghton_mtu": {
     "sourceUrl": "https://msa.mtu.edu/prayer-times/",
     "timeZone": "America/New_York",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-12T06:35:57.647Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "7:25 AM",
-        "Asr": "3:30 PM",
-        "Maghrib": "5:15 PM",
-        "Isha": "8:00 PM"
-      },
       "2026-12-05": {
         "Fajr": "7:25 AM",
         "Dhuhr": "1:30 PM",
@@ -7363,12 +7293,6 @@
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "6:51 AM",
-        "Asr": "2:48 PM",
-        "Maghrib": "5:06 PM",
-        "Isha": "6:38 PM"
-      },
       "2026-12-05": {
         "Fajr": "6:52 AM",
         "Dhuhr": "12:45 PM",
@@ -7558,13 +7482,6 @@
       }
     },
     "fridays": {
-      "2026-12-04": [
-        {
-          "time": "1:15 PM",
-          "kind": "khutbah",
-          "iqama": "1:30 PM"
-        }
-      ],
       "2026-12-11": [
         {
           "time": "1:15 PM",
