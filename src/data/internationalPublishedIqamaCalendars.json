@@ -2927,15 +2927,8 @@
   "fr_verified_limoges_nord": {
     "sourceUrl": "https://www.mosquee-limoges-nord.fr/horaires",
     "timeZone": "Europe/Paris",
-    "verifiedAt": "2026-12-11T00:51:01.745Z",
+    "verifiedAt": "2026-12-14T23:25:41.801Z",
     "days": {
-      "2026-12-07": {
-        "Fajr": "7:16 AM",
-        "Dhuhr": "1:01 PM",
-        "Asr": "3:05 PM",
-        "Maghrib": "5:23 PM",
-        "Isha": "7:00 PM"
-      },
       "2026-12-08": {
         "Fajr": "7:17 AM",
         "Dhuhr": "1:02 PM",
@@ -3024,17 +3017,57 @@
         "Asr": "3:07 PM",
         "Maghrib": "5:25 PM",
         "Isha": "7:00 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "7:27 AM",
+        "Dhuhr": "1:08 PM",
+        "Asr": "3:07 PM",
+        "Maghrib": "5:26 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "7:27 AM",
+        "Dhuhr": "1:08 PM",
+        "Asr": "3:08 PM",
+        "Maghrib": "5:26 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "7:28 AM",
+        "Dhuhr": "1:09 PM",
+        "Asr": "3:08 PM",
+        "Maghrib": "5:27 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-24": {
+        "Fajr": "7:28 AM",
+        "Dhuhr": "1:09 PM",
+        "Asr": "3:09 PM",
+        "Maghrib": "5:27 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-25": {
+        "Fajr": "7:28 AM",
+        "Asr": "3:09 PM",
+        "Maghrib": "5:28 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-26": {
+        "Fajr": "7:29 AM",
+        "Dhuhr": "1:10 PM",
+        "Asr": "3:10 PM",
+        "Maghrib": "5:29 PM",
+        "Isha": "7:00 PM"
+      },
+      "2026-12-27": {
+        "Fajr": "7:29 AM",
+        "Dhuhr": "1:11 PM",
+        "Asr": "3:11 PM",
+        "Maghrib": "5:29 PM",
+        "Isha": "7:00 PM"
       }
     },
     "adhan": {
-      "2026-12-07": {
-        "Fajr": "7:06 AM",
-        "Sunrise": "8:22 AM",
-        "Dhuhr": "12:51 PM",
-        "Asr": "2:55 PM",
-        "Maghrib": "5:13 PM",
-        "Isha": "6:50 PM"
-      },
       "2026-12-08": {
         "Fajr": "7:07 AM",
         "Sunrise": "8:23 AM",
@@ -3138,6 +3171,62 @@
         "Asr": "2:57 PM",
         "Maghrib": "5:15 PM",
         "Isha": "6:50 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "7:17 AM",
+        "Sunrise": "8:33 AM",
+        "Dhuhr": "12:58 PM",
+        "Asr": "2:57 PM",
+        "Maghrib": "5:16 PM",
+        "Isha": "6:50 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "7:17 AM",
+        "Sunrise": "8:34 AM",
+        "Dhuhr": "12:58 PM",
+        "Asr": "2:58 PM",
+        "Maghrib": "5:16 PM",
+        "Isha": "6:50 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "7:18 AM",
+        "Sunrise": "8:34 AM",
+        "Dhuhr": "12:59 PM",
+        "Asr": "2:58 PM",
+        "Maghrib": "5:17 PM",
+        "Isha": "6:50 PM"
+      },
+      "2026-12-24": {
+        "Fajr": "7:18 AM",
+        "Sunrise": "8:35 AM",
+        "Dhuhr": "12:59 PM",
+        "Asr": "2:59 PM",
+        "Maghrib": "5:17 PM",
+        "Isha": "6:50 PM"
+      },
+      "2026-12-25": {
+        "Fajr": "7:18 AM",
+        "Sunrise": "8:35 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "2:59 PM",
+        "Maghrib": "5:18 PM",
+        "Isha": "6:50 PM"
+      },
+      "2026-12-26": {
+        "Fajr": "7:19 AM",
+        "Sunrise": "8:35 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:00 PM",
+        "Maghrib": "5:19 PM",
+        "Isha": "6:50 PM"
+      },
+      "2026-12-27": {
+        "Fajr": "7:19 AM",
+        "Sunrise": "8:36 AM",
+        "Dhuhr": "1:01 PM",
+        "Asr": "3:01 PM",
+        "Maghrib": "5:19 PM",
+        "Isha": "6:50 PM"
       }
     },
     "fridays": {
@@ -3148,6 +3237,12 @@
         }
       ],
       "2026-12-18": [
+        {
+          "kind": "service",
+          "time": "1:00 PM"
+        }
+      ],
+      "2026-12-25": [
         {
           "kind": "service",
           "time": "1:00 PM"
