@@ -1,28 +1,32 @@
 {
-  "attemptedAt": "2026-12-14T08:07:39.339Z",
+  "attemptedAt": "2026-12-15T05:22:18.302Z",
   "sourceStatus": {
-    "openstreetmap": {
-      "lastSuccessAt": "2026-12-14T08:00:34.792Z",
-      "records": 309,
-      "status": "success"
-    },
     "mac": {
-      "lastSuccessAt": "2026-12-14T08:07:13.747Z",
-      "records": 17,
+      "lastSuccessAt": "2026-12-15T05:21:54.469Z",
+      "records": 18,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2026-12-14T08:07:39.337Z",
+      "lastSuccessAt": "2026-12-15T05:22:18.300Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-14T07:59:29.604Z",
+      "lastSuccessAt": "2026-12-15T05:13:55.416Z",
       "records": 37,
       "status": "success"
+    },
+    "openstreetmap": {
+      "lastSuccessAt": "2026-12-14T08:00:34.792Z",
+      "records": 306,
+      "status": "retained-after-failure"
     }
   },
   "failed": [
+    {
+      "source": "openstreetmap",
+      "lastSuccessAt": "2026-12-14T08:00:34.792Z"
+    },
     {
       "source": "bcma",
       "lastSuccessAt": null
