@@ -1718,43 +1718,8 @@
   "osm_node_13275652357": {
     "sourceUrl": "https://papemosque.ca/en/prayer-times",
     "timeZone": "America/Toronto",
-    "verifiedAt": "2026-12-12T06:35:57.647Z",
+    "verifiedAt": "2026-12-17T21:16:02.058Z",
     "days": {
-      "2026-12-05": {
-        "Fajr": "7:00 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "3:00 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "7:00 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "7:00 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "3:00 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "7:00 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "7:15 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "3:00 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "7:00 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "7:15 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "3:00 PM",
-        "Maghrib": "4:47 PM",
-        "Isha": "7:00 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "7:15 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "3:00 PM",
-        "Maghrib": "4:47 PM",
-        "Isha": "7:00 PM"
-      },
       "2026-12-10": {
         "Fajr": "7:15 AM",
         "Dhuhr": "1:00 PM",
@@ -1966,49 +1931,57 @@
         "Asr": "3:00 PM",
         "Maghrib": "5:05 PM",
         "Isha": "7:00 PM"
+      },
+      "2027-01-10": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:06 PM",
+        "Isha": "7:00 PM"
+      },
+      "2027-01-11": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:07 PM",
+        "Isha": "7:00 PM"
+      },
+      "2027-01-12": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:08 PM",
+        "Isha": "7:00 PM"
+      },
+      "2027-01-13": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:10 PM",
+        "Isha": "7:00 PM"
+      },
+      "2027-01-14": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:11 PM",
+        "Isha": "7:00 PM"
+      },
+      "2027-01-15": {
+        "Fajr": "7:15 AM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:12 PM",
+        "Isha": "7:00 PM"
+      },
+      "2027-01-16": {
+        "Fajr": "7:15 AM",
+        "Dhuhr": "1:00 PM",
+        "Asr": "3:30 PM",
+        "Maghrib": "5:13 PM",
+        "Isha": "7:00 PM"
       }
     },
     "adhan": {
-      "2026-12-05": {
-        "Fajr": "5:52 AM",
-        "Sunrise": "7:28 AM",
-        "Dhuhr": "12:13 PM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "6:12 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "5:53 AM",
-        "Sunrise": "7:29 AM",
-        "Dhuhr": "12:13 PM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "6:12 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "5:54 AM",
-        "Sunrise": "7:30 AM",
-        "Dhuhr": "12:14 PM",
-        "Asr": "2:26 PM",
-        "Maghrib": "4:48 PM",
-        "Isha": "6:12 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "5:54 AM",
-        "Sunrise": "7:31 AM",
-        "Dhuhr": "12:14 PM",
-        "Asr": "2:26 PM",
-        "Maghrib": "4:47 PM",
-        "Isha": "6:12 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "5:55 AM",
-        "Sunrise": "7:32 AM",
-        "Dhuhr": "12:15 PM",
-        "Asr": "2:26 PM",
-        "Maghrib": "4:47 PM",
-        "Isha": "6:12 PM"
-      },
       "2026-12-10": {
         "Fajr": "5:56 AM",
         "Sunrise": "7:33 AM",
@@ -2251,6 +2224,61 @@
         "Asr": "2:44 PM",
         "Maghrib": "5:05 PM",
         "Isha": "6:29 PM"
+      },
+      "2027-01-10": {
+        "Fajr": "6:08 AM",
+        "Sunrise": "7:43 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:45 PM",
+        "Maghrib": "5:06 PM",
+        "Isha": "6:30 PM"
+      },
+      "2027-01-11": {
+        "Fajr": "6:07 AM",
+        "Sunrise": "7:43 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:46 PM",
+        "Maghrib": "5:07 PM",
+        "Isha": "6:31 PM"
+      },
+      "2027-01-12": {
+        "Fajr": "6:07 AM",
+        "Sunrise": "7:42 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:47 PM",
+        "Maghrib": "5:08 PM",
+        "Isha": "6:32 PM"
+      },
+      "2027-01-13": {
+        "Fajr": "6:07 AM",
+        "Sunrise": "7:42 AM",
+        "Dhuhr": "12:31 PM",
+        "Asr": "2:48 PM",
+        "Maghrib": "5:10 PM",
+        "Isha": "6:33 PM"
+      },
+      "2027-01-14": {
+        "Fajr": "6:07 AM",
+        "Sunrise": "7:42 AM",
+        "Dhuhr": "12:31 PM",
+        "Asr": "2:49 PM",
+        "Maghrib": "5:11 PM",
+        "Isha": "6:34 PM"
+      },
+      "2027-01-15": {
+        "Fajr": "6:06 AM",
+        "Sunrise": "7:41 AM",
+        "Asr": "2:50 PM",
+        "Maghrib": "5:12 PM",
+        "Isha": "6:35 PM"
+      },
+      "2027-01-16": {
+        "Fajr": "6:06 AM",
+        "Sunrise": "7:41 AM",
+        "Dhuhr": "12:32 PM",
+        "Asr": "2:51 PM",
+        "Maghrib": "5:13 PM",
+        "Isha": "6:36 PM"
       }
     },
     "fridays": {
@@ -2279,6 +2307,12 @@
         }
       ],
       "2027-01-08": [
+        {
+          "time": "1:00 PM",
+          "kind": "service"
+        }
+      ],
+      "2027-01-15": [
         {
           "time": "1:00 PM",
           "kind": "service"
@@ -6475,42 +6509,8 @@
   "osm_way_1130995547": {
     "sourceUrl": "https://ialfm.org/prayer-times/",
     "timeZone": "America/Chicago",
-    "verifiedAt": "2026-12-12T06:35:57.647Z",
+    "verifiedAt": "2026-12-17T21:16:02.058Z",
     "days": {
-      "2026-12-05": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "4:15 PM",
-        "Maghrib": "5:27 PM",
-        "Isha": "8:00 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "6:30 AM",
-        "Asr": "4:15 PM",
-        "Maghrib": "5:27 PM",
-        "Isha": "8:00 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "4:15 PM",
-        "Maghrib": "5:27 PM",
-        "Isha": "8:00 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "4:15 PM",
-        "Maghrib": "5:27 PM",
-        "Isha": "8:00 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "1:00 PM",
-        "Asr": "4:15 PM",
-        "Maghrib": "5:27 PM",
-        "Isha": "8:00 PM"
-      },
       "2026-12-10": {
         "Fajr": "6:30 AM",
         "Dhuhr": "1:00 PM",
@@ -6661,46 +6661,6 @@
       }
     },
     "adhan": {
-      "2026-12-05": {
-        "Fajr": "6:05 AM",
-        "Sunrise": "7:16 AM",
-        "Dhuhr": "12:19 PM",
-        "Asr": "3:03 PM",
-        "Maghrib": "5:22 PM",
-        "Isha": "6:34 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "6:05 AM",
-        "Sunrise": "7:17 AM",
-        "Dhuhr": "12:20 PM",
-        "Asr": "3:03 PM",
-        "Maghrib": "5:22 PM",
-        "Isha": "6:35 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "6:06 AM",
-        "Sunrise": "7:18 AM",
-        "Dhuhr": "12:20 PM",
-        "Asr": "3:03 PM",
-        "Maghrib": "5:22 PM",
-        "Isha": "6:35 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "6:06 AM",
-        "Sunrise": "7:18 AM",
-        "Dhuhr": "12:20 PM",
-        "Asr": "3:03 PM",
-        "Maghrib": "5:22 PM",
-        "Isha": "6:35 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "6:07 AM",
-        "Sunrise": "7:19 AM",
-        "Dhuhr": "12:21 PM",
-        "Asr": "3:03 PM",
-        "Maghrib": "5:22 PM",
-        "Isha": "6:35 PM"
-      },
       "2026-12-10": {
         "Fajr": "6:08 AM",
         "Sunrise": "7:20 AM",
@@ -8842,49 +8802,8 @@
   "us_verified_lomita_al_noor": {
     "sourceUrl": "https://masjidalnoor.org/",
     "timeZone": "America/Los_Angeles",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-17T21:16:02.058Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "5:45 AM",
-        "Asr": "3:15 PM",
-        "Maghrib": "4:52 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-05": {
-        "Fajr": "5:45 AM",
-        "Dhuhr": "1:15 PM",
-        "Asr": "3:15 PM",
-        "Maghrib": "4:52 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "5:45 AM",
-        "Dhuhr": "1:15 PM",
-        "Asr": "3:15 PM",
-        "Maghrib": "4:52 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "5:45 AM",
-        "Dhuhr": "1:15 PM",
-        "Asr": "3:15 PM",
-        "Maghrib": "4:52 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "5:45 AM",
-        "Dhuhr": "1:15 PM",
-        "Asr": "3:15 PM",
-        "Maghrib": "4:53 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "5:45 AM",
-        "Dhuhr": "1:15 PM",
-        "Asr": "3:15 PM",
-        "Maghrib": "4:53 PM",
-        "Isha": "7:30 PM"
-      },
       "2026-12-10": {
         "Fajr": "5:45 AM",
         "Dhuhr": "1:15 PM",
@@ -8932,57 +8851,57 @@
         "Asr": "3:15 PM",
         "Maghrib": "4:55 PM",
         "Isha": "7:30 PM"
+      },
+      "2026-12-17": {
+        "Fajr": "6:00 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:55 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-18": {
+        "Fajr": "6:00 AM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:55 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-19": {
+        "Fajr": "6:00 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:56 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-20": {
+        "Fajr": "6:00 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:56 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "6:00 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:57 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "6:00 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:57 PM",
+        "Isha": "7:30 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "6:00 AM",
+        "Dhuhr": "1:15 PM",
+        "Asr": "3:15 PM",
+        "Maghrib": "4:58 PM",
+        "Isha": "7:30 PM"
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "5:29 AM",
-        "Sunrise": "6:42 AM",
-        "Dhuhr": "11:45 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:44 PM",
-        "Isha": "5:59 PM"
-      },
-      "2026-12-05": {
-        "Fajr": "5:30 AM",
-        "Sunrise": "6:42 AM",
-        "Dhuhr": "11:45 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:44 PM",
-        "Isha": "5:59 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "5:31 AM",
-        "Sunrise": "6:43 AM",
-        "Dhuhr": "11:45 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:44 PM",
-        "Isha": "5:59 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "5:31 AM",
-        "Sunrise": "6:44 AM",
-        "Dhuhr": "11:46 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:44 PM",
-        "Isha": "5:59 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "5:32 AM",
-        "Sunrise": "6:45 AM",
-        "Dhuhr": "11:46 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:45 PM",
-        "Isha": "5:59 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "5:33 AM",
-        "Sunrise": "6:46 AM",
-        "Dhuhr": "11:47 AM",
-        "Asr": "2:27 PM",
-        "Maghrib": "4:45 PM",
-        "Isha": "6:00 PM"
-      },
       "2026-12-10": {
         "Fajr": "5:33 AM",
         "Sunrise": "6:46 AM",
@@ -9038,6 +8957,62 @@
         "Asr": "2:29 PM",
         "Maghrib": "4:47 PM",
         "Isha": "6:02 PM"
+      },
+      "2026-12-17": {
+        "Fajr": "5:38 AM",
+        "Sunrise": "6:51 AM",
+        "Dhuhr": "11:50 AM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:47 PM",
+        "Isha": "6:02 PM"
+      },
+      "2026-12-18": {
+        "Fajr": "5:38 AM",
+        "Sunrise": "6:52 AM",
+        "Dhuhr": "11:51 AM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:47 PM",
+        "Isha": "6:03 PM"
+      },
+      "2026-12-19": {
+        "Fajr": "5:39 AM",
+        "Sunrise": "6:52 AM",
+        "Dhuhr": "11:51 AM",
+        "Asr": "2:31 PM",
+        "Maghrib": "4:48 PM",
+        "Isha": "6:03 PM"
+      },
+      "2026-12-20": {
+        "Fajr": "5:39 AM",
+        "Sunrise": "6:53 AM",
+        "Dhuhr": "11:52 AM",
+        "Asr": "2:31 PM",
+        "Maghrib": "4:48 PM",
+        "Isha": "6:03 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "5:40 AM",
+        "Sunrise": "6:53 AM",
+        "Dhuhr": "11:52 AM",
+        "Asr": "2:32 PM",
+        "Maghrib": "4:49 PM",
+        "Isha": "6:04 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "5:41 AM",
+        "Sunrise": "6:54 AM",
+        "Dhuhr": "11:53 AM",
+        "Asr": "2:32 PM",
+        "Maghrib": "4:49 PM",
+        "Isha": "6:04 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "5:41 AM",
+        "Sunrise": "6:54 AM",
+        "Dhuhr": "11:53 AM",
+        "Asr": "2:33 PM",
+        "Maghrib": "4:50 PM",
+        "Isha": "6:05 PM"
       }
     }
   },
@@ -9548,43 +9523,8 @@
   "us_verified_atlanta_abu_bakr": {
     "sourceUrl": "https://abubakrmasjid.org/prayer-schedule",
     "timeZone": "America/New_York",
-    "verifiedAt": "2026-12-04T23:00:25.567Z",
+    "verifiedAt": "2026-12-17T21:16:02.058Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "6:30 AM",
-        "Asr": "4:15 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-05": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "2:00 PM",
-        "Asr": "4:15 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "2:00 PM",
-        "Asr": "4:15 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "2:00 PM",
-        "Asr": "4:15 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "2:00 PM",
-        "Asr": "4:15 PM",
-        "Isha": "7:30 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "2:00 PM",
-        "Asr": "4:15 PM",
-        "Isha": "7:30 PM"
-      },
       "2026-12-10": {
         "Fajr": "6:30 AM",
         "Dhuhr": "2:00 PM",
@@ -9745,54 +9685,6 @@
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "5:59 AM",
-        "Sunrise": "7:27 AM",
-        "Dhuhr": "12:29 PM",
-        "Asr": "3:11 PM",
-        "Maghrib": "5:32 PM",
-        "Isha": "6:53 PM"
-      },
-      "2026-12-05": {
-        "Fajr": "6:00 AM",
-        "Sunrise": "7:27 AM",
-        "Dhuhr": "12:29 PM",
-        "Asr": "3:11 PM",
-        "Maghrib": "5:32 PM",
-        "Isha": "6:53 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "6:01 AM",
-        "Sunrise": "7:28 AM",
-        "Dhuhr": "12:29 PM",
-        "Asr": "3:11 PM",
-        "Maghrib": "5:32 PM",
-        "Isha": "6:53 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "6:02 AM",
-        "Sunrise": "7:29 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "3:11 PM",
-        "Maghrib": "5:32 PM",
-        "Isha": "6:53 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "6:02 AM",
-        "Sunrise": "7:30 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "3:11 PM",
-        "Maghrib": "5:33 PM",
-        "Isha": "6:53 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "6:03 AM",
-        "Sunrise": "7:31 AM",
-        "Dhuhr": "12:31 PM",
-        "Asr": "3:11 PM",
-        "Maghrib": "5:33 PM",
-        "Isha": "6:53 PM"
-      },
       "2026-12-10": {
         "Fajr": "6:03 AM",
         "Sunrise": "7:31 AM",
@@ -10009,15 +9901,6 @@
         "Maghrib": "5:46 PM",
         "Isha": "7:06 PM"
       }
-    },
-    "fridays": {
-      "2026-12-04": [
-        {
-          "time": "2:00 PM",
-          "kind": "khutbah",
-          "approximate": true
-        }
-      ]
     }
   },
   "osm_way_1082213154": {
@@ -11953,49 +11836,8 @@
   "us_verified_seattle_obk": {
     "sourceUrl": "https://obkseattle.org/",
     "timeZone": "America/Los_Angeles",
-    "verifiedAt": "2026-12-11T08:33:35.953Z",
+    "verifiedAt": "2026-12-17T21:16:02.058Z",
     "days": {
-      "2026-12-04": {
-        "Fajr": "6:27 AM",
-        "Asr": "2:30 PM",
-        "Maghrib": "4:32 PM",
-        "Isha": "6:30 PM"
-      },
-      "2026-12-05": {
-        "Fajr": "6:28 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "2:30 PM",
-        "Maghrib": "4:31 PM",
-        "Isha": "6:30 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "6:29 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "2:30 PM",
-        "Maghrib": "4:31 PM",
-        "Isha": "6:30 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "2:30 PM",
-        "Maghrib": "4:31 PM",
-        "Isha": "6:30 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "6:30 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "2:30 PM",
-        "Maghrib": "4:31 PM",
-        "Isha": "6:30 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "6:31 AM",
-        "Dhuhr": "12:30 PM",
-        "Asr": "2:30 PM",
-        "Maghrib": "4:31 PM",
-        "Isha": "6:30 PM"
-      },
       "2026-12-10": {
         "Fajr": "6:32 AM",
         "Dhuhr": "12:30 PM",
@@ -12050,57 +11892,50 @@
         "Asr": "2:30 PM",
         "Maghrib": "4:32 PM",
         "Isha": "6:30 PM"
+      },
+      "2026-12-18": {
+        "Fajr": "6:38 AM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:32 PM",
+        "Isha": "6:30 PM"
+      },
+      "2026-12-19": {
+        "Fajr": "6:39 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:33 PM",
+        "Isha": "6:30 PM"
+      },
+      "2026-12-20": {
+        "Fajr": "6:39 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:33 PM",
+        "Isha": "6:30 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "6:40 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:33 PM",
+        "Isha": "6:30 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "6:40 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:34 PM",
+        "Isha": "6:30 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "6:41 AM",
+        "Dhuhr": "12:30 PM",
+        "Asr": "2:30 PM",
+        "Maghrib": "4:35 PM",
+        "Isha": "6:30 PM"
       }
     },
     "adhan": {
-      "2026-12-04": {
-        "Fajr": "6:07 AM",
-        "Sunrise": "7:39 AM",
-        "Dhuhr": "11:59 AM",
-        "Asr": "2:01 PM",
-        "Maghrib": "4:19 PM",
-        "Isha": "5:52 PM"
-      },
-      "2026-12-05": {
-        "Fajr": "6:08 AM",
-        "Sunrise": "7:41 AM",
-        "Dhuhr": "12:00 PM",
-        "Asr": "2:00 PM",
-        "Maghrib": "4:18 PM",
-        "Isha": "5:51 PM"
-      },
-      "2026-12-06": {
-        "Fajr": "6:09 AM",
-        "Sunrise": "7:42 AM",
-        "Dhuhr": "12:00 PM",
-        "Asr": "2:00 PM",
-        "Maghrib": "4:18 PM",
-        "Isha": "5:51 PM"
-      },
-      "2026-12-07": {
-        "Fajr": "6:10 AM",
-        "Sunrise": "7:43 AM",
-        "Dhuhr": "12:01 PM",
-        "Asr": "2:00 PM",
-        "Maghrib": "4:18 PM",
-        "Isha": "5:51 PM"
-      },
-      "2026-12-08": {
-        "Fajr": "6:10 AM",
-        "Sunrise": "7:44 AM",
-        "Dhuhr": "12:01 PM",
-        "Asr": "2:00 PM",
-        "Maghrib": "4:18 PM",
-        "Isha": "5:51 PM"
-      },
-      "2026-12-09": {
-        "Fajr": "6:11 AM",
-        "Sunrise": "7:45 AM",
-        "Dhuhr": "12:01 PM",
-        "Asr": "2:00 PM",
-        "Maghrib": "4:18 PM",
-        "Isha": "5:51 PM"
-      },
       "2026-12-10": {
         "Fajr": "6:12 AM",
         "Sunrise": "7:46 AM",
@@ -12164,16 +11999,55 @@
         "Asr": "2:02 PM",
         "Maghrib": "4:19 PM",
         "Isha": "5:53 PM"
+      },
+      "2026-12-18": {
+        "Fajr": "6:18 AM",
+        "Sunrise": "7:52 AM",
+        "Dhuhr": "12:06 PM",
+        "Asr": "2:02 PM",
+        "Maghrib": "4:19 PM",
+        "Isha": "5:53 PM"
+      },
+      "2026-12-19": {
+        "Fajr": "6:19 AM",
+        "Sunrise": "7:53 AM",
+        "Dhuhr": "12:06 PM",
+        "Asr": "2:02 PM",
+        "Maghrib": "4:20 PM",
+        "Isha": "5:54 PM"
+      },
+      "2026-12-20": {
+        "Fajr": "6:19 AM",
+        "Sunrise": "7:53 AM",
+        "Dhuhr": "12:07 PM",
+        "Asr": "2:03 PM",
+        "Maghrib": "4:20 PM",
+        "Isha": "5:54 PM"
+      },
+      "2026-12-21": {
+        "Fajr": "6:20 AM",
+        "Sunrise": "7:54 AM",
+        "Dhuhr": "12:07 PM",
+        "Asr": "2:03 PM",
+        "Maghrib": "4:20 PM",
+        "Isha": "5:55 PM"
+      },
+      "2026-12-22": {
+        "Fajr": "6:20 AM",
+        "Sunrise": "7:54 AM",
+        "Dhuhr": "12:08 PM",
+        "Asr": "2:04 PM",
+        "Maghrib": "4:21 PM",
+        "Isha": "5:55 PM"
+      },
+      "2026-12-23": {
+        "Fajr": "6:21 AM",
+        "Sunrise": "7:55 AM",
+        "Dhuhr": "12:08 PM",
+        "Asr": "2:04 PM",
+        "Maghrib": "4:22 PM",
+        "Isha": "5:56 PM"
       }
-    },
-    "fridays": {
-      "2026-12-04": [
-        {
-          "time": "1:30 PM",
-          "kind": "khutbah",
-          "iqama": "2:05 PM"
-        }
-      ]
     }
   },
   "osm_way_1233327764": {
@@ -12245,7 +12119,7 @@
   "osm_way_309517994": {
     "sourceUrl": "https://www.awqat.net/",
     "timeZone": "Etc/GMT+7",
-    "verifiedAt": "2026-12-17T14:36:48.719Z",
+    "verifiedAt": "2026-12-17T21:16:02.058Z",
     "days": {
       "2026-12-10": {
         "Fajr": "7:30 AM",
@@ -12385,6 +12259,16 @@
     },
     "fridays": {
       "2026-12-11": [
+        {
+          "time": "1:30 PM",
+          "kind": "service"
+        },
+        {
+          "time": "2:15 PM",
+          "kind": "service"
+        }
+      ],
+      "2026-12-18": [
         {
           "time": "1:30 PM",
           "kind": "service"
