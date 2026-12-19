@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-19T18:37:03.180Z",
+  "datasetVersion": "2026-12-19T22:23:04.670Z",
   "sourceStatus": {
     "mac": {
-      "lastSuccessAt": "2026-12-19T18:36:39.247Z",
+      "lastSuccessAt": "2026-12-19T22:22:37.858Z",
       "records": 18,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2026-12-19T18:37:03.093Z",
+      "lastSuccessAt": "2026-12-19T22:23:04.615Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-19T18:30:48.808Z",
+      "lastSuccessAt": "2026-12-19T22:13:57.608Z",
       "records": 37,
       "status": "success"
     },
@@ -23,7 +23,7 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-19T18:37:03.180Z",
+  "scrapedAt": "2026-12-19T22:23:04.670Z",
   "totalMosques": 850,
   "provinces": 14,
   "sources": [
@@ -49,39 +49,8 @@
       "organization": null,
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:26 AM",
-          "iqamah": "8:00 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:03 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:10 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:59 PM",
-          "iqamah": "3:15 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:15 PM",
-          "iqamah": "5:20 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:54 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -10237,7 +10206,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:28 PM",
+          "adhan": "2:29 PM",
           "iqamah": "3:30 PM"
         },
         {
