@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-19T02:22:18.755Z",
+  "datasetVersion": "2026-12-19T08:05:57.190Z",
   "sourceStatus": {
     "mac": {
-      "lastSuccessAt": "2026-12-19T02:21:52.490Z",
+      "lastSuccessAt": "2026-12-19T08:05:30.110Z",
       "records": 18,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2026-12-19T02:22:18.667Z",
+      "lastSuccessAt": "2026-12-19T08:05:57.120Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-19T02:15:47.881Z",
+      "lastSuccessAt": "2026-12-19T08:00:39.876Z",
       "records": 37,
       "status": "success"
     },
@@ -23,7 +23,7 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-19T02:22:18.755Z",
+  "scrapedAt": "2026-12-19T08:05:57.190Z",
   "totalMosques": 850,
   "provinces": 14,
   "sources": [
@@ -49,39 +49,8 @@
       "organization": null,
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:26 AM",
-          "iqamah": "8:00 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:03 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:10 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:59 PM",
-          "iqamah": "3:15 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:15 PM",
-          "iqamah": "5:20 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:54 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -179,39 +148,8 @@
       "organization": "Al Salam Masjid",
       "website": "https://org.thebcma.com/burnaby",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:06 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:02 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:13 PM",
-          "iqamah": "1:40 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:30 PM",
-          "iqamah": "4:00 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:19 PM",
-          "iqamah": "5:20 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:53 PM",
-          "iqamah": "7:40 PM"
-        }
-      ],
-      "jummah": "1:15 PM / 2:15 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -261,39 +199,8 @@
       "organization": null,
       "website": "https://org.thebcma.com/delta",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:20 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:00 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:30 PM",
-          "iqamah": "1:40 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "4:00 PM",
-          "iqamah": "4:10 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:16 PM",
-          "iqamah": "5:19 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:50 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM / 2:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -1041,39 +948,8 @@
       "organization": null,
       "website": "https://www.masjidomar.ca/",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:11 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:04 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:16 PM",
-          "iqamah": "1:40 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:02 PM",
-          "iqamah": "3:45 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:18 PM",
-          "iqamah": "5:23 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:02 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -1089,39 +965,8 @@
       "organization": null,
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:20 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:02 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:30 PM",
-          "iqamah": "1:40 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:50 PM",
-          "iqamah": "4:00 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:23 PM",
-          "iqamah": "5:23 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:20 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": "1:30 PM / 2:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -9435,13 +9280,13 @@
         },
         {
           "salat": "Sunrise",
-          "adhan": "9:38 AM",
-          "iqamah": "9:38 AM"
+          "adhan": "9:39 AM",
+          "iqamah": "9:39 AM"
         },
         {
           "salat": "Dhuhr",
-          "adhan": "1:19 PM",
-          "iqamah": "1:24 PM"
+          "adhan": "1:20 PM",
+          "iqamah": "1:25 PM"
         },
         {
           "salat": "Asr",
@@ -9455,8 +9300,8 @@
         },
         {
           "salat": "Isha",
-          "adhan": "6:50 PM",
-          "iqamah": "6:55 PM"
+          "adhan": "6:51 PM",
+          "iqamah": "6:56 PM"
         }
       ],
       "jummah": null,
@@ -9490,17 +9335,17 @@
         },
         {
           "salat": "Asr",
-          "adhan": "3:14 PM",
+          "adhan": "3:15 PM",
           "iqamah": "4:30 PM"
         },
         {
           "salat": "Maghrib",
-          "adhan": "5:30 PM",
-          "iqamah": "5:40 PM"
+          "adhan": "5:31 PM",
+          "iqamah": "5:41 PM"
         },
         {
           "salat": "Isha",
-          "adhan": "7:00 PM",
+          "adhan": "7:01 PM",
           "iqamah": "8:00 PM"
         }
       ],
@@ -9520,8 +9365,8 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "7:35 AM",
-          "iqamah": "7:45 AM"
+          "adhan": "7:36 AM",
+          "iqamah": "7:46 AM"
         },
         {
           "salat": "Sunrise",
@@ -9584,8 +9429,8 @@
         },
         {
           "salat": "Sunrise",
-          "adhan": "7:37 AM",
-          "iqamah": "7:37 AM"
+          "adhan": "7:38 AM",
+          "iqamah": "7:38 AM"
         },
         {
           "salat": "Dhuhr",
@@ -9638,7 +9483,7 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "7:09 AM",
+          "adhan": "7:10 AM",
           "iqamah": "7:30 AM"
         },
         {
@@ -9648,12 +9493,12 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "1:11 PM",
+          "adhan": "1:12 PM",
           "iqamah": "1:45 PM"
         },
         {
           "salat": "Asr",
-          "adhan": "3:01 PM",
+          "adhan": "3:02 PM",
           "iqamah": "3:30 PM"
         },
         {
@@ -9683,13 +9528,13 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:23 AM",
+          "adhan": "6:24 AM",
           "iqamah": "6:45 AM"
         },
         {
           "salat": "Sunrise",
-          "adhan": "7:53 AM",
-          "iqamah": "7:53 AM"
+          "adhan": "7:54 AM",
+          "iqamah": "7:54 AM"
         },
         {
           "salat": "Dhuhr",
@@ -9698,7 +9543,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:44 PM",
+          "adhan": "2:45 PM",
           "iqamah": "3:30 PM"
         },
         {
@@ -9708,7 +9553,7 @@
         },
         {
           "salat": "Isha",
-          "adhan": "6:26 PM",
+          "adhan": "6:27 PM",
           "iqamah": "7:30 PM"
         }
       ],
@@ -9738,7 +9583,7 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "11:52 AM",
+          "adhan": "11:53 AM",
           "iqamah": "1:15 PM"
         },
         {
@@ -9748,12 +9593,12 @@
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:13 PM",
-          "iqamah": "4:18 PM"
+          "adhan": "4:14 PM",
+          "iqamah": "4:19 PM"
         },
         {
           "salat": "Isha",
-          "adhan": "5:43 PM",
+          "adhan": "5:44 PM",
           "iqamah": "7:00 PM"
         }
       ],
@@ -9773,7 +9618,7 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:23 AM",
+          "adhan": "6:24 AM",
           "iqamah": "7:00 AM"
         },
         {
@@ -9788,7 +9633,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "3:06 PM",
+          "adhan": "3:07 PM",
           "iqamah": "3:45 PM"
         },
         {
@@ -9818,13 +9663,13 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:25 AM",
-          "iqamah": "6:55 AM"
+          "adhan": "6:26 AM",
+          "iqamah": "6:56 AM"
         },
         {
           "salat": "Sunrise",
-          "adhan": "7:50 AM",
-          "iqamah": "7:50 AM"
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
         },
         {
           "salat": "Dhuhr",
@@ -9833,7 +9678,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:35 PM",
+          "adhan": "2:36 PM",
           "iqamah": "3:45 PM"
         },
         {
@@ -9873,7 +9718,7 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:20 PM",
+          "adhan": "12:21 PM",
           "iqamah": "1:00 PM"
         },
         {
@@ -9958,8 +9803,8 @@
         },
         {
           "salat": "Sunrise",
-          "adhan": "7:50 AM",
-          "iqamah": "7:50 AM"
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
         },
         {
           "salat": "Dhuhr",
@@ -9973,8 +9818,8 @@
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:53 PM",
-          "iqamah": "5:00 PM"
+          "adhan": "4:54 PM",
+          "iqamah": "5:01 PM"
         },
         {
           "salat": "Isha",
@@ -10012,13 +9857,13 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:00 AM",
+          "adhan": "6:01 AM",
           "iqamah": "6:15 AM"
         },
         {
           "salat": "Sunrise",
-          "adhan": "7:29 AM",
-          "iqamah": "7:29 AM"
+          "adhan": "7:30 AM",
+          "iqamah": "7:30 AM"
         },
         {
           "salat": "Dhuhr",
@@ -10027,7 +9872,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "1:55 PM",
+          "adhan": "1:56 PM",
           "iqamah": "1:58 PM"
         },
         {
@@ -10057,7 +9902,7 @@
       "prayerTimes": [
         {
           "salat": "Fajr",
-          "adhan": "6:24 AM",
+          "adhan": "6:25 AM",
           "iqamah": "6:45 AM"
         },
         {
@@ -10067,7 +9912,7 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:19 PM",
+          "adhan": "12:20 PM",
           "iqamah": "12:45 PM"
         },
         {
@@ -10082,7 +9927,7 @@
         },
         {
           "salat": "Isha",
-          "adhan": "6:14 PM",
+          "adhan": "6:15 PM",
           "iqamah": "7:30 PM"
         }
       ],
@@ -10103,16 +9948,16 @@
         {
           "salat": "Fajr",
           "adhan": "6:25 AM",
-          "iqamah": "6:55 AM"
+          "iqamah": "6:56 AM"
         },
         {
           "salat": "Sunrise",
-          "adhan": "7:49 AM",
-          "iqamah": "7:49 AM"
+          "adhan": "7:50 AM",
+          "iqamah": "7:50 AM"
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:22 PM",
+          "adhan": "12:23 PM",
           "iqamah": "1:00 PM"
         },
         {
@@ -10127,7 +9972,7 @@
         },
         {
           "salat": "Isha",
-          "adhan": "6:18 PM",
+          "adhan": "6:19 PM",
           "iqamah": "7:00 PM"
         }
       ],
@@ -10335,39 +10180,8 @@
       "organization": null,
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:25 AM",
-          "iqamah": "7:45 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:03 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:09 PM",
-          "iqamah": "1:29 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:58 PM",
-          "iqamah": "3:08 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:15 PM",
-          "iqamah": "5:20 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:53 PM",
-          "iqamah": "7:20 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -10428,39 +10242,8 @@
       "organization": "Peace River Muslim Association",
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:33 AM",
-          "iqamah": "7:48 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:33 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:01 PM",
-          "iqamah": "1:16 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:16 PM",
-          "iqamah": "2:31 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:28 PM",
-          "iqamah": "4:33 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:29 PM",
-          "iqamah": "6:44 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -10944,38 +10727,7 @@
       "organization": "Vancouver downtown musallah on Granville and Smithe street",
       "website": "https://chat.whatsapp.com/G9TqWh1GIgME9477lZRLCK?mode=gi_t",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:26 AM",
-          "iqamah": "7:45 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "8:04 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:10 PM",
-          "iqamah": "1:20 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:59 PM",
-          "iqamah": "3:10 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:16 PM",
-          "iqamah": "5:21 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:54 PM",
-          "iqamah": "7:00 PM"
-        }
-      ],
+      "prayerTimes": [],
       "jummah": null,
       "source": "awqat"
     },
@@ -10992,39 +10744,8 @@
       "organization": "Muslim Association of Canada",
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:10 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:01 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:12 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:02 PM",
-          "iqamah": "3:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:17 PM",
-          "iqamah": "5:22 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:02 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -11040,38 +10761,7 @@
       "organization": "The University of British Columbia Muslim Students’ Association is a student-run organization that supports Muslim students on campus by providing religious, academic, and social resources, while fostering a welcoming Islamic environment and engaging with the wider university community.",
       "website": "https://msaubc.org/",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:10 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:01 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:12 PM",
-          "iqamah": "1:30 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:02 PM",
-          "iqamah": "3:10 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:17 PM",
-          "iqamah": "5:22 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:02 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
+      "prayerTimes": [],
       "jummah": null,
       "source": "awqat"
     },
@@ -11088,39 +10778,8 @@
       "organization": "West End Mussalah in downtown Vancouver near Stanley Park",
       "website": "https://westendmusalla.ca/",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:26 AM",
-          "iqamah": "7:55 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:04 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:10 PM",
-          "iqamah": "1:30 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:59 PM",
-          "iqamah": "3:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:15 PM",
-          "iqamah": "12:00 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:54 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM / 2:10 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
