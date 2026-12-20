@@ -1,19 +1,14 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-20T13:31:40.149Z",
+  "datasetVersion": "2026-12-20T18:31:50.932Z",
   "sourceStatus": {
-    "mac": {
-      "lastSuccessAt": "2026-12-20T13:31:16.758Z",
-      "records": 17,
-      "status": "success"
-    },
     "icna": {
-      "lastSuccessAt": "2026-12-20T13:31:40.079Z",
+      "lastSuccessAt": "2026-12-20T18:31:50.863Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-20T13:23:36.090Z",
+      "lastSuccessAt": "2026-12-20T18:27:20.585Z",
       "records": 37,
       "status": "success"
     },
@@ -21,9 +16,14 @@
       "lastSuccessAt": "2026-12-18T19:00:33.705Z",
       "records": 306,
       "status": "retained-after-failure"
+    },
+    "mac": {
+      "lastSuccessAt": "2026-12-20T13:31:16.758Z",
+      "records": 17,
+      "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-20T13:31:40.149Z",
+  "scrapedAt": "2026-12-20T18:31:50.932Z",
   "totalMosques": 849,
   "provinces": 14,
   "sources": [
@@ -49,39 +49,8 @@
       "organization": null,
       "website": null,
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:26 AM",
-          "iqamah": "8:00 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:04 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:10 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:59 PM",
-          "iqamah": "3:15 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:16 PM",
-          "iqamah": "5:21 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:54 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -9418,678 +9387,6 @@
       "source": "manual_verified"
     },
     {
-      "id": "mac_coldlake",
-      "name": "Islamic Centre of Cold Lake",
-      "province": "Ontario",
-      "city": "5003 50 AveCold Lake",
-      "address": "5003 50 AveCold Lake, AB T9M 1X6",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/coldlake/",
-      "phone": "+17808125554",
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:47 AM",
-          "iqamah": "7:52 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:40 AM",
-          "iqamah": "9:40 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:20 PM",
-          "iqamah": "1:25 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:44 PM",
-          "iqamah": "2:49 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:59 PM",
-          "iqamah": "5:04 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:51 PM",
-          "iqamah": "6:56 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_alsalamcentre",
-      "name": "Al-Salam Centre",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/alsalamcentre/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "8:07 AM",
-          "iqamah": "8:17 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:37 AM",
-          "iqamah": "9:37 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:34 PM",
-          "iqamah": "2:00 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:15 PM",
-          "iqamah": "4:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:31 PM",
-          "iqamah": "5:41 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:01 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_rahmamosque",
-      "name": "MAC Islamic Centre (Rahma Mosque)",
-      "province": "Ontario",
-      "city": "6104 172 St NWEdmonton",
-      "address": "6104 172 St NWEdmonton, AB T6M 1G9",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/rahmamosque/",
-      "phone": "+17804433200",
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:36 AM",
-          "iqamah": "7:46 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:48 AM",
-          "iqamah": "9:48 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:34 PM",
-          "iqamah": "1:49 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:03 PM",
-          "iqamah": "3:18 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:16 PM",
-          "iqamah": "5:21 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:24 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_theciic",
-      "name": "Canadian Institute of Islamic Civilization (CIIC)",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/theciic/",
-      "phone": null,
-      "prayerTimes": [],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_bic",
-      "name": "Barrhaven Islamic Centre",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/bic/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:09 AM",
-          "iqamah": "6:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:39 AM",
-          "iqamah": "7:39 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:01 PM",
-          "iqamah": "12:30 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:05 PM",
-          "iqamah": "3:00 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:23 PM",
-          "iqamah": "4:28 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "5:52 PM",
-          "iqamah": "7:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_qic",
-      "name": "Qurtuba Islamic Centre",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/qic/",
-      "phone": null,
-      "prayerTimes": [],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_macvancouvercentre",
-      "name": "MAC Vancouver Centre",
-      "province": "British Columbia",
-      "city": "",
-      "address": "British Columbia, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/macvancouvercentre/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:11 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:02 AM",
-          "iqamah": "9:02 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:12 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:02 PM",
-          "iqamah": "3:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:18 PM",
-          "iqamah": "5:23 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:02 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_rcic",
-      "name": "Rose City Islamic Centre",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/rcic/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:24 AM",
-          "iqamah": "6:45 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:54 AM",
-          "iqamah": "7:54 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:30 PM",
-          "iqamah": "1:00 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:45 PM",
-          "iqamah": "3:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:06 PM",
-          "iqamah": "5:11 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:27 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_ccv",
-      "name": "MAC ccv",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/ccv/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:02 AM",
-          "iqamah": "6:15 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:31 AM",
-          "iqamah": "7:31 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "11:53 AM",
-          "iqamah": "1:15 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "1:57 PM",
-          "iqamah": "2:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:14 PM",
-          "iqamah": "4:19 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "5:44 PM",
-          "iqamah": "7:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_hespelermasjid",
-      "name": "MAC hespelermasjid",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/hespelermasjid/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:24 AM",
-          "iqamah": "7:00 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:51 AM",
-          "iqamah": "7:51 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:20 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:07 PM",
-          "iqamah": "3:45 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:48 PM",
-          "iqamah": "4:48 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:15 PM",
-          "iqamah": "7:15 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_machydepark",
-      "name": "MAC machydepark",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/machydepark/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:27 AM",
-          "iqamah": "6:57 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:51 AM",
-          "iqamah": "7:51 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:24 PM",
-          "iqamah": "1:00 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:36 PM",
-          "iqamah": "3:45 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:54 PM",
-          "iqamah": "5:01 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:19 PM",
-          "iqamah": "7:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_icco",
-      "name": "MAC icco",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/icco/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:11 AM",
-          "iqamah": "6:45 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:48 AM",
-          "iqamah": "7:48 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:21 PM",
-          "iqamah": "1:00 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:03 PM",
-          "iqamah": "3:15 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:48 PM",
-          "iqamah": "4:53 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:00 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_macnoorgardens",
-      "name": "MAC macnoorgardens",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/macnoorgardens/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:27 AM",
-          "iqamah": "6:47 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:51 AM",
-          "iqamah": "7:51 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:24 PM",
-          "iqamah": "1:00 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:37 PM",
-          "iqamah": "3:07 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:54 PM",
-          "iqamah": "5:01 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:20 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_mycentre",
-      "name": "MAC mycentre",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/mycentre/",
-      "phone": null,
-      "prayerTimes": [],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_civ",
-      "name": "MAC civ",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/civ/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:01 AM",
-          "iqamah": "6:15 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:30 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "11:53 AM",
-          "iqamah": "1:15 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "1:56 PM",
-          "iqamah": "1:58 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:14 PM",
-          "iqamah": "4:19 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "5:44 PM",
-          "iqamah": "7:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_icwaterloo",
-      "name": "MAC icwaterloo",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/icwaterloo/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:25 AM",
-          "iqamah": "6:45 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:51 AM",
-          "iqamah": "7:51 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:20 PM",
-          "iqamah": "12:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:06 PM",
-          "iqamah": "3:15 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:49 PM",
-          "iqamah": "4:53 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:15 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
-      "id": "mac_westmount",
-      "name": "MAC westmount",
-      "province": "Ontario",
-      "city": "",
-      "address": "Ontario, Canada",
-      "coordinates": null,
-      "organization": "Muslim Association of Canada",
-      "website": "https://centres.macnet.ca/westmount/",
-      "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "6:26 AM",
-          "iqamah": "6:57 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "7:51 AM",
-          "iqamah": "7:51 AM"
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "12:23 PM",
-          "iqamah": "1:00 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "2:36 PM",
-          "iqamah": "3:45 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "4:53 PM",
-          "iqamah": "5:01 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:19 PM",
-          "iqamah": "7:00 PM"
-        }
-      ],
-      "jummah": null,
-      "source": "mac"
-    },
-    {
       "id": "icna_966",
       "name": "966 Community Centre",
       "province": "Ontario",
@@ -10110,7 +9407,7 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:15 PM",
+          "adhan": "12:16 PM",
           "iqamah": "12:40 PM"
         },
         {
@@ -16228,6 +15525,678 @@
       "prayerTimes": [],
       "jummah": null,
       "source": "openstreetmap"
+    },
+    {
+      "id": "mac_coldlake",
+      "name": "Islamic Centre of Cold Lake",
+      "province": "Ontario",
+      "city": "5003 50 AveCold Lake",
+      "address": "5003 50 AveCold Lake, AB T9M 1X6",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/coldlake/",
+      "phone": "+17808125554",
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:47 AM",
+          "iqamah": "7:52 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "9:40 AM",
+          "iqamah": "9:40 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:20 PM",
+          "iqamah": "1:25 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:44 PM",
+          "iqamah": "2:49 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:59 PM",
+          "iqamah": "5:04 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:51 PM",
+          "iqamah": "6:56 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_alsalamcentre",
+      "name": "Al-Salam Centre",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/alsalamcentre/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "8:07 AM",
+          "iqamah": "8:17 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "9:37 AM",
+          "iqamah": "9:37 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:34 PM",
+          "iqamah": "2:00 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:15 PM",
+          "iqamah": "4:30 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:31 PM",
+          "iqamah": "5:41 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "7:01 PM",
+          "iqamah": "8:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_rahmamosque",
+      "name": "MAC Islamic Centre (Rahma Mosque)",
+      "province": "Ontario",
+      "city": "6104 172 St NWEdmonton",
+      "address": "6104 172 St NWEdmonton, AB T6M 1G9",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/rahmamosque/",
+      "phone": "+17804433200",
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:36 AM",
+          "iqamah": "7:46 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "9:48 AM",
+          "iqamah": "9:48 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:34 PM",
+          "iqamah": "1:49 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:03 PM",
+          "iqamah": "3:18 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:16 PM",
+          "iqamah": "5:21 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "7:24 PM",
+          "iqamah": "8:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_theciic",
+      "name": "Canadian Institute of Islamic Civilization (CIIC)",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/theciic/",
+      "phone": null,
+      "prayerTimes": [],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_bic",
+      "name": "Barrhaven Islamic Centre",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/bic/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:09 AM",
+          "iqamah": "6:30 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:39 AM",
+          "iqamah": "7:39 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:01 PM",
+          "iqamah": "12:30 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:05 PM",
+          "iqamah": "3:00 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:23 PM",
+          "iqamah": "4:28 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "5:52 PM",
+          "iqamah": "7:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_qic",
+      "name": "Qurtuba Islamic Centre",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/qic/",
+      "phone": null,
+      "prayerTimes": [],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_macvancouvercentre",
+      "name": "MAC Vancouver Centre",
+      "province": "British Columbia",
+      "city": "",
+      "address": "British Columbia, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/macvancouvercentre/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:11 AM",
+          "iqamah": "7:30 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "9:02 AM",
+          "iqamah": "9:02 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:12 PM",
+          "iqamah": "1:45 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:02 PM",
+          "iqamah": "3:30 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:18 PM",
+          "iqamah": "5:23 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "7:02 PM",
+          "iqamah": "8:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_rcic",
+      "name": "Rose City Islamic Centre",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/rcic/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:24 AM",
+          "iqamah": "6:45 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:54 AM",
+          "iqamah": "7:54 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:30 PM",
+          "iqamah": "1:00 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:45 PM",
+          "iqamah": "3:30 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:06 PM",
+          "iqamah": "5:11 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:27 PM",
+          "iqamah": "7:30 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_ccv",
+      "name": "MAC ccv",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/ccv/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:02 AM",
+          "iqamah": "6:15 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:31 AM",
+          "iqamah": "7:31 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "11:53 AM",
+          "iqamah": "1:15 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "1:57 PM",
+          "iqamah": "2:30 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:14 PM",
+          "iqamah": "4:19 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "5:44 PM",
+          "iqamah": "7:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_hespelermasjid",
+      "name": "MAC hespelermasjid",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/hespelermasjid/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:24 AM",
+          "iqamah": "7:00 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:20 PM",
+          "iqamah": "1:45 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:07 PM",
+          "iqamah": "3:45 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:48 PM",
+          "iqamah": "4:48 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:15 PM",
+          "iqamah": "7:15 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_machydepark",
+      "name": "MAC machydepark",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/machydepark/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:27 AM",
+          "iqamah": "6:57 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:24 PM",
+          "iqamah": "1:00 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:36 PM",
+          "iqamah": "3:45 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:54 PM",
+          "iqamah": "5:01 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:19 PM",
+          "iqamah": "7:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_icco",
+      "name": "MAC icco",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/icco/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:11 AM",
+          "iqamah": "6:45 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:48 AM",
+          "iqamah": "7:48 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:21 PM",
+          "iqamah": "1:00 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:03 PM",
+          "iqamah": "3:15 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:48 PM",
+          "iqamah": "4:53 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:00 PM",
+          "iqamah": "7:30 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_macnoorgardens",
+      "name": "MAC macnoorgardens",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/macnoorgardens/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:27 AM",
+          "iqamah": "6:47 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:24 PM",
+          "iqamah": "1:00 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:37 PM",
+          "iqamah": "3:07 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:54 PM",
+          "iqamah": "5:01 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:20 PM",
+          "iqamah": "7:30 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_mycentre",
+      "name": "MAC mycentre",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/mycentre/",
+      "phone": null,
+      "prayerTimes": [],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_civ",
+      "name": "MAC civ",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/civ/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:01 AM",
+          "iqamah": "6:15 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:30 AM",
+          "iqamah": "7:30 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "11:53 AM",
+          "iqamah": "1:15 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "1:56 PM",
+          "iqamah": "1:58 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:14 PM",
+          "iqamah": "4:19 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "5:44 PM",
+          "iqamah": "7:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_icwaterloo",
+      "name": "MAC icwaterloo",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/icwaterloo/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:25 AM",
+          "iqamah": "6:45 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:20 PM",
+          "iqamah": "12:45 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:06 PM",
+          "iqamah": "3:15 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:49 PM",
+          "iqamah": "4:53 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:15 PM",
+          "iqamah": "7:30 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
+    },
+    {
+      "id": "mac_westmount",
+      "name": "MAC westmount",
+      "province": "Ontario",
+      "city": "",
+      "address": "Ontario, Canada",
+      "coordinates": null,
+      "organization": "Muslim Association of Canada",
+      "website": "https://centres.macnet.ca/westmount/",
+      "phone": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "6:26 AM",
+          "iqamah": "6:57 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "7:51 AM",
+          "iqamah": "7:51 AM"
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "12:23 PM",
+          "iqamah": "1:00 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "2:36 PM",
+          "iqamah": "3:45 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "4:53 PM",
+          "iqamah": "5:01 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "6:19 PM",
+          "iqamah": "7:00 PM"
+        }
+      ],
+      "jummah": null,
+      "source": "mac"
     }
   ]
 }
