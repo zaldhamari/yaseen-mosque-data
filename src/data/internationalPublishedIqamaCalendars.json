@@ -2452,28 +2452,8 @@
   "fr_verified_limoges_nord": {
     "sourceUrl": "https://www.mosquee-limoges-nord.fr/horaires",
     "timeZone": "Europe/Paris",
-    "verifiedAt": "2026-12-18T11:37:05.968Z",
+    "verifiedAt": "2026-12-21T13:32:08.983Z",
     "days": {
-      "2026-12-11": {
-        "Fajr": "7:20 AM",
-        "Asr": "3:05 PM",
-        "Maghrib": "5:23 PM",
-        "Isha": "7:00 PM"
-      },
-      "2026-12-12": {
-        "Fajr": "7:21 AM",
-        "Dhuhr": "1:04 PM",
-        "Asr": "3:05 PM",
-        "Maghrib": "5:23 PM",
-        "Isha": "7:00 PM"
-      },
-      "2026-12-13": {
-        "Fajr": "7:21 AM",
-        "Dhuhr": "1:04 PM",
-        "Asr": "3:05 PM",
-        "Maghrib": "5:23 PM",
-        "Isha": "7:00 PM"
-      },
       "2026-12-14": {
         "Fajr": "7:22 AM",
         "Dhuhr": "1:04 PM",
@@ -2572,30 +2552,6 @@
       }
     },
     "adhan": {
-      "2026-12-11": {
-        "Fajr": "7:10 AM",
-        "Sunrise": "8:26 AM",
-        "Dhuhr": "12:53 PM",
-        "Asr": "2:55 PM",
-        "Maghrib": "5:13 PM",
-        "Isha": "6:50 PM"
-      },
-      "2026-12-12": {
-        "Fajr": "7:11 AM",
-        "Sunrise": "8:27 AM",
-        "Dhuhr": "12:54 PM",
-        "Asr": "2:55 PM",
-        "Maghrib": "5:13 PM",
-        "Isha": "6:50 PM"
-      },
-      "2026-12-13": {
-        "Fajr": "7:11 AM",
-        "Sunrise": "8:28 AM",
-        "Dhuhr": "12:54 PM",
-        "Asr": "2:55 PM",
-        "Maghrib": "5:13 PM",
-        "Isha": "6:50 PM"
-      },
       "2026-12-14": {
         "Fajr": "7:12 AM",
         "Sunrise": "8:29 AM",
@@ -2710,12 +2666,6 @@
       }
     },
     "fridays": {
-      "2026-12-11": [
-        {
-          "kind": "service",
-          "time": "1:00 PM"
-        }
-      ],
       "2026-12-18": [
         {
           "kind": "service",
