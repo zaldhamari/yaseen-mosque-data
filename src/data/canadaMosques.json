@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-22T01:37:36.773Z",
+  "datasetVersion": "2026-12-22T09:06:10.763Z",
   "sourceStatus": {
     "icna": {
-      "lastSuccessAt": "2026-12-22T01:37:36.689Z",
+      "lastSuccessAt": "2026-12-22T09:06:10.677Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-22T01:29:19.439Z",
+      "lastSuccessAt": "2026-12-22T08:58:30.712Z",
       "records": 37,
       "status": "success"
     },
@@ -23,7 +23,7 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-22T01:37:36.773Z",
+  "scrapedAt": "2026-12-22T09:06:10.763Z",
   "totalMosques": 849,
   "provinces": 14,
   "sources": [
