@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-26T18:11:08.364Z",
+  "datasetVersion": "2026-12-26T22:00:02.674Z",
   "sourceStatus": {
     "openstreetmap": {
-      "lastSuccessAt": "2026-12-26T18:08:12.283Z",
+      "lastSuccessAt": "2026-12-26T21:53:52.512Z",
       "records": 309,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2026-12-26T18:11:08.283Z",
+      "lastSuccessAt": "2026-12-26T22:00:02.598Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-26T18:08:10.301Z",
+      "lastSuccessAt": "2026-12-26T21:53:50.981Z",
       "records": 37,
       "status": "success"
     },
@@ -23,7 +23,7 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-26T18:11:08.364Z",
+  "scrapedAt": "2026-12-26T22:00:02.674Z",
   "totalMosques": 849,
   "provinces": 14,
   "sources": [
@@ -309,8 +309,39 @@
       "organization": "BCMA Jamea Masjid Richmond HQ",
       "website": "https://org.thebcma.com/richmond",
       "phone": null,
-      "prayerTimes": [],
-      "jummah": null,
+      "prayerTimes": [
+        {
+          "salat": "Fajr",
+          "adhan": "7:09 AM",
+          "iqamah": "7:30 AM"
+        },
+        {
+          "salat": "Sunrise",
+          "adhan": "9:03 AM",
+          "iqamah": null
+        },
+        {
+          "salat": "Dhuhr",
+          "adhan": "1:12 PM",
+          "iqamah": "1:45 PM"
+        },
+        {
+          "salat": "Asr",
+          "adhan": "3:03 PM",
+          "iqamah": "3:30 PM"
+        },
+        {
+          "salat": "Maghrib",
+          "adhan": "5:20 PM",
+          "iqamah": "5:25 PM"
+        },
+        {
+          "salat": "Isha",
+          "adhan": "7:10 PM",
+          "iqamah": "7:30 PM"
+        }
+      ],
+      "jummah": "1:00 PM / 2:15 PM",
       "source": "awqat"
     },
     {
@@ -14563,13 +14594,13 @@
         },
         {
           "salat": "Asr",
-          "adhan": "3:04 PM",
+          "adhan": "3:05 PM",
           "iqamah": "3:30 PM"
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:46 PM",
-          "iqamah": "4:46 PM"
+          "adhan": "4:47 PM",
+          "iqamah": "4:47 PM"
         },
         {
           "salat": "Isha",
@@ -14640,7 +14671,7 @@
         },
         {
           "salat": "Asr",
-          "adhan": "2:32 PM",
+          "adhan": "2:33 PM",
           "iqamah": "3:30 PM"
         },
         {
