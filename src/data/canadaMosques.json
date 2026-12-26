@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2026-12-26T13:12:50.683Z",
+  "datasetVersion": "2026-12-26T18:11:08.364Z",
   "sourceStatus": {
     "openstreetmap": {
-      "lastSuccessAt": "2026-12-26T13:09:53.305Z",
+      "lastSuccessAt": "2026-12-26T18:08:12.283Z",
       "records": 309,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2026-12-26T13:12:50.615Z",
+      "lastSuccessAt": "2026-12-26T18:11:08.283Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2026-12-26T13:09:51.765Z",
+      "lastSuccessAt": "2026-12-26T18:08:10.301Z",
       "records": 37,
       "status": "success"
     },
@@ -23,7 +23,7 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2026-12-26T13:12:50.683Z",
+  "scrapedAt": "2026-12-26T18:11:08.364Z",
   "totalMosques": 849,
   "provinces": 14,
   "sources": [
@@ -309,39 +309,8 @@
       "organization": "BCMA Jamea Masjid Richmond HQ",
       "website": "https://org.thebcma.com/richmond",
       "phone": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:09 AM",
-          "iqamah": "7:30 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:03 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:12 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:03 PM",
-          "iqamah": "3:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:20 PM",
-          "iqamah": "5:25 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "7:10 PM",
-          "iqamah": "7:30 PM"
-        }
-      ],
-      "jummah": "1:00 PM / 2:15 PM",
+      "prayerTimes": [],
+      "jummah": null,
       "source": "awqat"
     },
     {
@@ -14589,7 +14558,7 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:18 PM",
+          "adhan": "12:19 PM",
           "iqamah": "12:40 PM"
         },
         {
