@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-27T01:32:36.009Z",
+  "scrapedAt": "2026-12-27T08:52:55.357Z",
   "mosques": [
     {
       "id": "979b2ff1-f133-443a-a808-e05ad4273a14",
@@ -12,39 +12,8 @@
       },
       "organization": null,
       "website": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:29 AM",
-          "iqamah": "8:00 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:06 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:14 PM",
-          "iqamah": "1:45 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:03 PM",
-          "iqamah": "3:30 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:20 PM",
-          "iqamah": "5:25 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:58 PM",
-          "iqamah": "8:00 PM"
-        }
-      ],
-      "jummah": "1:30 PM"
+      "prayerTimes": [],
+      "jummah": null
     },
     {
       "id": "a71534e1-caa0-429a-a5c3-e102b4bdce0d",
@@ -484,39 +453,8 @@
       "coordinates": null,
       "organization": null,
       "website": null,
-      "prayerTimes": [
-        {
-          "salat": "Fajr",
-          "adhan": "7:28 AM",
-          "iqamah": "7:48 AM"
-        },
-        {
-          "salat": "Sunrise",
-          "adhan": "9:05 AM",
-          "iqamah": null
-        },
-        {
-          "salat": "Dhuhr",
-          "adhan": "1:15 PM",
-          "iqamah": "1:30 PM"
-        },
-        {
-          "salat": "Asr",
-          "adhan": "3:02 PM",
-          "iqamah": "3:17 PM"
-        },
-        {
-          "salat": "Maghrib",
-          "adhan": "5:22 PM",
-          "iqamah": "5:27 PM"
-        },
-        {
-          "salat": "Isha",
-          "adhan": "6:57 PM",
-          "iqamah": "7:12 PM"
-        }
-      ],
-      "jummah": "1:30 PM"
+      "prayerTimes": [],
+      "jummah": null
     },
     {
       "id": "92f7393d-86ee-4386-b317-4585d2f844a5",
