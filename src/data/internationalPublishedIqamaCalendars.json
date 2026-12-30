@@ -1157,65 +1157,14 @@
   "osm_way_222843028": {
     "sourceUrl": "https://www.waikatomuslims.org.nz/prayer-times/",
     "timeZone": "Pacific/Auckland",
-    "verifiedAt": "2026-12-24T22:01:53.708Z",
+    "verifiedAt": "2026-12-30T22:48:12.167Z",
     "days": {
-      "2026-12-19": {
-        "Asr": "5:30 PM"
-      },
       "2026-12-24": {
         "Maghrib": "8:50 PM",
         "Isha": "10:30 PM"
       }
     },
     "adhan": {
-      "2026-12-18": {
-        "Fajr": "3:57 AM",
-        "Sunrise": "5:52 AM",
-        "Dhuhr": "1:15 PM",
-        "Asr": "5:09 PM",
-        "Maghrib": "8:39 PM",
-        "Isha": "10:19 PM"
-      },
-      "2026-12-19": {
-        "Fajr": "3:58 AM",
-        "Sunrise": "5:53 AM",
-        "Dhuhr": "1:16 PM",
-        "Asr": "5:10 PM",
-        "Maghrib": "8:39 PM",
-        "Isha": "10:19 PM"
-      },
-      "2026-12-20": {
-        "Fajr": "3:58 AM",
-        "Sunrise": "5:53 AM",
-        "Dhuhr": "1:16 PM",
-        "Asr": "5:10 PM",
-        "Maghrib": "8:40 PM",
-        "Isha": "10:20 PM"
-      },
-      "2026-12-21": {
-        "Fajr": "3:58 AM",
-        "Sunrise": "5:53 AM",
-        "Dhuhr": "1:17 PM",
-        "Asr": "5:11 PM",
-        "Maghrib": "8:40 PM",
-        "Isha": "10:20 PM"
-      },
-      "2026-12-22": {
-        "Fajr": "3:59 AM",
-        "Sunrise": "5:54 AM",
-        "Dhuhr": "1:17 PM",
-        "Asr": "5:11 PM",
-        "Maghrib": "8:41 PM",
-        "Isha": "10:21 PM"
-      },
-      "2026-12-23": {
-        "Fajr": "3:59 AM",
-        "Sunrise": "5:54 AM",
-        "Dhuhr": "1:18 PM",
-        "Asr": "5:12 PM",
-        "Maghrib": "8:41 PM",
-        "Isha": "10:21 PM"
-      },
       "2026-12-24": {
         "Fajr": "4:00 AM",
         "Sunrise": "5:55 AM",
@@ -1282,12 +1231,6 @@
       }
     },
     "fridays": {
-      "2026-12-18": [
-        {
-          "kind": "khutbah",
-          "time": "1:40 PM"
-        }
-      ],
       "2026-12-25": [
         {
           "kind": "khutbah",
