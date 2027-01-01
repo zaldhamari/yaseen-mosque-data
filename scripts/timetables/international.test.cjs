@@ -70,6 +70,16 @@ test("Furkan selects the published winter or summer Friday sessions by date", ()
   assert.deepEqual(march.fridays["2027-03-26"].map(({ time }) => time), ["12:30 PM", "1:15 PM"]);
   assert.deepEqual(april.fridays["2027-04-02"].map(({ time }) => time), ["1:30 PM", "2:15 PM"]);
   assert.deepEqual(april.days, {});
+
+  const faq = `<details><summary>Wann findet das Freitagsgebet statt?</summary><div>
+    In der Winterzeit um 12:15 Uhr auf Arabisch und um 13:15 Uhr auf Deutsch, in der Sommerzeit um
+    13:30 Uhr auf Arabisch und um 14:15 Uhr auf Deutsch. Die täglichen Gebetszeiten für Berlin finden
+    Sie in unserem Kalender.</div></details>`;
+  assert.deepEqual(
+    readEdition(berlin, faq, "2027-01").fridays["2027-01-01"].map(({ time }) => time),
+    ["12:15 PM", "1:15 PM"],
+  );
+  assert.throws(() => readEdition(berlin, page + faq, "2027-01"), /ambiguous/);
   assert.throws(() => readEdition(berlin, "<p>Friday times changed</p>", "2027-04"), /ambiguous/);
 });
 
@@ -90,4 +100,52 @@ test("Limoges verifies the requested week and uses the separate Friday service",
   assert.equal(edition.days["2026-12-11"].Dhuhr, undefined);
   assert.deepEqual(edition.fridays["2026-12-11"], [{ kind: "service", time: "1:00 PM" }]);
   assert.throws(() => source.readWeek(html, "2026-12-14"), /does not match/);
+});
+
+test("Al Noor accepts the dates and distinct start times in its public weekly program", async () => {
+  const previousFriday = [{ kind: "service", time: "1:15 PM" }];
+  const initial = { ...book, [sydney.id]: {
+    ...book[sydney.id], fridays: { "2026-12-11": previousFriday },
+  } };
+  const program = [null, null, null, { schedule: { section: "main", days: [
+    { day: "fri", date: "2026-12-18", programs: [
+      { day: "fri", timing: "jumuah", jumuah: { khutbah: "13:05", salah: "13:15" } },
+    ] },
+  ] } }];
+  const html = `<table><caption>Monthly timetable · December 2026</caption></table><script>
+    self.__next_f.push(${JSON.stringify([1, "5e:" + JSON.stringify(program) + "\n"])})</script>`;
+  const result = await refreshInternational(initial, now, sydney.timeZone, async (_url, type) =>
+    type === "text/csv" ? csv() : html);
+  assert.equal(result.results[0].status, "updated");
+  assert.deepEqual(result.next[sydney.id].fridays["2026-12-18"],
+    [{ kind: "khutbah", time: "1:05 PM", iqama: "1:15 PM" }]);
+  assert.deepEqual(result.next[sydney.id].fridays["2026-12-11"], previousFriday);
+  assert.equal(result.next[sydney.id].fridays["2026-12-25"], undefined);
+});
+
+test("Ghausia locates January published in December without accepting a foreign PDF", () => {
+  const source = sources.find(({ timeZone }) => timeZone === "Europe/Amsterdam");
+  const link = "https://masjidghausia.nl/wp-content/uploads/2026/12/Jan.pdf";
+  const html = `<a href="${link}">January</a>
+    <a href="https://example.org/wp-content/uploads/2027/01/Jan.pdf">Other</a>`;
+  assert.equal(source.downloadPdf(html, "2027-01", source.url), link);
+  assert.throws(() => source.downloadPdf(html, "2027-02", source.url), /not published/);
+});
+
+test("an unpublished Waikato edition is reported without replacing the existing calendar", async () => {
+  const source = sources.find(({ timeZone }) => timeZone === "Pacific/Auckland");
+  const index = '<a href="/documents/December_2026_SALATTIME_WMA.pdf">December</a>';
+  const result = await refreshInternational(book, new Date("2027-01-01T08:00:00Z"), source.timeZone,
+    async () => index);
+  assert.equal(result.results[0].status, "awaiting-publication");
+  assert.deepEqual(result.next, book);
+});
+
+test("Birmingham keeps its complete month when both public responses become incomplete", async () => {
+  const source = sources.find(({ readFallback }) => readFallback);
+  const installed = { ...book[sydney.id], timeZone: source.timeZone, sourceUrl: source.url };
+  const result = await refreshInternational({ [source.id]: installed }, now, source.timeZone,
+    async () => "<html></html>");
+  assert.equal(result.results[0].status, "retained");
+  assert.equal(result.next[source.id], installed);
 });

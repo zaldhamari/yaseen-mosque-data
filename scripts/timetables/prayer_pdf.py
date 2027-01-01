@@ -48,7 +48,7 @@ def read_ghausia(data):
             raise ValueError("Expected one Ghausia timetable page")
         page = pdf.pages[0]
         text = page.extract_text()
-        title = re.search(r"^Salaat Tijden voor ([A-Za-z]+ \d{4})$", text, re.M)
+        title = re.search(r"^Salaat T\s*ijden voor ([A-Za-z]+ \d{4})$", text, re.M)
         if not title or "Boudewijnstraat 57" not in text:
             raise ValueError("Unrecognised Ghausia timetable heading or address")
         tables = [table for table in page.extract_tables() if len(table) >= 29]

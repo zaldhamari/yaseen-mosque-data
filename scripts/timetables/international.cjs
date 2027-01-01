@@ -3,8 +3,10 @@ const { join } = require("node:path");
 const { readFile, rename, writeFile } = require("node:fs/promises");
 const { isDeepStrictEqual } = require("node:util");
 const { load } = require("cheerio");
-const { append, clock, dayKey, exactMonth, localDay, minutes, pairedDay, readMonth, shiftDay, weekday } = require("./parse.cjs");
+const { append, clock, dayKey, exactMonth, localDay, minutes, pairedDay, readMonth, shiftDay, validDate, weekday } = require("./parse.cjs");
 const { fetchSource, validateBook } = require("./refresh.cjs");
+
+class PublisherPending extends Error {}
 
 const FEED = "src/data/internationalPublishedIqamaCalendars.json";
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -110,6 +112,10 @@ function southGranvilleFriday(html, edition, month) {
   const cards = $("[data-friday]").filter((_, card) =>
     $(card).find('[class*="jumuah-card-module"]').length > 0,
   );
+  if (cards.length === 0) {
+    southGranvilleWeeklyProgram($, edition, month);
+    return;
+  }
   requireValue(cards.length === 1, "Missing or ambiguous Al Noor Friday service");
   const card = cards.first();
   const labels = card.find('[class*="__label"]').toArray().map((item) => $(item).text().trim());
@@ -124,15 +130,46 @@ function southGranvilleFriday(html, edition, month) {
   }
 }
 
+function southGranvilleWeeklyProgram($, edition, month) {
+  // When the Friday card is hidden, the public page still lists dated programs in its serialized data.
+  const stream = $("script").toArray().flatMap((node) =>
+    [...$(node).text().matchAll(/self\.__next_f\.push\((\[1,"(?:[^"\\]|\\.)*"\])\)/g)]
+      .map((match) => JSON.parse(match[1])[1]),
+  ).join("");
+  const weekly = stream.split("\n").filter((row) => row.includes('"schedule":{"section":"main"'))
+    .map((row) => JSON.parse(row.slice(row.indexOf(":") + 1))[3].schedule);
+  requireValue(weekly.length === 1 && Array.isArray(weekly[0].days),
+    "Missing or ambiguous Al Noor weekly program");
+  for (const { day, date, programs } of weekly[0].days) {
+    if (day !== "fri" || !validDate(date) || !date.startsWith(month + "-") || weekday(date) !== 5) continue;
+    const sessions = programs.filter(({ day, timing }) => day === "fri" && timing === "jumuah");
+    requireValue(sessions.length === 1 && !Object.hasOwn(edition.fridays, date),
+      "Missing or ambiguous Al Noor Friday program");
+    const { khutbah, salah } = sessions[0].jumuah ?? {};
+    const time = civilClock(khutbah);
+    const iqama = civilClock(salah);
+    requireValue(minutes(time) >= 12 * 60 && minutes(iqama) <= 15 * 60 && minutes(iqama) >= minutes(time),
+      "Unexpected Al Noor Friday program start");
+    edition.fridays[date] = [{ kind: "khutbah", time, iqama }];
+  }
+  requireValue(Object.keys(edition.fridays).length > 0, "Al Noor has no dated Friday program for this month");
+  edition.partialFridays = true;
+}
+
 function waikatoPdfUrl(index, month, url) {
   const [year, number] = month.split("-").map(Number);
   const label = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" })
     .format(new Date(Date.UTC(year, number - 1, 1)));
   const $ = load(index);
   const filename = `${label}_${year}_SALATTIME_WMA.pdf`.toLowerCase();
-  const links = new Set($("a[href]").toArray().map((link) => new URL($(link).attr("href"), url))
+  const pdfs = $("a[href]").toArray().map((link) => new URL($(link).attr("href"), url))
     .filter((link) => link.origin === new URL(url).origin &&
-      link.pathname.toLowerCase().endsWith("/" + filename)).map(String));
+      /_[0-9]{4}_SALATTIME_WMA\.pdf$/i.test(link.pathname));
+  const links = new Set(pdfs.filter((link) =>
+    link.pathname.toLowerCase().endsWith("/" + filename)).map(String));
+  if (links.size === 0 && pdfs.length > 0) {
+    throw new PublisherPending("Waikato has not published the PDF for this month");
+  }
   requireValue(links.size === 1, "No unique Waikato PDF for the current month");
   return [...links][0];
 }
@@ -177,10 +214,19 @@ function ghausiaPdfUrl(index, month, url) {
   const abbreviation = dutchMonths[number - 1];
   const file = new RegExp(`^(?:[0-9]{1,2}[-_ ]*)?${abbreviation}[-_ ]*\\.pdf$`, "i");
   const $ = load(index);
-  const links = new Set($('a[href$=".pdf"]').toArray().map((link) => new URL($(link).attr("href"), url))
-    .filter((link) => link.origin === new URL(url).origin &&
-      link.pathname.startsWith(`/wp-content/uploads/${year}/`) &&
-      file.test(link.pathname.split("/").at(-1))).map(String));
+  const uploadFolder = /\/wp-content\/uploads\/(\d{4})\/(0[1-9]|1[0-2])\//;
+  const pdfs = $('a[href$=".pdf"]').toArray().map((link) => new URL($(link).attr("href"), url))
+    .filter((link) => link.origin === new URL(url).origin && uploadFolder.test(link.pathname));
+  const matches = pdfs.filter((link) => file.test(link.pathname.split("/").at(-1)));
+  const currentYear = matches.filter((link) => link.pathname.startsWith(`/wp-content/uploads/${year}/`));
+  // January's edition can be uploaded in December. The title in the PDF must still match the edition.
+  const eligible = number === 1 && currentYear.length === 0
+    ? matches.filter((link) => link.pathname.startsWith(`/wp-content/uploads/${year - 1}/12/`))
+    : currentYear;
+  const links = new Set(eligible.map(String));
+  if (links.size === 0 && pdfs.length > 0) {
+    throw new PublisherPending("Ghausia has not published a PDF for this month");
+  }
   requireValue(links.size === 1, "No unique Ghausia PDF for the current month");
   return [...links][0];
 }
@@ -197,7 +243,7 @@ function ghausia(pdf, output, month) {
   let previous = [];
   for (const row of days) {
     const date = dayKey(year, number, Number(row[0]));
-    requireValue(row.length === 13 && row[2] === dutchWeekdays[weekday(date)], "Invalid Ghausia date row");
+    requireValue(row.length === 13 && row[2].toLowerCase() === dutchWeekdays[weekday(date)].toLowerCase(), "Invalid Ghausia date row");
     // The timetable explicitly repeats a prior value with a ditto mark.
     const times = row.slice(3).map((time, index) => time === "¨" ? previous[index] : time);
     requireValue(times.every((time) => /^\d{1,2}\.\d{2}$/.test(time)), "Invalid Ghausia time");
@@ -213,10 +259,16 @@ function ghausia(pdf, output, month) {
 
 function furkan(html, output, month) {
   const $ = load(html);
-  const pattern = /^Das Freitagsgebet findet in der Winterzeit um (\d{1,2}\.\d{2}) Uhr auf Arabisch und um (\d{1,2}\.\d{2}) Uhr auf Deutsch statt\. In der Sommerzeit findet es um (\d{1,2}\.\d{2}) Uhr auf Arabisch und um (\d{1,2}\.\d{2}) Uhr auf Deutsch statt\.$/;
-  const schedules = new Set($("p").toArray().map((p) => $(p).text().trim()).filter((text) => pattern.test(text)));
+  const oldPattern = /^Das Freitagsgebet findet in der Winterzeit um (\d{1,2}\.\d{2}) Uhr auf Arabisch und um (\d{1,2}\.\d{2}) Uhr auf Deutsch statt\. In der Sommerzeit findet es um (\d{1,2}\.\d{2}) Uhr auf Arabisch und um (\d{1,2}\.\d{2}) Uhr auf Deutsch statt\.$/;
+  const faqPattern = /^In der Winterzeit um (\d{1,2}:\d{2}) Uhr auf Arabisch und um (\d{1,2}:\d{2}) Uhr auf Deutsch, in der Sommerzeit um (\d{1,2}:\d{2}) Uhr auf Arabisch und um (\d{1,2}:\d{2}) Uhr auf Deutsch\./;
+  const legacy = $("p").toArray().map((item) => oldPattern.exec($(item).text().trim()));
+  const faq = $("details").toArray().filter((item) =>
+    $(item).children("summary").text().trim() === "Wann findet das Freitagsgebet statt?",
+  ).map((item) => faqPattern.exec($(item).children("div").text().trim().replace(/\s+/g, " ")));
+  const schedules = new Set([...legacy, ...faq].filter(Boolean).map((match) =>
+    match.slice(1).map((time) => time.replace(":", ".")).join(",")));
   requireValue(schedules.size === 1, "Furkan Friday schedule missing or ambiguous");
-  const [, ...values] = pattern.exec([...schedules][0]);
+  const values = [...schedules][0].split(",");
   const sessions = values.map((value) => {
     const [hour, minute] = value.split(".").map(Number);
     requireValue(hour >= 12 && hour <= 15 && minute < 60, "Invalid Furkan Friday clock");
@@ -243,8 +295,15 @@ function civilClock(value) {
 function limogesWeek(html, monday) {
   const $ = load(html);
   const [header, ...rows] = $("table tr").toArray();
-  requireValue(header && $(header).children().toArray().map((cell) => $(cell).text().trim()).join("|") ===
-    "Date|Fajr|Chourouq|Dhuhr|Asr|Maghrib|Isha|Jumu'ah" && rows.length === 7,
+  const columns = header && $(header).children().toArray().map((cell) => $(cell).text().trim()).join("|");
+  const prayerColumns = "Date|Fajr|Chourouq|Dhuhr|Asr|Maghrib|Isha";
+  const hasFriday = columns === prayerColumns + "|Jumu'ah";
+  const publicationPending = $("body").text().includes("Horaires en attente de publication");
+  if (!header && publicationPending) {
+    throw new PublisherPending("Limoges is waiting to publish its timetable");
+  }
+  requireValue((columns === prayerColumns || hasFriday) &&
+    (rows.length === 7 || (publicationPending && rows.length > 0 && rows.length < 7)),
   "Unexpected Limoges weekly timetable");
   const pageUrl = "https://www.mosquee-limoges-nord.fr";
   const linkedWeeks = $("a[href]").toArray().map((link) => new URL($(link).attr("href"), pageUrl))
@@ -256,11 +315,15 @@ function limogesWeek(html, monday) {
     weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
   });
   const output = { days: {}, adhan: {}, fridays: {} };
-  for (const [index, row] of rows.entries()) {
+  const dates = new Map(Array.from({ length: 7 }, (_, index) => {
     const date = shiftDay(monday, index);
+    return [format.format(new Date(date)), date];
+  }));
+  for (const row of rows) {
     const cells = $(row).children().toArray();
-    requireValue(cells.length === 8 && $(cells[0]).find("p").first().text().trim() === format.format(new Date(date)),
-      "Limoges weekday or calendar date mismatch");
+    const date = dates.get($(cells[0]).find("p").first().text().trim());
+    requireValue(cells.length === (hasFriday ? 8 : 7) && date &&
+      !Object.hasOwn(output.adhan, date), "Limoges weekday or calendar date mismatch");
     const start = (cell) => civilClock($(cell).find("span").first().text().trim());
     const adhan = { Sunrise: start(cells[2]) };
     const iqama = {};
@@ -273,7 +336,7 @@ function limogesWeek(html, monday) {
       requireValue(published, "Unrecognised Limoges Iqama");
       if (prayer !== "Dhuhr" || weekday(date) !== 5) iqama[prayer] = civilClock(published[1]);
     });
-    const friday = $(cells[7]).text().trim();
+    const friday = hasFriday ? $(cells[7]).text().trim() : "-";
     append(output, date, adhan, iqama, friday === "-" ? undefined : [{ kind: "service", time: civilClock(friday) }]);
   }
   return output;
@@ -287,6 +350,11 @@ function qubaa(html, output, month) {
   const monthRows = new RegExp('"' + month + '":\\s*`([^`]+)`').exec(script[0]);
   const iqamaBlock = /const iqamahSchedule =\s*(\[[^\]]+\]);/.exec(script[0]);
   const fridayTimes = [...script[0].matchAll(/const JUMUAH_([12]) = "([^"]+)";/g)];
+  const publishedMonths = [...script[0].matchAll(/"(\d{4}-\d{2})":\s*`/g)].map((match) => match[1]);
+  if (!monthRows && iqamaBlock && publishedMonths.length > 0 &&
+    publishedMonths.every((published) => published < month)) {
+    throw new PublisherPending("Qubaa has not published its mosque Iqama timetable for this month");
+  }
   requireValue(monthRows && iqamaBlock && fridayTimes.map((entry) => entry[1]).join(",") === "1,2",
     "Missing Qubaa month, Iqama or Friday fields");
   const ranges = JSON.parse(iqamaBlock[1].replace(/(start|end|fajr|zuhr|asr|isha):/g, '"$1":'));
@@ -311,6 +379,9 @@ async function readWeeks(source, today, fetch) {
   const monday = shiftDay(today, -((weekday(today) + 6) % 7));
   const fetchWeek = async (date) => source.readWeek(await fetch(`${source.url}?from=${date}`), date);
   const current = await fetchWeek(monday);
+  if (!Object.hasOwn(current.adhan, today)) {
+    throw new PublisherPending("Limoges has not published a timetable for today");
+  }
   try {
     const next = await fetchWeek(shiftDay(monday, 7));
     return { days: { ...current.days, ...next.days }, adhan: { ...current.adhan, ...next.adhan },
@@ -350,10 +421,14 @@ async function fetchEdition(source, month, fetch) {
 
 function replaceMonth(previous, edition, source, month, now) {
   const oldest = shiftDay(localDay(now, source.timeZone), -7);
-  const replaced = (day) => source.readWeek ? Object.hasOwn(edition.adhan, day) : day.startsWith(month + "-");
+  const replaced = (field, day) => {
+    if (field === "fridays" && edition.partialFridays) return Object.hasOwn(edition.fridays, day);
+    if (source.readWeek) return Object.hasOwn(edition.adhan, day);
+    return day.startsWith(month + "-");
+  };
   const sections = Object.fromEntries(["days", "adhan", "fridays"].map((field) => [field, {
     ...Object.fromEntries(Object.entries(previous?.[field] ?? {})
-      .filter(([day]) => day >= oldest && !replaced(day))),
+      .filter(([day]) => day >= oldest && !replaced(field, day))),
     ...Object.fromEntries(Object.entries(edition[field]).filter(([day]) => day >= oldest)),
   }]));
   const calendar = { sourceUrl: source.url, timeZone: source.timeZone, verifiedAt: previous?.verifiedAt, ...sections };
@@ -368,16 +443,30 @@ async function refreshInternational(book, now, zone, fetch = fetchSource) {
       try {
         const today = localDay(now, source.timeZone);
         const month = today.slice(0, 7);
-        const edition = source.readWeek ? await readWeeks(source, today, fetch) : await fetchEdition(source, month, fetch).catch((error) => {
-          if (!source.readFallback) throw error;
-          return source.readFallback(fetch, month);
-        });
         const previous = book[source.id];
+        const edition = source.readWeek ? await readWeeks(source, today, fetch) : await fetchEdition(source, month, fetch).catch(async (error) => {
+          if (!source.readFallback) throw error;
+          try {
+            return await source.readFallback(fetch, month);
+          } catch (fallbackError) {
+            if (fallbackError.message !== "Incomplete monthly calendar" || !previous) throw fallbackError;
+            try {
+              exactMonth({ days: previous.adhan ?? {} }, ...month.split("-").map(Number));
+            } catch {
+              throw fallbackError;
+            }
+            return null;
+          }
+        });
+        if (!edition) {
+          return { id: source.id, month, status: "retained", reason: "The publisher returned a partial response. The verified monthly edition is still available." };
+        }
         const calendar = replaceMonth(previous, edition, source, month, now);
         next[source.id] = calendar;
         return { id: source.id, month, status: isDeepStrictEqual(previous, calendar) ? "unchanged" : "updated" };
       } catch (error) {
-        return { id: source.id, status: "exception", reason: error.message };
+        const status = error instanceof PublisherPending ? "awaiting-publication" : "exception";
+        return { id: source.id, status, reason: error.message };
       }
     }));
   validateBook(next, now, true);
@@ -392,10 +481,13 @@ async function main() {
   const { next, results } = await refreshInternational(book, new Date(), zone);
   await writeFile("international-refresh-report.json", JSON.stringify(results, null, 2) + "\n");
   for (const { id, status, reason } of results) {
-    console.log(status === "exception" ? `::warning::${id}: ${reason}` : `${id}: ${status}`);
+    const warning = reason?.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+    console.log(warning ? `::warning::${id} (${status}): ${warning}` : `${id}: ${status}`);
   }
-  if (results.every(({ status }) => status === "exception"))
-    throw new Error("No international publisher could be verified");
+  const failed = results.some(({ status }) => status === "exception");
+  const publishable = results.some(({ status }) =>
+    status === "updated" || status === "unchanged" || status === "retained");
+  if (failed && !publishable) throw new Error("No international publisher could be verified");
   await writeFile(target + ".tmp", JSON.stringify(next, null, 2) + "\n");
   await rename(target + ".tmp", target);
 }
