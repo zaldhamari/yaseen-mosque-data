@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "2027-01-01T08:28:57.925Z",
+  "datasetVersion": "2027-01-01T23:46:56.961Z",
   "sourceStatus": {
     "openstreetmap": {
-      "lastSuccessAt": "2027-01-01T08:25:42.399Z",
-      "records": 309,
+      "lastSuccessAt": "2027-01-01T23:42:56.325Z",
+      "records": 310,
       "status": "success"
     },
     "icna": {
-      "lastSuccessAt": "2027-01-01T08:28:57.842Z",
+      "lastSuccessAt": "2027-01-01T23:46:56.868Z",
       "records": 8,
       "status": "success"
     },
     "awqat": {
-      "lastSuccessAt": "2027-01-01T08:25:41.054Z",
+      "lastSuccessAt": "2027-01-01T23:42:54.901Z",
       "records": 37,
       "status": "success"
     },
@@ -23,8 +23,8 @@
       "status": "retained-after-failure"
     }
   },
-  "scrapedAt": "2027-01-01T08:28:57.925Z",
-  "totalMosques": 849,
+  "scrapedAt": "2027-01-01T23:46:56.961Z",
+  "totalMosques": 850,
   "provinces": 14,
   "sources": [
     "bc_hardcoded",
@@ -884,7 +884,7 @@
         {
           "salat": "Fajr",
           "adhan": "7:30 AM",
-          "iqamah": "7:30 AM"
+          "iqamah": "7:40 AM"
         },
         {
           "salat": "Sunrise",
@@ -894,25 +894,25 @@
         {
           "salat": "Dhuhr",
           "adhan": "1:16 PM",
-          "iqamah": "1:16 PM"
+          "iqamah": "1:30 PM"
         },
         {
           "salat": "Asr",
           "adhan": "3:07 PM",
-          "iqamah": "3:07 PM"
+          "iqamah": "3:17 PM"
         },
         {
           "salat": "Maghrib",
           "adhan": "5:25 PM",
-          "iqamah": "5:25 PM"
+          "iqamah": "5:30 PM"
         },
         {
           "salat": "Isha",
           "adhan": "7:02 PM",
-          "iqamah": "7:02 PM"
+          "iqamah": "7:30 PM"
         }
       ],
-      "jummah": "12:30 PM / 1:10 PM",
+      "jummah": "1:30 PM / 2:10 PM",
       "source": "awqat"
     },
     {
@@ -13909,6 +13909,23 @@
       "source": "openstreetmap"
     },
     {
+      "id": "osm_way_833959926",
+      "name": "Halton Islamic Association",
+      "province": "Ontario",
+      "city": "Burlington",
+      "address": "4310 Fairview Street, Burlington, Ontario",
+      "coordinates": {
+        "latitude": 43.3676841,
+        "longitude": -79.7691019
+      },
+      "organization": null,
+      "website": null,
+      "phone": null,
+      "prayerTimes": [],
+      "jummah": null,
+      "source": "openstreetmap"
+    },
+    {
       "id": "osm_way_844801469",
       "name": "Baitun Nur Mosque",
       "province": "Ontario",
@@ -14558,22 +14575,22 @@
         },
         {
           "salat": "Dhuhr",
-          "adhan": "12:21 PM",
-          "iqamah": "12:30 PM"
+          "adhan": "12:22 PM",
+          "iqamah": "12:40 PM"
         },
         {
           "salat": "Asr",
-          "adhan": "3:09 PM",
+          "adhan": "3:10 PM",
           "iqamah": "3:30 PM"
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:51 PM",
-          "iqamah": "4:51 PM"
+          "adhan": "4:52 PM",
+          "iqamah": "4:52 PM"
         },
         {
           "salat": "Isha",
-          "adhan": "6:18 PM",
+          "adhan": "6:19 PM",
           "iqamah": "7:00 PM"
         }
       ],
@@ -14636,21 +14653,21 @@
         {
           "salat": "Dhuhr",
           "adhan": "12:24 PM",
-          "iqamah": "12:30 PM"
+          "iqamah": "1:40 PM"
         },
         {
           "salat": "Asr",
-          "adhan": "3:12 PM",
+          "adhan": "3:13 PM",
           "iqamah": "3:30 PM"
         },
         {
           "salat": "Maghrib",
-          "adhan": "4:55 PM",
-          "iqamah": "5:01 PM"
+          "adhan": "4:56 PM",
+          "iqamah": "5:02 PM"
         },
         {
           "salat": "Isha",
-          "adhan": "6:21 PM",
+          "adhan": "6:22 PM",
           "iqamah": "7:30 PM"
         }
       ],
